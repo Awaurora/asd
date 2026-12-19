@@ -6,16 +6,18 @@ if (typeof document === 'undefined') {
   importScripts('/world/world.js');
   runSimulation();
 } else {
+  const lanMode = getLanMode();
+  if (lanMode) document.documentElement.dataset.lan = lanMode;
   const profiles = openProfiles();
-  window.offlineClientKey = key => profiles.current.id === 'default'
+  window.offlineClientKey = key => lanMode === 'join' ? 'lan.client.' + key : profiles.current.id === 'default'
     ? key : 'offline.client.' + profiles.current.id + '.' + key;
   window.offlineClientRead = key => {
     if (key === 'florrio_tutorial') return 'complete';
     return localStorage[window.offlineClientKey(key)] || null;
   };
-  connectClient(profiles);
+  connectClient(profiles, lanMode);
   selectGuest();
-  installShopDropSetting();
+  if (lanMode !== 'join') installShopDropSetting();
 }
 
 function readDropRate(value) {
@@ -57,14 +59,29 @@ function favorAntWorkers(list) {
   return [...weights].map(([id, weight]) => id + ':' + weight + ';').join('');
 }
 
-async function prepareAntHell(fs) {
-  const path = '/data/maps/world/ant_hell.compiled.json';
+function favorCrabKingdomBubbles(area) {
+  // These three contiguous pools run down the eastern edge of Crab Kingdom.
+  if (!['ocean/5/263', 'ocean/5/262', 'ocean/5/281'].includes(area.id)) return area.mobs;
+  const entries = area.mobs.trim().split(/\s*;\s*/).filter(Boolean)
+    .map(entry => { const [id, weight] = entry.split(':'); return [id, Number(weight)]; });
+  const total = entries.reduce((sum, [, weight]) => sum + weight, 0);
+  const other = entries.reduce((sum, [id, weight]) => sum + (id === 'bubble' ? 0 : weight), 0);
+  if (!other || !entries.some(([id]) => id === 'bubble')) throw Error('Unexpected Crab Kingdom pool');
+  return entries.map(([id, weight]) => {
+    const adjusted = id === 'bubble' ? total * 0.85 : (weight / other) * total * 0.15;
+    return id + ':' + Number(adjusted.toFixed(9)) + ';';
+  }).join('');
+}
+
+async function prepareSpawnMap(fs, mapId, adjust) {
+  const compiled = 'world/' + mapId + '.compiled.json';
+  const path = '/data/maps/' + compiled;
   const original = fs.readFile(path);
   const map = JSON.parse(new TextDecoder().decode(original));
-  if (map.mapId !== 'ant_hell') throw Error('Unexpected Ant Hell map');
+  if (map.mapId !== mapId) throw Error('Unexpected map id ' + map.mapId);
   const updates = new Map();
   for (const area of map.spawnAreas) {
-    const adjusted = favorAntWorkers(area.mobs);
+    const adjusted = adjust(area);
     if (adjusted !== area.mobs) updates.set(area.id, adjusted);
   }
   for (const area of [...map.spawnAreas, ...map.objects]) {
@@ -82,8 +99,8 @@ async function prepareAntHell(fs) {
   for (const file of ['index.json', 'report.json']) {
     const metadataPath = '/data/maps/' + file;
     let metadata = fs.readFile(metadataPath, {encoding:'utf8'});
-    if (!metadata.includes(before)) throw Error('Ant Hell checksum missing from ' + file);
-    const entry = ',"compiled":"world/ant_hell.compiled.json"';
+    if (!metadata.includes(before)) throw Error(mapId + ' checksum missing from ' + file);
+    const entry = ',"compiled":"' + compiled + '"';
     metadata = metadata.replaceAll(before, after)
       .replace('"bytes":' + original.length + entry, '"bytes":' + modified.length + entry);
     fs.writeFile(metadataPath,metadata);
@@ -221,8 +238,10 @@ function runSimulation() {
       },
     });
     return started.then(async module => {
-      const areas = await prepareAntHell(module.FS);
+      const areas = await prepareSpawnMap(module.FS, 'ant_hell', area => favorAntWorkers(area.mobs));
       observe({kind:'ant-hell-workers', areas});
+      const bubbleAreas = await prepareSpawnMap(module.FS, 'ocean', favorCrabKingdomBubbles);
+      observe({kind:'crab-kingdom-bubbles', areas:bubbleAreas});
       return module;
     }).then(
       (module) =>
@@ -397,7 +416,138 @@ function runSimulation() {
   }).catch(error=>postMessage({type:'error',error:String(error)}));
 }
 
-function connectClient(profiles) {
+function getLanMode() {
+  const value = new URL(location.href).searchParams.get('lan');
+  if (['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname)) {
+    return value === 'host' || value === 'join' ? value : '';
+  }
+  return value === 'join' || /^\d+\.\d+\.\d+\.\d+$/.test(location.hostname) ? 'join' : '';
+}
+
+function lanSocketUrl(path) {
+  return (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + path;
+}
+
+// The guest adapter maps each simulated socket to one LAN connection.
+function createLanGuest(NativeWebSocket) {
+  const sockets = new Map();
+  let available = false;
+  const guest = {
+    onmessage: null,
+    emit: data => guest.onmessage?.({data}),
+    postMessage({type, id, buffer}) {
+      if (type === 'health') {
+        guest.emit({type:'health', id, body:{running:available, lan:true}, code:available ? 200 : 503});
+        return;
+      }
+      if (type === 'open') {
+        const socket = new NativeWebSocket(lanSocketUrl('/lan/play'));
+        socket.binaryType = 'arraybuffer';
+        sockets.set(id,socket);
+        socket.onopen = () => guest.emit({type:'open',id});
+        socket.onmessage = event => guest.emit({type:'frame',id,buffer:event.data});
+        socket.onclose = () => {
+          sockets.delete(id);
+          guest.emit({type:'closed',id});
+        };
+        return;
+      }
+      const socket = sockets.get(id);
+      if (type === 'close') socket?.close();
+      if (type === 'send' && socket?.readyState === 1) {
+        if (socket.bufferedAmount > 2 ** 20) socket.close(4001, 'Slow connection');
+        else socket.send(buffer);
+      }
+    }
+  };
+  const fetchStatus = window.fetch.bind(window);
+  (async () => {
+    for (let attempt = 0; attempt < 45; attempt++) {
+      try {
+        const response = await fetchStatus('/lan/status', {cache:'no-store', signal:AbortSignal.timeout(3000)});
+        if (response.ok && (await response.json()).ready) {
+          available = true;
+          guest.emit({type:'ready'});
+          return;
+        }
+      } catch {}
+      await new Promise(resolve => setTimeout(resolve,1000));
+    }
+    guest.emit({type:'error',error:'房主尚未开启联机世界，开启后请刷新此页。'});
+  })();
+  return guest;
+}
+
+// The host tab keeps its worker and local database. Negative IDs are reserved
+// for connections owned by the relay and never collide with local sockets.
+function connectLanHost(NativeWebSocket, worker, report) {
+  const peers = new Map();
+  const link = new NativeWebSocket(lanSocketUrl('/lan/host'));
+  link.binaryType = 'arraybuffer';
+  link.onopen = () => report('host-connected');
+  link.onmessage = ({data}) => {
+    if (!(data instanceof ArrayBuffer) || data.byteLength < 5) return;
+    const header = new DataView(data);
+    const id = -header.getInt32(1,true);
+    const kind = header.getUint8(0);
+    if (id >= 0) return;
+    if (kind === 1) {
+      peers.set(id,{ready:false,queued:[],bytes:0});
+      worker.postMessage({type:'open',id});
+    } else if (kind === 2) {
+      peers.delete(id);
+      worker.postMessage({type:'close',id});
+    } else if (kind === 3 && peers.has(id)) {
+      const peer = peers.get(id);
+      const buffer = data.slice(5);
+      if (buffer.byteLength > 2 ** 20 || peer.bytes + buffer.byteLength > 2 ** 20) {
+        closePeer(id);
+      } else if (peer.ready) {
+        worker.postMessage({type:'send',id,buffer},[buffer]);
+      } else {
+        peer.queued.push(buffer);
+        peer.bytes += buffer.byteLength;
+      }
+    }
+  };
+  link.onclose = () => {
+    for (const id of peers.keys()) worker.postMessage({type:'close',id});
+    peers.clear();
+    report('host-disconnected');
+  };
+  function send(kind, id, buffer) {
+    if (link.readyState !== 1) return;
+    if (link.bufferedAmount > 8 * 2 ** 20) {
+      link.close(4001, 'Slow relay');
+      return;
+    }
+    const packet = new Uint8Array(5 + (buffer?.byteLength || 0));
+    const header = new DataView(packet.buffer);
+    header.setUint8(0,kind);
+    header.setInt32(1,-id,true);
+    if (buffer) packet.set(new Uint8Array(buffer),5);
+    link.send(packet);
+  }
+  function closePeer(id) {
+    peers.delete(id);
+    worker.postMessage({type:'close',id});
+    send(2,id);
+  }
+  return ({type,id,buffer}) => {
+    const peer = peers.get(id);
+    if (!peer) return;
+    if (type === 'open') {
+      peer.ready = true;
+      for (const queued of peer.queued)
+        worker.postMessage({type:'send',id,buffer:queued},[queued]);
+      peer.queued.length = 0;
+      peer.bytes = 0;
+    } else if (type === 'frame') send(3,id,buffer);
+    else if (type === 'closed' || type === 'error') closePeer(id);
+  };
+}
+
+function connectClient(profiles, lanMode) {
   'use strict';
   if (window.__worldOffline) throw new Error('World offline adapter already installed');
 
@@ -424,7 +574,11 @@ function connectClient(profiles) {
   let dropRate = 1;
   try { dropRate = readDropRate(window.offlineClientRead('offlineDropRate')); } catch {}
   const query = new URLSearchParams({slot, level, all:all ? '1' : '0', dropRate});
-  const worker = new Worker('/offline.js?' + query,{name:'Offline simulation'});
+  const NativeWebSocket = window.WebSocket;
+  const worker = lanMode === 'join'
+    ? createLanGuest(NativeWebSocket)
+    : new Worker('/offline.js?' + query,{name:'Offline simulation'});
+  let relayMessage;
   let resolveReady, rejectReady, nextId = 0;
   const requests = new Map();
   const host = {
@@ -433,7 +587,7 @@ function connectClient(profiles) {
     diagnostic:{running:false}, stats:{}, files:null
   };
   const persist = () => worker.postMessage({type:'save'});
-  const visibility = () => worker.postMessage({type:'visibility',hidden:document.hidden});
+  const visibility = () => worker.postMessage({type:'visibility',hidden:lanMode !== 'host' && document.hidden});
   document.addEventListener('visibilitychange',visibility);
   window.addEventListener('pagehide',persist);
   function failed(message) {
@@ -452,6 +606,7 @@ function connectClient(profiles) {
   }
   worker.onmessage = ({data}) => {
     const {type,id} = data;
+    if (id < 0) { relayMessage?.(data); return; }
     const socket = host.sockets.get(id);
     switch(type) {
       case 'switch-saved':
@@ -462,6 +617,12 @@ function connectClient(profiles) {
         status('');
         observe({kind:'host-ready'});
         visibility();
+        if (lanMode === 'host') {
+          relayMessage = connectLanHost(NativeWebSocket,worker, state => {
+            observe({kind:'lan',state});
+            status(state === 'host-connected' ? '' : '局域网房主连接已断开，请确认启动窗口正在运行并刷新。');
+          });
+        }
         resolveReady(window.__worldOffline);
         break;
       case 'status':
@@ -546,8 +707,6 @@ function connectClient(profiles) {
   };
 
   // ------------------------------------------------------------- WebSocket
-
-  const NativeWebSocket = window.WebSocket;
 
   class LocalWorldSocket {
     constructor(url) {
