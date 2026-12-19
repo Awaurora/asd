@@ -1,0 +1,1032 @@
+[
+  {
+    "sid": "rock",
+    "page": "mobs/Rock_(Mob).md",
+    "status": "Passive.",
+    "move": "Stationary.",
+    "attack": "Shoots multiple rocks below certain rarity of the Rock (At Super)",
+    "summary": "Stationary passive obstacle mob that never moves and, from Super rarity, ejects lower-rarity Rocks when it takes damage.",
+    "notes": "The Rock never moves and stays passive at every rarity, even when hit with Uranium, Honey or Light Bulb. From Super rarity it shoots out Mythic and Ultra Rocks around itself whenever it is damaged; the Unique Rock ejects Ultra Rocks only. The ejected Rocks are real mobs that knock players back, and damaging them no longer counts toward the parent Rock's loot credit.",
+    "rarityGates": [
+      {
+        "minRarity": "super",
+        "effect": "taking damage makes it shoot out Mythic and Ultra Rocks (Unique ejects Ultra Rocks)"
+      }
+    ],
+    "unknowns": [
+      "cooldown between ejected Rocks is not stated",
+      "number of Rocks ejected per hit is not stated",
+      "speedClass is not applicable (the mob is stationary)",
+      "LOCAL: rockEjectSpeed=400 and the equal Mythic/Ultra split at Super are provisional; the wiki establishes ejection and rarity choices, not speed or frequency."
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Rock_(Mob).md",
+      "reference/wiki/zh/mobs/岩石（生物）.md"
+    ],
+    "aggro": "passive",
+    "aggroMinRarity": null,
+    "idle": "stationary",
+    "pursuit": "none",
+    "speedClass": null,
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [
+      {
+        "mob": "rock",
+        "count": null,
+        "trigger": "on_damage",
+        "intervalSeconds": null
+      }
+    ],
+    "mechanics": {
+      "rockShootMinRarity": "super",
+      "spawnedRockRarityOffsets": [
+        1,
+        2
+      ],
+      "spawnedRockMaxRarity": "ultra",
+      "rockEjectSpeed": 400
+    },
+    "segments": null,
+    "family": "rock"
+  },
+  {
+    "sid": "cactus",
+    "page": "mobs/Cactus_(Mob).md",
+    "status": "Passive.",
+    "move": "Stationary.",
+    "attack": "Body Damage",
+    "summary": "Stationary passive Desert mob whose only offence is a high body-damage contact hit.",
+    "notes": "The Cactus never moves and stays passive at every rarity, including when hit with Uranium, Light Bulb or Honey. It has no projectile or special attack; all of its damage comes from contact body damage. Higher-rarity Cactuses are drawn with more thorns, which is purely visual.",
+    "rarityGates": [],
+    "unknowns": [
+      "speedClass is not applicable (the mob is stationary)",
+      "aggro/provoke immunity is stated for Uranium, Light Bulb and Honey only; other provokers are unstated"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Cactus_(Mob).md",
+      "reference/wiki/zh/mobs/仙人掌（生物）.md"
+    ],
+    "aggro": "passive",
+    "aggroMinRarity": null,
+    "idle": "stationary",
+    "pursuit": "none",
+    "speedClass": null,
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {},
+    "segments": null,
+    "family": "cactus"
+  },
+  {
+    "sid": "ladybug",
+    "page": "mobs/Ladybug.md",
+    "status": "Passive, Neutral.",
+    "move": "Moderate.",
+    "attack": "Body Damage",
+    "summary": "Wandering Garden mob that is passive below Rare and turns neutral at Rare+, chasing whatever damages or provokes it.",
+    "notes": "Common and Unusual Ladybugs are passive; Rare+ Ladybugs are neutral and start chasing whoever damaged or provoked them, continuing until either side dies or the Ladybug loses sight of the target. Idle movement is random straight lines of a few tiles separated by pauses, while the aggressive chase is a direct approach at moderate speed. When the flower or friendly unit that provoked it dies, the Ladybug returns to its passive state. Uranium and Light Bulb provoke it at any rarity. Garden-SuperHornet: Common/Unusual remain passive after ordinary damage; Rare+ damage-attributed retaliation is directly observed. Idle platform120 and chase platform300 are shared across observed rarities. Chasing heads face the current target directly each tick, before movement inertia catches up; no prediction or dash phase is observed.",
+    "rarityGates": [
+      {
+        "minRarity": "rare",
+        "effect": "becomes neutral and chases its attacker; lower rarities stay passive unless provoked with Light Bulb or Uranium"
+      }
+    ],
+    "unknowns": [
+      "aggression radius is not stated",
+      "sight-loss / chase-abandon distance is not stated"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Ladybug.md",
+      "reference/wiki/zh/mobs/瓢虫.md",
+      "docs/protocol/evidence/ant-hell-ai.json",
+      "docs/protocol/garden-superhornet-calibration.md"
+    ],
+    "aggro": "neutral",
+    "aggroMinRarity": "rare",
+    "idle": "wander",
+    "pursuit": "direct",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "idleSpeed": 120,
+      "movementResponse": 10,
+      "chaseSpeed": 300,
+      "faceMovementDrive": true
+    },
+    "segments": null,
+    "family": "ladybug"
+  },
+  {
+    "sid": "bee",
+    "page": "mobs/Bee.md",
+    "status": "Passive, Neutral.",
+    "move": "Moderately Fast.",
+    "attack": "Body Damage",
+    "summary": "Fast Garden mob that is passive below Rare and, once provoked at Rare+, chases its target along a sinusoidal path.",
+    "notes": "Common and Unusual Bees are passive and only drift in slow random curves with pauses; Rare+ Bees are neutral and turn aggressive when damaged or provoked, then approach the target in a sine-wave path at moderately fast speed. Bee body damage is the highest base damage of any mob at Common rarity (50), and a Bee moves slightly faster than an unmodified player. Bees keep chasing until the target or the Bee dies, and revert to passive when the provoking unit dies. 2026-12-04 Garden-2/Garden-AntHole calibration: Garden-2 live Mythic chase samples reach 482 units/s with a clear oscillating lateral velocity; chase drive 500 is a LOCAL fit, not a measured hard cap. Sine amplitude/frequency remain LOCAL. The wiki establishes retention until either target or Bee dies. Garden-SuperHornet: Rare/Epic live chase supports drive500 and response10/s; a joint short-track fit supports sineAmplitude1.3rad and sineFrequency3.2rad/s, while initial phase and exact global path law remain unisolated. The head follows the oscillating drive rather than the lagging velocity. Idle125 remains supported. No rarity-specific dash or speed tier is observed.",
+    "rarityGates": [
+      {
+        "minRarity": "rare",
+        "effect": "becomes neutral and chases the target in a sine-wave path; lower rarities stay passive unless provoked"
+      }
+    ],
+    "unknowns": [
+      "aggression radius is not stated",
+      "sine amplitude and wavelength of the chase path are not stated",
+      "Rounded recording fits and unresolved variables are separated in docs/protocol/garden2-calibration.md; these engine values are not recovered official server constants.",
+      "The rounded1.3rad/3.2rad/s pursuit fit is based on short living Rare/Epic tracks; these are not uniquely recovered official constants."
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Bee.md",
+      "reference/wiki/zh/mobs/蜜蜂.md",
+      "docs/protocol/evidence/ant-hell-ai.json",
+      "docs/protocol/garden2-calibration.md",
+      "docs/protocol/garden-hornet-bee-evidence.md",
+      "docs/protocol/garden-superhornet-calibration.md"
+    ],
+    "aggro": "neutral",
+    "aggroMinRarity": "rare",
+    "idle": "curve_wander",
+    "pursuit": "sine",
+    "speedClass": "moderately_fast",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "idleSpeed": 125,
+      "movementResponse": 10,
+      "chaseSpeed": 500,
+      "retainTargetUntilDeath": true,
+      "sineAmplitude": 1.3,
+      "sineFrequency": 3.2,
+      "faceMovementDrive": true
+    },
+    "segments": null,
+    "family": "bee"
+  },
+  {
+    "sid": "ant_baby",
+    "page": "",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Passive, fragile wandering ant; the only passive black-ant type in Ant Hell.",
+    "notes": "Baby Ants are passive and only wander randomly, never chasing the player. They are the only passive black-ant type in Ant Hell, and a destroyed Ant Egg can spawn an aggressive Baby Ant of the same rarity. The current English Uranium page explicitly says Uranium no longer makes Baby Ants aggressive or chase the player; it supersedes the older zh claim. No dedicated English mob page exists; other facts come from the zh page and the Ant Hell overview page. 2026-12-04 Garden-2/Garden-AntHole calibration: Garden-AntHole native-clock samples distinguish idle 125 from home return: a hole-born Baby/Worker turns home when its surface gap from the hole exceeds 500 and returns at about 300. Stopping at centre distance 25 is a LOCAL fit; it is not permanent fast idle or aggro.",
+    "rarityGates": [],
+    "unknowns": [
+      "no English page exists (mobs/Baby_Ant.md is absent); the zh page is the only dedicated source",
+      "speedClass and aggression radius are not stated in either wiki",
+      "Infobox Status/Move/Attack boxes are unavailable, so status/move/attack are left empty",
+      "Ant Egg to Baby Ant spawn chance is 30% on the English Ant Hell page but about 10% on the zh page",
+      "Rounded recording fits and unresolved variables are separated in docs/protocol/garden2-calibration.md; these engine values are not recovered official server constants."
+    ],
+    "evidence": [
+      "reference/wiki/zh/mobs/幼蚁.md",
+      "reference/wiki/en/mobs/Ant_Hell.md",
+      "reference/wiki/en/petals/Uranium.md",
+      "docs/protocol/evidence/ant-hell-ai.json",
+      "docs/protocol/garden2-calibration.md",
+      "docs/protocol/garden-ant-hole-evidence.md"
+    ],
+    "aggro": "passive",
+    "aggroMinRarity": null,
+    "idle": "wander",
+    "pursuit": "none",
+    "speedClass": null,
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "idleSpeed": 125,
+      "movementResponse": 10,
+      "holeHomeSurfaceDistance": 500,
+      "holeHomeStopDistance": 25,
+      "homeReturnSpeed": 300
+    },
+    "segments": null,
+    "family": "ant"
+  },
+  {
+    "sid": "ant_worker",
+    "page": "mobs/Worker_Ant.md",
+    "status": "Neutral.",
+    "move": "Moderate.",
+    "attack": "Body Damage",
+    "summary": "Neutral wandering ant that chases whoever damages or provokes it, at moderate speed.",
+    "notes": "Worker Ants are neutral at every rarity: they wander in random lines until damaged or provoked by Light Bulb, Honey or Uranium, then approach the attacker directly at moderate speed and keep chasing until one of them dies. When the provoking flower or friendly unit dies the ant returns to passive wandering. They also spawn from Ant Holes, and attacking a hole aggros every Worker Ant that belongs to it. 2026-12-04 Garden-2/Garden-AntHole calibration: Garden-AntHole births are at the exact hole centre and can be one rarity below the hole. A passive hole-born Worker has the same separate home-return mode as a Baby Ant; surface leash 500 and return speed 300 are recorded, stop distance 25 remains LOCAL.",
+    "rarityGates": [],
+    "unknowns": [
+      "aggression radius is not stated",
+      "Rounded recording fits and unresolved variables are separated in docs/protocol/garden2-calibration.md; these engine values are not recovered official server constants."
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Worker_Ant.md",
+      "reference/wiki/zh/mobs/工蚁.md",
+      "docs/protocol/evidence/ant-hell-ai.json",
+      "docs/protocol/garden2-calibration.md",
+      "docs/protocol/garden-ant-hole-evidence.md"
+    ],
+    "aggro": "neutral",
+    "aggroMinRarity": "common",
+    "idle": "wander",
+    "pursuit": "direct",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "chaseSpeed": 300,
+      "idleSpeed": 125,
+      "movementResponse": 10,
+      "holeHomeSurfaceDistance": 500,
+      "holeHomeStopDistance": 25,
+      "homeReturnSpeed": 300,
+      "retainTargetUntilDeath": true
+    },
+    "segments": null,
+    "family": "ant"
+  },
+  {
+    "sid": "ant_soldier",
+    "page": "mobs/Soldier_Ant.md",
+    "status": "Aggressive.",
+    "move": "Moderate.",
+    "attack": "Body Damage",
+    "summary": "Aggressive ant that charges anything entering its aggression radius, which is the smallest of any aggressive mob.",
+    "notes": "Soldier Ants are aggressive at every rarity: they idle by wandering randomly, then charge directly at moderate speed as soon as a flower or friendly unit enters the aggression radius, or when provoked by Light Bulb or Uranium. Their aggression radius is the smallest of any aggressive mob, so Poo can shrink it further and allow pulling them one at a time. Soldier Ants spawned by a Queen Ant follow the queen when they have no target.",
+    "rarityGates": [],
+    "unknowns": [
+      "aggression radius value is not stated (only that it is the smallest of aggressive mobs)",
+      "passive speed is described as 'slow' and aggressive as 'medium'; no numeric speeds given",
+      "Runtime timing/distance approximations remain local choices: summonerFollowDistance; wiki establishes the mechanism but not these exact constants."
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Soldier_Ant.md",
+      "reference/wiki/zh/mobs/兵蚁.md",
+      "docs/protocol/evidence/ant-hell-ai.json"
+    ],
+    "aggro": "aggressive",
+    "aggroMinRarity": "common",
+    "idle": "wander",
+    "pursuit": "direct",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "chaseSpeed": 300,
+      "idleSpeed": 125,
+      "movementResponse": 10,
+      "aggroRadius": 300,
+      "aggroRadiusPerRadius": 8,
+      "aggroIncludesTargetRadius": 1,
+      "summonChaseSpeed": 300,
+      "ownerFollowDistance": 220,
+      "summonerFollowDistance": 220
+    },
+    "segments": null,
+    "family": "ant"
+  },
+  {
+    "sid": "ant_queen",
+    "page": "mobs/Queen_Ant.md",
+    "status": "Aggressive.",
+    "move": "Moderate.",
+    "attack": "Body Damage, lays eggs that hatch into Soldier Ants.",
+    "summary": "Aggressive high-health ant that periodically stops to lay Ant Eggs which hatch Soldier Ants one rarity below her.",
+    "notes": "The Queen Ant chases her target directly at moderate speed but briefly stops in place every time she lays an egg. Eggs are one rarity below the queen and hatch Soldier Ants of that lower rarity; the hatchlings stay near her, return to her position if separated (ignoring other mobs and flowers on the way) and are capped at twenty summoned soldiers according to the zh page. Attacking the queen aggros the Soldier Ants she has already summoned. An Ant Hole releases one Queen Ant of the hole's rarity once the hole drops below 40% health, and a hole-spawned queen stops chasing past a certain distance from her hole. Ant-Hell-2 shows about a second between laying an egg and the Soldier appearing at the same position; laying briefly stops the queen, and requires an active target in the local simulation. 2026-12-04 Garden-2/Garden-AntHole calibration: Garden-AntHole native server clock supersedes arrival-time fits: chase about300, laying starts every approximately1.5s, native laying state lasts about0.3s, and the egg appears at the rear when that state ends. Egg hatching remains about1s. These are rounded recording fits; exact jitter is unresolved.",
+    "rarityGates": [],
+    "unknowns": [
+      "the summoned-soldier cap (20) is given only on the zh page, not the English page",
+      "idle movement is not described; 'wander' is inferred from her roaming aggressive state",
+      "Rounded recording fits and unresolved variables are separated in docs/protocol/garden2-calibration.md; these engine values are not recovered official server constants."
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Queen_Ant.md",
+      "reference/wiki/zh/mobs/蚁后.md",
+      "docs/protocol/evidence/ant-hell-ai.json",
+      "docs/protocol/evidence/ant-hell2-ai.json",
+      "docs/protocol/garden2-calibration.md",
+      "docs/protocol/garden-ant-hole-evidence.md"
+    ],
+    "aggro": "aggressive",
+    "aggroMinRarity": "common",
+    "idle": "wander",
+    "pursuit": "direct",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact",
+      "summon"
+    ],
+    "defenseKinds": [],
+    "spawns": [
+      {
+        "mob": "ant_egg",
+        "count": null,
+        "trigger": "periodic",
+        "intervalSeconds": 1.5
+      }
+    ],
+    "mechanics": {
+      "eggRarityOffset": 1,
+      "soldierSummonCap": 20,
+      "idleSpeed": 90,
+      "movementResponse": 10,
+      "eggHatchSeconds": 1.0,
+      "eggLayPauseSeconds": 0.3,
+      "holeLeashDistance": 1100,
+      "chaseSpeed": 300
+    },
+    "segments": null,
+    "family": "ant"
+  },
+  {
+    "sid": "ant_hole",
+    "page": "mobs/Ant_Hole.md",
+    "status": "Passive.",
+    "move": "Stationary.",
+    "attack": "Body Damage.",
+    "summary": "Stationary passive structure mob that releases ants in waves as it loses health, ending with a Queen Ant.",
+    "notes": "An Ant Hole spawns three Baby Ants, two Worker Ants and one Soldier Ant around itself when it appears, then releases more ants as it is damaged: five Baby Ants, eight Worker Ants, twenty-six Soldier Ants and one Queen Ant in total; the Queen inherits the hole rarity, while the other ants may be the same rarity or one lower, with the Queen coming out only when the hole is low on health (below 40% per the Queen Ant page). Baby Ants and Worker Ants tend to come out before Soldier Ants, and hitting the hole aggros all Worker Ants that belong to it. The ants released per hole are a fixed total, so a hole that regenerates before being hit again releases no extra ants. As of April 2024 all rarities are attackable and deal contact damage instead of being enterable. 2026-12-04 Garden-2/Garden-AntHole calibration: Garden-AntHole records exact-centre, overlapping births and both same-rarity/one-lower non-queen ants. The 50% lower-rarity chance and HP curves are LOCAL fits: Baby [1,.93], Worker [.95,.6], Soldier [.65,0]. The Soldier curve reproduces eight extra Soldiers at HP108/255; the old [.85,0] incorrectly released twelve. Observed completed Common lifetime total is 5/8/25/1, conflicting with the English wiki Soldier total26, which is retained pending another isolated lifetime sample. A same-rarity Digger is directly observed in the Common death volley; its 2% probability comes only from the current zh page.",
+    "rarityGates": [],
+    "unknowns": [
+      "release interval between ant waves is not stated",
+      "the zh page gives different totals (4 Baby Ants, 7 Worker Ants, 25 Soldier Ants, 1 Queen) plus a 2% Digger on death, and puts the Queen at 1/4 health rather than 40%",
+      "speedClass is not applicable (the mob is stationary)",
+      "Rounded recording fits and unresolved variables are separated in docs/protocol/garden2-calibration.md; these engine values are not recovered official server constants."
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Ant_Hole.md",
+      "reference/wiki/zh/mobs/蚁穴.md",
+      "docs/protocol/garden2-calibration.md",
+      "docs/protocol/garden-ant-hole-evidence.md"
+    ],
+    "aggro": "passive",
+    "aggroMinRarity": null,
+    "idle": "stationary",
+    "pursuit": "none",
+    "speedClass": null,
+    "attackKinds": [
+      "contact",
+      "summon"
+    ],
+    "defenseKinds": [],
+    "spawns": [
+      {
+        "mob": "ant_baby",
+        "count": 5,
+        "trigger": "on_damage",
+        "intervalSeconds": null
+      },
+      {
+        "mob": "ant_worker",
+        "count": 8,
+        "trigger": "on_damage",
+        "intervalSeconds": null
+      },
+      {
+        "mob": "ant_soldier",
+        "count": 26,
+        "trigger": "on_damage",
+        "intervalSeconds": null
+      },
+      {
+        "mob": "ant_queen",
+        "count": 1,
+        "trigger": "on_damage",
+        "intervalSeconds": null
+      }
+    ],
+    "mechanics": {
+      "initialBabyAnts": 3,
+      "initialWorkerAnts": 2,
+      "initialSoldierAnts": 1,
+      "totalBabyAnts": 5,
+      "totalWorkerAnts": 8,
+      "totalSoldierAnts": 26,
+      "queenAnts": 1,
+      "queenSpawnHealthPercent": 40,
+      "babyReleaseStart": 1,
+      "babyReleaseEnd": 0.93,
+      "workerReleaseStart": 0.95,
+      "workerReleaseEnd": 0.6,
+      "soldierReleaseStart": 0.65,
+      "soldierReleaseEnd": 0,
+      "lowerRarityAntChance": 0.5,
+      "diggerSpawnChancePercent": 2
+    },
+    "segments": null,
+    "family": "ant"
+  },
+  {
+    "sid": "beetle",
+    "page": "mobs/Beetle.md",
+    "status": "Aggressive.",
+    "move": "Moderately Fast.",
+    "attack": "Body Damage",
+    "summary": "Fast aggressive Desert mob that charges directly at its target but rotates slowly.",
+    "notes": "Beetles are aggressive at every rarity: entering the aggression radius, or provoking with Light Bulb or Uranium, makes them charge directly at moderately fast speed, faster than an unmodified player. They turn slowly and move slowly while turning, so circling them makes them overshoot. Beetles hatched from Beetle Eggs are yellow-tinted, summon-tagged and only aggro on hostile mobs and flowers; they do not damage the player.",
+    "rarityGates": [],
+    "unknowns": [
+      "turn rate and aggression radius are not stated numerically",
+      "no numeric speed beyond the 'Moderately Fast' move class"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Beetle.md",
+      "reference/wiki/zh/mobs/甲虫.md",
+      "docs/protocol/evidence/ant-hell-ai.json"
+    ],
+    "aggro": "aggressive",
+    "aggroMinRarity": "common",
+    "idle": "wander",
+    "pursuit": "direct",
+    "speedClass": "moderately_fast",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "summonChaseSpeed": 350,
+      "ownerFollowDistance": 220,
+      "movementResponse": 6
+    },
+    "segments": null,
+    "family": "beetle"
+  },
+  {
+    "sid": "hornet",
+    "page": "mobs/Hornet.md",
+    "status": "Aggressive.",
+    "move": "Moderate.",
+    "attack": "Body Damage, and shoots missiles toward its target.",
+    "summary": "Aggressive ranged mob that holds a set distance and fires recoil missiles which get predictive and faster at higher rarity.",
+    "notes": "Hornets are aggressive at every rarity: on aggro they approach to a fixed stand-off distance and hover there like a Crab, then spin 180 degrees and fire the missile on their back, taking recoil away from the target. Epic+ Hornets lead their shots by predicting target movement, and Legendary+ Hornets fire noticeably faster; missiles are separate entities with their own health and can be destroyed. At Super+ the Hornet also summons up to five Ultra Hornets from its back (never more than five alive at once) and, after a brief wind-up, performs a clockwise spinning attack that fires three volleys of missiles one rarity below itself. 2026-12-04 Garden-2/Garden-AntHole calibration: Garden-2 confirms native type2 mounted missile radius11/30 of body and rear distance47/30, same-handle release, reload about.55s, and about.3s locked firing windup with decaying movement. Epic+ constant-velocity interception at windup start with prediction speed800 best fits stable targets; this is separate from measured cruise speed600. Launch2200, response8/s and braking8/s are LOCAL exponential fits. Rounded release periods E/L/M/Ultra=1.75/1.55/1.25/1.25s are fits; lower tiers use the unmeasured1.75s fallback. Aggro500+12*bodyRadius+targetRadius and firing surface gap1200 are LOCAL fits affected by Poo, scan delay and other friendly targets. Hover distance, recoil140 and Super special constants remain unisolated. Follow-up recording check: normal pursuit keeps the head facing the current flower independently of velocity, and the hover band has no tangential drive. Only the locked firing windup temporarily points the head backward; Super spin remains separate. Garden-SuperHornet correction: nearby targets do not trigger active radial retreat. Disable retreat drive; preserve follow drive, firing recoil and current-flower facing. Near-target tracks can have tangential displacement, so they do not establish a zero total velocity or an exact hover threshold. Super+ special attacks remain uncalibrated in this pass.",
+    "rarityGates": [
+      {
+        "minRarity": "epic",
+        "effect": "predicts target movement when firing missiles"
+      },
+      {
+        "minRarity": "legendary",
+        "effect": "fires missiles noticeably faster"
+      },
+      {
+        "minRarity": "super",
+        "effect": "summons up to five Ultra Hornets and performs a spinning missile-volley attack"
+      }
+    ],
+    "unknowns": [
+      "missile firing interval is not stated numerically",
+      "preferred stand-off distance is not stated",
+      "spin-attack duration is only given as 'several seconds'",
+      "the three-volley count and the one-rarity-below missile rarity come from the zh page; idle 'curve_wander' is inferred from the passive-state description",
+      "Runtime timing/distance approximations remain local choices: missileRecoil, fastFireIntervalScale, summonerFollowDistance; wiki establishes the mechanism but not these exact constants.",
+      "LOCAL spin parameters pending frame calibration: specialWindupSeconds, specialSpinSeconds, specialIntervalSeconds, spinOrbitRadius, spinMissilesPerVolley, specialSpinTurns.",
+      "Rounded recording fits and unresolved variables are separated in docs/protocol/garden2-calibration.md; these engine values are not recovered official server constants."
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Hornet.md",
+      "reference/wiki/zh/mobs/黄蜂.md",
+      "docs/protocol/evidence/ant-hell-ai.json",
+      "docs/protocol/garden2-calibration.md",
+      "docs/protocol/garden-hornet-bee-evidence.md",
+      "docs/protocol/garden-superhornet-calibration.md"
+    ],
+    "aggro": "aggressive",
+    "aggroMinRarity": "common",
+    "idle": "curve_wander",
+    "pursuit": "strafe",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact",
+      "missile"
+    ],
+    "defenseKinds": [],
+    "spawns": [
+      {
+        "mob": "hornet",
+        "count": 5,
+        "trigger": "periodic",
+        "intervalSeconds": null
+      }
+    ],
+    "mechanics": {
+      "missilePredictionMinRarity": "epic",
+      "fastFireMinRarity": "legendary",
+      "superSummonMinRarity": "super",
+      "superSummonCount": 5,
+      "superSpinMissileVolleys": 3,
+      "chaseSpeed": 300,
+      "idleSpeed": 90,
+      "movementResponse": 10,
+      "missileRecoil": 140,
+      "fastFireIntervalScale": 0.65,
+      "summonerFollowDistance": 220,
+      "specialWindupSeconds": 0.3,
+      "specialSpinSeconds": 3,
+      "specialIntervalSeconds": 8,
+      "spinOrbitRadius": 120,
+      "spinMissilesPerVolley": 24,
+      "specialSpinTurns": 3,
+      "missileSpeed": 600,
+      "missileLaunchSpeed": 2200,
+      "missileSpeedResponse": 8,
+      "missilePredictionSpeed": 800,
+      "missileWindupSeconds": 0.3,
+      "missileWindupBrakeResponse": 8,
+      "missileReloadDelay": 0.55,
+      "missileIntervalSeconds": 1.75,
+      "missileIntervalRarity3": 1.75,
+      "missileIntervalRarity4": 1.55,
+      "missileIntervalRarity5": 1.25,
+      "missileIntervalRarity6": 1.25,
+      "missileRange": 1200,
+      "missileRangeIncludesRadii": true,
+      "aggroRadius": 500,
+      "aggroRadiusPerRadius": 12,
+      "aggroIncludesTargetRadius": 1,
+      "strafeSpeedScale": 0,
+      "retreatSpeedScale": 0
+    },
+    "segments": null,
+    "family": "hornet"
+  },
+  {
+    "sid": "centipede",
+    "page": "mobs/Centipede.md",
+    "status": "Passive, Neutral.",
+    "move": "Moderate.",
+    "attack": "Body Damage.",
+    "summary": "Ten-segment Garden centipede whose head follows a slow curved path; it stays passive below Epic and retaliates at Epic+.",
+    "notes": "The head of a Garden Centipede wanders in slow curves and is passive below Epic; Epic+ heads are neutral and chase whoever damaged them or triggered a nearby Light Bulb, at moderate speed. Each of the other nine segments simply follows the head or the segment it is attached to, so the chain trails the head's path, and destroying a middle segment promotes the segment behind it to a new head that chases the flower which broke the chain at Epic+, or continues passive movement below Epic. A centipede therefore splits into two when cut in the middle, and each destroyed segment changes the chain's direction. Garden-SuperHornet overrides the local English wiki snapshot gate: Common/Unusual/Rare are passive, including surviving heads promoted by a cut; Epic+ promotes into retaliation against the killer. Passive original and promoted heads move at25 with heading base +/-0.006*t +0.6*sin(0.1*t+phase), without timed heading resets or pauses. Epic+ chase heads face the current flower directly and sustain300. Intact followers need not set their own aggression bit. Nonlethal body-hit propagation has not been isolated.",
+    "rarityGates": [
+      {
+        "minRarity": "epic",
+        "effect": "head becomes neutral and chases its attacker"
+      }
+    ],
+    "unknowns": [
+      "aggression radius is not stated",
+      "the English page puts the neutral gate at Rare while the zh page puts it at Epic",
+      "English snapshot says Rare+; Chinese snapshot and recorded successors establish Epic+. Phase/turn-sign distributions remain local; preserve facing at curve initialization. Nonlethal middle-segment retaliation is unisolated."
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Centipede.md",
+      "reference/wiki/zh/mobs/蜈蚣.md",
+      "docs/protocol/evidence/ant-hell-ai.json",
+      "docs/protocol/garden-superhornet-calibration.md"
+    ],
+    "aggro": "neutral",
+    "aggroMinRarity": "epic",
+    "idle": "wander",
+    "pursuit": "direct",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "segmentCount": 10,
+      "massiveSegmentMaxCount": 50,
+      "massiveSpawnMaxRarity": "rare",
+      "idleSpeed": 25,
+      "chaseSpeed": 300,
+      "faceMovementDrive": true,
+      "idleSineAmplitude": 0.6,
+      "idleSineFrequency": 0.1,
+      "idleCurveTurn": 0.006
+    },
+    "segments": {
+      "bodySid": "centipede_body",
+      "count": 10
+    },
+    "family": "centipede"
+  },
+  {
+    "sid": "centipede_body",
+    "page": "mobs/Centipede.md",
+    "status": "Passive, Neutral.",
+    "move": "Moderate.",
+    "attack": "Body Damage.",
+    "summary": "Follow-the-leader body segment of the Garden Centipede; it has no AI of its own until the chain is cut.",
+    "notes": "A body segment does not navigate: it follows the head or the segment it is attached to, so the whole chain trails the head's path. A body segment only acts like a head once the segment in front of it is destroyed, and at Epic+ it then chases the flower that destroyed that segment, while lower rarities keep moving passively, splitting the centipede in two. Body segments carry the same health, body damage and armour as the head and roll their own drops independently. A body segment that would spawn inside a wall does not spawn at all. Garden-SuperHornet overrides the local English wiki snapshot gate: Common/Unusual/Rare are passive, including surviving heads promoted by a cut; Epic+ promotes into retaliation against the killer. Passive original and promoted heads move at25 with heading base +/-0.006*t +0.6*sin(0.1*t+phase), without timed heading resets or pauses. Epic+ chase heads face the current flower directly and sustain300. Intact followers need not set their own aggression bit. Nonlethal body-hit propagation has not been isolated.",
+    "rarityGates": [
+      {
+        "minRarity": "epic",
+        "effect": "the chain it belongs to becomes neutral and chases attackers"
+      }
+    ],
+    "unknowns": [
+      "idle is inherited from the chain, not an independent wander state (schema has no 'follow' idle value)",
+      "follow spacing and per-segment turn rate are not stated",
+      "English snapshot says Rare+; Chinese snapshot and recorded successors establish Epic+. Phase/turn-sign distributions remain local; preserve facing at curve initialization. Nonlethal middle-segment retaliation is unisolated."
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Centipede.md",
+      "reference/wiki/zh/mobs/蜈蚣（身体）.md",
+      "docs/protocol/evidence/ant-hell-ai.json",
+      "docs/protocol/garden-superhornet-calibration.md"
+    ],
+    "aggro": "neutral",
+    "aggroMinRarity": "epic",
+    "idle": "wander",
+    "pursuit": "segment",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "segmentCount": 10,
+      "respawnsAsHeadWhenCut": true,
+      "chaseSpeed": 300,
+      "idleSpeed": 25,
+      "segmentCatchupMargin": 10,
+      "faceMovementDrive": true,
+      "idleSineAmplitude": 0.6,
+      "idleSineFrequency": 0.1,
+      "idleCurveTurn": 0.006
+    },
+    "segments": {
+      "bodySid": null,
+      "count": 10
+    },
+    "family": "centipede"
+  },
+  {
+    "sid": "centipede_evil",
+    "page": "mobs/Centipede_(Jungle).md",
+    "status": "Aggressive.",
+    "move": "Moderate.",
+    "attack": "Body Damage",
+    "summary": "Jungle centipede variant that is aggressive at every rarity and charges its target directly.",
+    "notes": "The Jungle Centipede (previously Evil Centipede) is aggressive at every rarity: it only wanders when no player or friendly unit is nearby, and otherwise charges directly at moderate speed. Its nine body segments follow the segment ahead, and cutting a middle segment turns the rear half into a new head that attacks the flower that broke the chain. It has exactly the same health and body damage as the Garden Centipede; its Grapes and Iris drops are poisonous petals but the mob itself inflicts no poison.",
+    "rarityGates": [],
+    "unknowns": [
+      "aggression radius is not stated",
+      "the English page title still says 'Centipede (Jungle)' though a rename to 'Evil Centipede' is proposed",
+      "Jungle supports ~300 chase and ~25 idle platforms; exact turn response remains unmeasured"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Centipede_(Jungle).md",
+      "reference/wiki/zh/mobs/蜈蚣（邪恶）.md",
+      "docs/protocol/evidence/jungle-behavior-analysis.json"
+    ],
+    "aggro": "aggressive",
+    "aggroMinRarity": "common",
+    "idle": "wander",
+    "pursuit": "direct",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "segmentCount": 10,
+      "massiveSegmentMaxCount": 50,
+      "inflictsPoison": false,
+      "chaseSpeed": 300,
+      "idleSpeed": 25
+    },
+    "segments": {
+      "bodySid": "centipede_evil_body",
+      "count": 10
+    },
+    "family": "centipede"
+  },
+  {
+    "sid": "centipede_evil_body",
+    "page": "mobs/Centipede_(Jungle).md",
+    "status": "Aggressive.",
+    "move": "Moderate.",
+    "attack": "Body Damage",
+    "summary": "Body segment of the Jungle Centipede; it follows the segment ahead and becomes a new aggressive head when cut.",
+    "notes": "The segment follows the head or the segment it is attached to and has no independent targeting while the chain is intact. When the segment in front of it is destroyed, it behaves as a new head and charges the flower that destroyed that segment, so hitting the middle of a Jungle Centipede splits it into two aggressive halves. Segments share the head's health, body damage and armour and drop loot independently, and a segment that would spawn inside a wall is not created.",
+    "rarityGates": [],
+    "unknowns": [
+      "per-segment turn response; initial wire spacing is about 2r, not a permanent rigid constraint",
+      "isolated promoted head speed is provisionally shared with its head species"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Centipede_(Jungle).md",
+      "reference/wiki/zh/mobs/蜈蚣（邪恶）（身体）.md",
+      "docs/protocol/evidence/jungle-behavior-analysis.json"
+    ],
+    "aggro": "aggressive",
+    "aggroMinRarity": "common",
+    "idle": "wander",
+    "pursuit": "segment",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "segmentCount": 10,
+      "respawnsAsHeadWhenCut": true,
+      "chaseSpeed": 300,
+      "idleSpeed": 25
+    },
+    "segments": {
+      "bodySid": null,
+      "count": 10
+    },
+    "family": "centipede"
+  },
+  {
+    "sid": "centipede_desert",
+    "page": "mobs/Centipede_(Desert).md",
+    "status": "Passive, Neutral",
+    "move": "Very Fast.",
+    "attack": "Body Damage",
+    "summary": "Very fast Desert centipede that is passive below Epic, turns neutral at Epic+, and periodically burrows under the sand.",
+    "notes": "The Desert Centipede is the third fastest mob in the game and is passive below Epic, becoming neutral at Epic+ so that it chases whoever damages it or triggers a nearby Light Bulb at very fast speed. Every few seconds it burrows under the sand like the Worm, greying out its segments and removing their hitbox, then resurfaces shortly after; it also reverses direction when it hits a map edge. Cutting a middle segment promotes the segment behind it to a new head that chases the flower that broke the chain, and sub-Rare chains also change direction whenever a segment is destroyed.",
+    "rarityGates": [
+      {
+        "minRarity": "epic",
+        "effect": "becomes neutral and chases its attacker instead of staying passive"
+      }
+    ],
+    "unknowns": [
+      "burrow interval and underground duration are only given as 'every few seconds' / 'shortly'",
+      "aggression radius is not stated",
+      "whether sub-Epic rarities ever burrow is not stated"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Centipede_(Desert).md",
+      "reference/wiki/zh/mobs/蜈蚣（沙漠）.md"
+    ],
+    "aggro": "neutral",
+    "aggroMinRarity": "epic",
+    "idle": "wander",
+    "pursuit": "burrow",
+    "speedClass": "very_fast",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "segmentCount": 10,
+      "massiveSegmentMaxCount": 50,
+      "burrowIntervalSeconds": null,
+      "burrowRemovesHitbox": true
+    },
+    "segments": {
+      "bodySid": "centipede_desert_body",
+      "count": 10
+    },
+    "family": "centipede"
+  },
+  {
+    "sid": "centipede_desert_body",
+    "page": "mobs/Centipede_(Desert).md",
+    "status": "Passive, Neutral",
+    "move": "Very Fast.",
+    "attack": "Body Damage",
+    "summary": "Body segment of the Desert Centipede; it follows the chain, burrows with it, and becomes a new head when cut.",
+    "notes": "The segment follows the head or the segment it is attached to, so the whole chain trails the head and burrows and resurfaces together, greying out with no hitbox while underground. If the segment in front of it is destroyed it becomes a new head and chases the flower that destroyed that segment. Segments carry the head's health, body damage and armour and drop loot independently; a segment that would spawn inside a wall is not created.",
+    "rarityGates": [
+      {
+        "minRarity": "epic",
+        "effect": "the chain becomes neutral and chases attackers"
+      }
+    ],
+    "unknowns": [
+      "idle is inherited from the chain (schema has no 'follow' idle value)",
+      "burrow timing per segment is not stated",
+      "follow spacing and per-segment turn rate are not stated"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Centipede_(Desert).md",
+      "reference/wiki/zh/mobs/蜈蚣（沙漠）（身体）.md"
+    ],
+    "aggro": "neutral",
+    "aggroMinRarity": "epic",
+    "idle": "wander",
+    "pursuit": "segment",
+    "speedClass": "very_fast",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "segmentCount": 10,
+      "burrowRemovesHitbox": true,
+      "respawnsAsHeadWhenCut": true
+    },
+    "segments": {
+      "bodySid": null,
+      "count": 10
+    },
+    "family": "centipede"
+  },
+  {
+    "sid": "square",
+    "page": "mobs/Square_(Mob).md",
+    "status": "Passive.",
+    "move": "Very Slow.",
+    "attack": "Body Damage",
+    "summary": "Extremely rare passive drifter that can replace any mob spawn and always drops a Common Square petal.",
+    "notes": "The Square drifts slowly while rotating and only changes direction when it collides with a wall, and it never leaves this passive state even under Uranium, Honey or Light Bulb. It has a 0.001% (1 in 100,000) chance to replace any mob spawn anywhere a mob can spawn, which makes finding one far harder than killing it. It always drops a Common Square petal at every rarity and gives the same XP at every rarity.",
+    "rarityGates": [],
+    "unknowns": [
+      "the zh page quotes the spawn chance as 0.0001%, ten times rarer than the English 0.001%",
+      "rotation speed and drift speed are not stated numerically"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Square_(Mob).md",
+      "reference/wiki/zh/mobs/正方形（生物）.md"
+    ],
+    "aggro": "passive",
+    "aggroMinRarity": null,
+    "idle": "drift",
+    "pursuit": "none",
+    "speedClass": "very_slow",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "spawnReplaceChancePercent": 0.001,
+      "spawnReplaceOneIn": 100000,
+      "alwaysDropsCommonSquare": true
+    },
+    "segments": null,
+    "family": "square"
+  },
+  {
+    "sid": "ladybug_dark",
+    "page": "mobs/Ladybug_(Jungle).md",
+    "status": "Neutral.",
+    "move": "Moderate.",
+    "attack": "Body Damage",
+    "summary": "Dark-red Jungle Ladybug variant that is neutral at every rarity and otherwise fights like the common Ladybug.",
+    "notes": "The Jungle Ladybug is the variant players call the Dark Ladybug: it is neutral at every rarity, so it turns aggressive and chases directly at moderate speed as soon as it is damaged or provoked by Light Bulb or Uranium, and reverts to passive wandering when its provoker dies. Idle movement is random straight lines with pauses, like the common Ladybug. It shares the Shiny Ladybug's higher health (85 at Common versus 60 for the common Ladybug) while keeping Ladybug body damage, and it only spawns in Jungle. 2026-12-04 Ocean/Ocean-2/Jungle calibration: see docs/protocol/ocean-jungle-calibration.md for observed intervals, fits and unresolved values. These are reconstruction fits, not recovered official server constants.",
+    "rarityGates": [],
+    "unknowns": [
+      "aggression radius is not stated",
+      "no separate spawn-rate figure is given for the Jungle variant",
+      "the English page title is 'Ladybug (Jungle)'; only the trivia and the zh page use 'Dark Ladybug'"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Ladybug_(Jungle).md",
+      "reference/wiki/zh/mobs/瓢虫（深色）.md",
+      "docs/protocol/ocean-jungle-calibration.md"
+    ],
+    "aggro": "neutral",
+    "aggroMinRarity": "common",
+    "idle": "wander",
+    "pursuit": "direct",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "retainTargetUntilDeath": true
+    },
+    "segments": null,
+    "family": "ladybug"
+  },
+  {
+    "sid": "ladybug_shiny",
+    "page": "mobs/Ladybug_(Shiny).md",
+    "status": "Passive, Neutral.",
+    "move": "Moderate.",
+    "attack": "Body Damage",
+    "summary": "Very rare yellow Desert Ladybug variant, passive below Rare and neutral at Rare+, and the only source of Yggdrasil.",
+    "notes": "The Shiny Ladybug behaves like the common Ladybug: passive at Common and Unusual, neutral at Rare+ where it chases whatever damaged or provoked it at moderate speed until one side dies or it loses sight of the target. It spawns very rarely in Desert (0.1% of Desert spawns, with one zone at roughly 1.23%) and is the only mob that drops Yggdrasil, at Legendary and above. Light Bulb and Uranium provoke it at any rarity.",
+    "rarityGates": [
+      {
+        "minRarity": "rare",
+        "effect": "becomes neutral and chases its attacker; lower rarities stay passive unless provoked"
+      },
+      {
+        "minRarity": "legendary",
+        "effect": "can drop the Yggdrasil petal"
+      }
+    ],
+    "unknowns": [
+      "aggression radius is not stated",
+      "sight-loss / chase-abandon distance is not stated"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Ladybug_(Shiny).md",
+      "reference/wiki/zh/mobs/瓢虫（黄色）.md"
+    ],
+    "aggro": "neutral",
+    "aggroMinRarity": "rare",
+    "idle": "wander",
+    "pursuit": "direct",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "desertSpawnChancePercent": 0.1,
+      "shinyZoneSpawnChancePercent": 1.23
+    },
+    "segments": null,
+    "family": "ladybug"
+  },
+  {
+    "sid": "spider",
+    "page": "mobs/Spider.md",
+    "status": "Aggressive",
+    "move": "Moderate, Moderately Fast",
+    "attack": "Body Damage, Poison; lays down Webs (Legendary+)",
+    "summary": "Aggressive mob that deals poison on contact, is immune to webs, and leaves its own web trail from Legendary+.",
+    "notes": "Spiders are aggressive at every rarity with a much larger aggression radius than other aggressive mobs, and they chase directly, dealing poison damage on contact in addition to body damage. They are immune to Web and Electric Web (neither slows nor damages them) while from Legendary+ they lay webs of their own as they move, leaving a slowing trail; their speed is Moderate up to Epic and Moderately Fast from Legendary+, faster than an unmodified player. At Super+ they periodically spin in place three times and drop an enormous web that can pin most nearby players. 2026-12-04 Garden-2/Garden-AntHole calibration: Garden-2 confirms that Legendary+ normal weaving begins on the alerted transition, even before substantial movement, and then repeats at about.6s; idle moving Spiders do not weave. Normal web radius=.7*body and TTL about10s are measured. Chase is288 through Epic and360 from Legendary; idle about120. Aggro900*1.3^rarityId is only a LOCAL fit to Unusual/Epic/Legendary boundary samples, with other rarities extrapolated and Poo/other targets unresolved. Super spin constants remain uncalibrated.",
+    "rarityGates": [
+      {
+        "minRarity": "legendary",
+        "effect": "periodically lays its own webs while moving"
+      },
+      {
+        "minRarity": "super",
+        "effect": "spins in place and lays an enormous web"
+      }
+    ],
+    "unknowns": [
+      "web-laying interval is not stated",
+      "giant web radius is not stated (zh page estimates a diameter near 1000)",
+      "poison duration is not stated, only per-hit poison totals and per-second values",
+      "the three spins and the mob-faction ownership of its webs come from the zh page",
+      "LOCAL spin parameters pending frame calibration: specialWindupSeconds, specialSpinSeconds, specialIntervalSeconds, specialSpinTurns, giantWebRadius, giantWebLifetime.",
+      "Rounded recording fits and unresolved variables are separated in docs/protocol/garden2-calibration.md; these engine values are not recovered official server constants."
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Spider.md",
+      "reference/wiki/zh/mobs/蜘蛛.md",
+      "docs/protocol/evidence/ant-hell-ai.json",
+      "docs/protocol/garden2-calibration.md",
+      "docs/protocol/garden-spider-dandelion-evidence.md"
+    ],
+    "aggro": "aggressive",
+    "aggroMinRarity": "common",
+    "idle": "wander",
+    "pursuit": "direct",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact",
+      "poison_contact",
+      "web_trail"
+    ],
+    "defenseKinds": [
+      "immune_web"
+    ],
+    "spawns": [],
+    "mechanics": {
+      "webTrailMinRarity": "legendary",
+      "giantWebMinRarity": "super",
+      "giantWebSpinTurns": 3,
+      "speedUpMinRarity": "legendary",
+      "chaseSpeed": 288,
+      "aggroRadius": 900,
+      "movementResponse": 10,
+      "webRadiusScale": 0.7,
+      "webTrailIntervalSeconds": 0.6,
+      "specialWindupSeconds": 0.3,
+      "specialSpinSeconds": 1.5,
+      "specialIntervalSeconds": 8,
+      "specialSpinTurns": 3,
+      "giantWebRadius": 500,
+      "giantWebLifetime": 10,
+      "highRarityChaseSpeed": 360,
+      "idleSpeed": 120,
+      "aggroRadiusRarityScale": 1.3,
+      "web_trailDuration": 10
+    },
+    "segments": null,
+    "family": "spider"
+  }
+]

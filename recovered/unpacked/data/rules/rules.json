@@ -1,0 +1,211 @@
+{
+  "schema": "world.rules/1",
+  "packageId": "world-rules",
+  "version": "2026.12.01-economy",
+  "description": "Local development rules package. Every numeric value states its evidence status; UNKNOWN values are intentionally null and must not be replaced by a guess.",
+  "parameters": {
+    "craft.materialCount": {
+      "value": 5,
+      "unit": "petals",
+      "status": "LOCAL-CHOICE",
+      "note": "Each attempt in Guests::craft needs five selected copies. Craft-All batches retry selected survivors until fewer than five remain; special recipes remain disabled. See docs/economy.md and docs/protocol/evidence/craft-all.json."
+    },
+    "craft.commonBaseChance": {
+      "value": 0.64,
+      "unit": "probability",
+      "status": "LOCAL-CHOICE",
+      "note": "Guests::craft uses 0.64 / 2^sourceRarity. Common Rose's local original-client display agrees; official server odds and pity are not recovered."
+    },
+    "craft.failureLossMinimum": {
+      "value": 1,
+      "unit": "petals",
+      "status": "LOCAL-CHOICE",
+      "note": "Session::receive draws a uniform loss in 1..4 for an unsuccessful normal attempt. Original Common Rose UI displays 1-4; other recipes are not inferred."
+    },
+    "craft.failureLossMaximum": {
+      "value": 4,
+      "unit": "petals",
+      "status": "LOCAL-CHOICE",
+      "note": "Upper loss bound of the implemented local normal-craft policy; no official server algorithm is claimed."
+    },
+    "simulation.stepMs": {
+      "value": 50,
+      "unit": "ms",
+      "status": "LOCAL-CHOICE",
+      "note": "W1 host timer cadence kept as the development default. The original server tick rate is not recovered."
+    },
+    "publish.intervalMs": {
+      "value": 100,
+      "unit": "ms",
+      "status": "LOCAL-CHOICE",
+      "note": "W1 projection cadence. It is an engineering value, not a measurement of the original server."
+    },
+    "ai.intervalMs": {
+      "value": 100,
+      "unit": "ms",
+      "status": "LOCAL-CHOICE",
+      "note": "Placeholder cadence for the G2 ecology; no original AI cadence has been recovered."
+    },
+    "save.batchIntervalMs": {
+      "value": 5000,
+      "unit": "ms",
+      "status": "LOCAL-CHOICE",
+      "note": "Reserved batch cadence for noncritical saves; W2 pickup inventory/ledger/outbox commits synchronously in one SQLite transaction."
+    },
+    "simulation.maxCatchUpSteps": {
+      "value": 8,
+      "unit": "steps",
+      "status": "LOCAL-CHOICE",
+      "note": "Bounds catch-up after a stall; the original server's recovery behaviour is unknown."
+    },
+    "coordinates.tileToSimulationUnits": {
+      "value": 512,
+      "unit": "simulation-units/tile",
+      "status": "MEASURED",
+      "note": "Garden embedded grid has 512-unit tiles; the spawn rectangle center agrees with the original consumer. This is a current Garden coordinate measurement.",
+      "evidence": "data/maps/garden.compiled.json#grid.tileWidth=512; the respawn_area center (20736,24320) is the same value the W1 original browser consumed"
+    },
+    "coordinates.simulationToWireUnits": {
+      "value": 1,
+      "unit": "simulation-units/wire-unit",
+      "status": "MEASURED",
+      "note": "W1/W2 original consumer observations confirm 1:1 simulation-to-transform values at the sampled Garden points.",
+      "evidence": "reports/local/w1-all/W1-world-stages.json: component 4 x/y and camera 94/95 were sent as 20736/24320 and rendered at the world point; simulation and wire units are 1:1 in the W1 consumer sample"
+    },
+    "movement.maxSpeed": {
+      "value": 312.5,
+      "unit": "simulation-units/s",
+      "status": "MEASURED",
+      "note": "Fit to 3\u20134 second straight movement in Garden-Shortcut (median 311.98) and Ant-Hell-2 (median 309.39), using median same-tick socket arrival wall times. This is a calibrated default, not an exact recovered official server constant. Near-pointer speed follows frozen f1937 clamp(distance/100,0,1).",
+      "evidence": "docs/protocol/evidence/flower-movement-calibration.json"
+    },
+    "movement.inputTargetStop": {
+      "value": 0.001,
+      "unit": "simulation-units",
+      "status": "LOCAL-CHOICE",
+      "note": "Distance from the reconstructed command-65 target below which the player is treated as stopped."
+    },
+    "player.radius": {
+      "value": 25.0,
+      "unit": "simulation-units",
+      "status": "LOCAL-CHOICE",
+      "note": "W1 browser projection radius that the original renderer consumed; exact collision radius is not separately measured."
+    },
+    "player.maxHealth": {
+      "value": 100.0,
+      "unit": "health",
+      "status": "LOCAL-CHOICE",
+      "note": "W2 player health local choice; the original consumer receives a normalized health byte."
+    },
+    "player.respawnDelayMs": {
+      "value": 0,
+      "unit": "ms",
+      "status": "LOCAL-CHOICE",
+      "note": "No automatic respawn delay. Only a valid original Continue request 91 can request a new life; damage protection is combat.respawn_protection."
+    },
+    "input.attackBit": {
+      "value": 1,
+      "unit": "bit",
+      "status": "LOCAL-CHOICE",
+      "note": "Command 65 field0 bit 0 is treated as attack; the client bitmask is observed, the left/right label mapping is local."
+    },
+    "input.defendBit": {
+      "value": 2,
+      "unit": "bit",
+      "status": "LOCAL-CHOICE",
+      "note": "Command 65 field0 bit 1 is treated as defend; the client bitmask is observed, the left/right label mapping is local."
+    },
+    "input.baselineBit": {
+      "value": 4,
+      "unit": "bit",
+      "status": "LOCAL-CHOICE",
+      "note": "Baseline bit observed in every in-world command 65 sample."
+    },
+    "combat.orbit_speed": {
+      "value": 2,
+      "unit": "rad/s",
+      "status": "LOCAL-CHOICE",
+      "note": "W2 provisional combat rule, consumed by Host/WorldInstance::set_combat_rules. Official value/order is unknown; see docs/combat.md."
+    },
+    "combat.neutral_radius": {
+      "value": 65,
+      "unit": "simulation-units",
+      "status": "LOCAL-CHOICE",
+      "note": "W2 provisional combat rule, consumed by Host/WorldInstance::set_combat_rules. Official value/order is unknown; see docs/combat.md."
+    },
+    "combat.attack_radius": {
+      "value": 110,
+      "unit": "simulation-units",
+      "status": "LOCAL-CHOICE",
+      "note": "W2 provisional combat rule, consumed by Host/WorldInstance::set_combat_rules. Official value/order is unknown; see docs/combat.md."
+    },
+    "combat.defend_radius": {
+      "value": 35,
+      "unit": "simulation-units",
+      "status": "LOCAL-CHOICE",
+      "note": "W2 provisional combat rule, consumed by Host/WorldInstance::set_combat_rules. Official value/order is unknown; see docs/combat.md."
+    },
+    "combat.pickup_radius": {
+      "value": 65,
+      "unit": "simulation-units",
+      "status": "LOCAL-CHOICE",
+      "note": "W2 provisional combat rule, consumed by Host/WorldInstance::set_combat_rules. Official value/order is unknown; see docs/combat.md."
+    },
+    "combat.mob_speed": {
+      "value": 65,
+      "unit": "simulation-units/s",
+      "status": "LOCAL-CHOICE",
+      "note": "W2 provisional combat rule, consumed by Host/WorldInstance::set_combat_rules. Official value/order is unknown; see docs/combat.md."
+    },
+    "combat.mob_aggro_radius": {
+      "value": 550,
+      "unit": "simulation-units",
+      "status": "LOCAL-CHOICE",
+      "note": "W2 provisional combat rule, consumed by Host/WorldInstance::set_combat_rules. Official value/order is unknown; see docs/combat.md."
+    },
+    "combat.projectile_speed": {
+      "value": 500,
+      "unit": "simulation-units/s",
+      "status": "LOCAL-CHOICE",
+      "note": "W2 provisional combat rule, consumed by Host/WorldInstance::set_combat_rules. Official value/order is unknown; see docs/combat.md."
+    },
+    "combat.projectile_lifetime": {
+      "value": 1.8,
+      "unit": "s",
+      "status": "LOCAL-CHOICE",
+      "note": "W2 provisional combat rule, consumed by Host/WorldInstance::set_combat_rules. Official value/order is unknown; see docs/combat.md."
+    },
+    "combat.missile_activation": {
+      "value": 0.5,
+      "unit": "s",
+      "status": "LOCAL-CHOICE",
+      "note": "W2 provisional combat rule, consumed by Host/WorldInstance::set_combat_rules. Official value/order is unknown; see docs/combat.md."
+    },
+    "combat.rose_activation": {
+      "value": 1.5,
+      "unit": "s",
+      "status": "LOCAL-CHOICE",
+      "note": "W2 provisional combat rule, consumed by Host/WorldInstance::set_combat_rules. Official value/order is unknown; see docs/combat.md."
+    },
+    "combat.rose_heal": {
+      "value": 7.5,
+      "unit": "health",
+      "status": "LOCAL-CHOICE",
+      "note": "W2 provisional combat rule, consumed by Host/WorldInstance::set_combat_rules. Official value/order is unknown; see docs/combat.md."
+    },
+    "combat.respawn_protection": {
+      "value": 2,
+      "unit": "s",
+      "status": "LOCAL-CHOICE",
+      "note": "W2 provisional combat rule, consumed by Host/WorldInstance::set_combat_rules. Official value/order is unknown; see docs/combat.md."
+    }
+  },
+  "unknowns": [
+    "official simulation tick rate and publish cadence",
+    "camera and screen projection semantics, including zoom",
+    "movement stop threshold and the unit of a client input distance",
+    "session expiry and wall-clock rotation rules",
+    "official movement speed and acceleration",
+    "the exact left/right attack/defend button assignment behind command 65 bit0/bit1"
+  ]
+}

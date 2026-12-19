@@ -1,0 +1,1020 @@
+[
+  {
+    "sid": "shovel",
+    "page": "petals/Shovel~2.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Burrows the flower underground for 2 seconds, making it untargetable, immune to damage and able to pass through entities, at the cost of being unable to use petals.",
+    "notes": "After reloading, the Shovel stays intact until the player defends; it then burrows the flower for a fixed 2 seconds, and higher rarities only shorten the reload (15.0 s at Common down to 2.0 s at Eternal). While burrowed the flower cannot be damaged except by Worms and Desert Centipedes that are themselves underground, passes through entities, is drawn as a dark grey dot whose size reacts to Air and Soil, and moves more slowly. Magnets stop working while Antennae keeps working and petals can still be picked up by touch, but no petals can be used while underground.",
+    "rarityGates": [],
+    "unknowns": [
+      "Exact movement-speed penalty while underground",
+      "Whether mobs can still target a burrowed flower (the description says untargetable, the Function text only promises damage immunity)"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Shovel~2.md",
+      "reference/wiki/en/petals/Shovel~2.md#Function"
+    ],
+    "ability": "block",
+    "activation": "defend",
+    "params": {
+      "burrowSeconds": 2,
+      "invulnerable": true,
+      "untargetable": true,
+      "phasesThroughEntities": true,
+      "cannotUsePetals": true,
+      "movementSlowed": true,
+      "damageExceptions": [
+        "worm",
+        "desert_centipede"
+      ],
+      "magnetDisabled": true,
+      "antennaeUnaffected": true,
+      "reloadSecondsByRarity": {
+        "common": 15.0,
+        "unusual": 13.1,
+        "rare": 11.8,
+        "epic": 10.1,
+        "legendary": 8.5,
+        "mythic": 6.9,
+        "ultra": 5.2,
+        "super": 3.6,
+        "eternal": 2.0,
+        "unique": 2.0
+      }
+    },
+    "buff": null,
+    "stackable": false,
+    "firstRarity": "common",
+    "reloadSeconds": 15.0,
+    "activationSeconds": 2.0
+  },
+  {
+    "sid": "coin",
+    "page": "petals/Coin.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Plain contact petal that behaves like Basic in the orbit but deals 50% more damage.",
+    "notes": "Coin has no ability of its own: it sits in the orbit and deals contact damage like Basic, with the same 2.5 s reload. The only mechanic the page states is that it deals 50% more damage than a Basic of the same rarity while keeping the same Health, which is why it is described as a filler petal. It is obtained only by trading other petals to the Desert Trader.",
+    "rarityGates": [],
+    "unknowns": [
+      "Any Function-section mechanic beyond the 50% damage increase over Basic (the Function heading is empty)"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Coin.md"
+    ],
+    "ability": "contact",
+    "activation": "attack_or_defend",
+    "params": {
+      "damageMultiplierVsBasic": 1.5,
+      "healthMultiplierVsBasic": 1.0
+    },
+    "buff": null,
+    "stackable": null,
+    "firstRarity": "common",
+    "reloadSeconds": 2.5,
+    "activationSeconds": null
+  },
+  {
+    "sid": "chip",
+    "page": "petals/Poker_Chip.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Contact petal with 90% evasion against damage dealt to the petal itself, which lets it strike the same target repeatedly.",
+    "notes": "Chip (Poker Chip) evades 90% of the damage instances dealt to the petal itself, not to the flower, and Lightning damage is not evaded. Because it survives most hits it can strike one target many times, about 10 hits on average per life, so its effective damage greatly exceeds its listed value against high-body-damage mobs. The petal can also be gambled in the Plinko menu, which is the only other use the page records.",
+    "rarityGates": [],
+    "unknowns": [
+      "Whether evasion also applies to poison, radiation and other non-lightning damage-over-time ticks"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Poker_Chip.md",
+      "reference/wiki/en/petals/Poker_Chip.md#Function"
+    ],
+    "ability": "block",
+    "activation": "attack_or_defend",
+    "params": {
+      "evasionChance": 0.9,
+      "evasionAppliesTo": "self",
+      "lightningExempt": true,
+      "expectedHitsPerTarget": 10,
+      "plinkoEligible": true
+    },
+    "buff": null,
+    "stackable": null,
+    "firstRarity": "common",
+    "reloadSeconds": 2.5,
+    "activationSeconds": null
+  },
+  {
+    "sid": "card",
+    "page": "petals/Card.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Contact petal whose four suits carry fixed but different stats and are re-rolled at random each time the current suit dies.",
+    "notes": "Card starts as the spade suit; when the current suit is destroyed the next respawn picks one of the four suits (spade, club, heart, diamond) at random and it keeps that suit until it dies again, while unequipping resets it to spade. The two black suits are the durable ones and the two red suits hit harder, so the petal's damage and health swap with the active suit (Common: spade 5/30, club 10/25, heart 15/20, diamond 20/15 damage/health). The suit roll is not affected by the Luck talent.",
+    "rarityGates": [],
+    "unknowns": [
+      "Whether the suit roll is a uniform 1/4 (stated only in the Trivia section)"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Card.md",
+      "reference/wiki/en/petals/Card.md#Function"
+    ],
+    "ability": "transform",
+    "activation": "on_break",
+    "params": {
+      "suits": [
+        "spade",
+        "club",
+        "heart",
+        "diamond"
+      ],
+      "suitChance": 0.25,
+      "initialSuit": "spade",
+      "resetSuitOnUnequip": "spade",
+      "luckAffected": false,
+      "damageBySuitCommon": {
+        "spade": 5,
+        "club": 10,
+        "heart": 15,
+        "diamond": 20
+      },
+      "healthBySuitCommon": {
+        "spade": 30,
+        "club": 25,
+        "heart": 20,
+        "diamond": 15
+      }
+    },
+    "buff": null,
+    "stackable": null,
+    "firstRarity": "rare",
+    "reloadSeconds": 2.5,
+    "activationSeconds": null
+  },
+  {
+    "sid": "moon",
+    "page": "petals/Moon_Rock.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Huge, slow petal that becomes the orbit centre, so all other petals orbit Moon instead of the flower.",
+    "notes": "Moon replaces the flower as the orbit centre: every other petal circles Moon, wearable petals are excluded, and Moon itself does not rotate in that orbit. It moves slowly, does not drift back toward the flower, and is pushed away by Bubble and Magic Bubble as if it were a flower. Its size scales with rarity (radius 25 at Common, +25 per rarity step up to 225 at Eternal) and it has the longest reload at 100 s.",
+    "rarityGates": [
+      {
+        "minRarity": "ultra",
+        "effect": "Dropped by Ultra+ Rock mobs; Common-Mythic copies exist only through the Assembler (100,000 Rocks of that rarity)."
+      }
+    ],
+    "unknowns": [
+      "Exact movement speed of Moon",
+      "Strength of the Bubble / Magic Bubble impulse applied to Moon"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Moon_Rock.md",
+      "reference/wiki/en/petals/Moon_Rock.md#Function"
+    ],
+    "ability": "passive",
+    "activation": "passive",
+    "params": {
+      "radiusCommon": 25,
+      "radiusPerRarityStep": 25,
+      "isOrbitAnchorForPetals": true,
+      "anchorExcludesWearables": true,
+      "rotatesInOrbit": false,
+      "driftsTowardFlower": false,
+      "affectedByBubble": true,
+      "affectedByMagicBubble": true
+    },
+    "buff": null,
+    "stackable": false,
+    "firstRarity": "ultra",
+    "reloadSeconds": 100.0,
+    "activationSeconds": null
+  },
+  {
+    "sid": "privet",
+    "page": "petals/Privet_Berry.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Poison petal that instantly adds extra poison damage equal to 0.2 seconds of the target's current poison damage per second.",
+    "notes": "Privet deals no poison on its own; against a target that is already poisoned, each hit adds poison damage equal to 0.2 s of that target's current poison DPS (a Super Iris at 51,030 DPS yields 10,206 extra damage per hit). A target that is not poisoned, or a loadout made only of Privets, therefore takes nothing from it. It has no Health attribute yet is still destructible: any single hit destroys it.",
+    "rarityGates": [],
+    "unknowns": [
+      "Whether the multiplier uses poison DPS from all sources combined or only the most recent one"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Privet_Berry.md",
+      "reference/wiki/en/petals/Privet_Berry.md#Function"
+    ],
+    "ability": "poison",
+    "activation": "on_hit",
+    "params": {
+      "extraPoisonSeconds": 0.2,
+      "requiresPoisonedTarget": true,
+      "ownPoisonDamage": 0,
+      "hasHealthAttribute": false,
+      "breaksInOneHit": true,
+      "reloadSecondsByRarity": {
+        "common": 4.0,
+        "unusual": 2.8,
+        "rare": 1.96,
+        "epic": 1.37,
+        "legendary": 0.96,
+        "mythic": 0.67,
+        "ultra": 0.47,
+        "super": 0.33,
+        "eternal": 0.23,
+        "unique": 0.23
+      }
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "unusual",
+    "reloadSeconds": 2.8,
+    "activationSeconds": null
+  },
+  {
+    "sid": "glass",
+    "page": "petals/Glass.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Indestructible contact petal that phases through entities but can only damage the same enemy once per second.",
+    "notes": "Glass has no Health attribute, so it cannot be damaged or destroyed, and it passes through every enemy while damaging each mob it overlaps. A given enemy can only be damaged by Glass once every 1 second, which is the petal's only limiter and its only interval-style statistic. Because it phases through, it cannot push mobs, and its damage is unaffected by the Reload talent.",
+    "rarityGates": [],
+    "unknowns": [
+      "Whether the 1 s per-enemy interval is shared between several Glass petals or tracked per petal"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Glass.md",
+      "reference/wiki/en/petals/Glass.md#Function"
+    ],
+    "ability": "contact",
+    "activation": "attack_or_defend",
+    "params": {
+      "damageIntervalSeconds": 1,
+      "invulnerable": true,
+      "phasesThroughEntities": true,
+      "pushesMobs": false,
+      "affectedByReloadTalent": false
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "common",
+    "reloadSeconds": 2.5,
+    "activationSeconds": null
+  },
+  {
+    "sid": "corruption",
+    "page": "petals/Corruption.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Wearable petal that enables PvP outside Hel for level 20+ flowers, turns the flower's appearance into a Gambler, and cannot be removed again before death.",
+    "notes": "Equipping Corruption lets the flower damage, and be damaged by, other flowers of level 20 or above outside Hel, and visually converts the flower into a Gambler. Corrupted flowers are kicked out of squads and cannot join them, cannot change talents, cannot be revived by Yggdrasil, lose the Undead attribute, and their summoned Beetles become Hel Beetles. Corruption cannot be unequipped: below Super it is destroyed on death, while Super and above may be unequipped only while alive. Eternal and Unique Corruption also corrupt nearby flowers regardless of level, and the effect persists even when the petal slot is disabled.",
+    "rarityGates": [
+      {
+        "minRarity": "eternal",
+        "effect": "Corrupts nearby flowers around the wearer regardless of their level, applying the corruption effect to them."
+      }
+    ],
+    "unknowns": [
+      "Radius and duration of the Eternal / Unique corruption aura on nearby flowers"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Corruption.md",
+      "reference/wiki/en/petals/Corruption.md#Function"
+    ],
+    "ability": "passive",
+    "activation": "passive",
+    "params": {
+      "pvpEnabled": true,
+      "pvpMinLevel": 20,
+      "cannotBeUnequipped": true,
+      "lostOnDeathBelowRarity": "super",
+      "corruptsNearbyFlowersFromRarity": "eternal",
+      "blocksSquads": true,
+      "blocksTalentChange": true,
+      "blocksYggdrasilRevive": true,
+      "blocksUndead": true,
+      "convertsSummonedBeetlesToHelBeetles": true
+    },
+    "buff": null,
+    "stackable": null,
+    "firstRarity": "ultra",
+    "reloadSeconds": null,
+    "activationSeconds": null
+  },
+  {
+    "sid": "orb",
+    "page": "petals/Mana_Orb.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Mana petal that adds a mana bar (base max mana) on equip and grants a fixed amount of mana each time it is consumed.",
+    "notes": "Orb grants the base max mana attribute, which makes the mana bar appear so mana can be generated, stored and consumed; each consumption adds a flat amount of mana (8.25 at Common, doubling per rarity) until the bar is full, and the petal respawns in 2.5 s with a 1.5 s activation delay. Equipping an Orb also turns mob drops of Rose into Orb and forces mobs to drop the magic variant of their petals instead of the normal one, capped at the highest Orb rarity in the build.",
+    "rarityGates": [],
+    "unknowns": [
+      "Whether the mana is granted automatically on respawn or on player activation"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Mana_Orb.md",
+      "reference/wiki/en/petals/Mana_Orb.md#Function"
+    ],
+    "ability": "mana",
+    "activation": "passive",
+    "params": {
+      "manaPerUseByRarity": {
+        "common": 8.25,
+        "unusual": 16.5,
+        "rare": 33,
+        "epic": 66,
+        "legendary": 132,
+        "mythic": 264,
+        "ultra": 528,
+        "super": 1056,
+        "eternal": 2112
+      },
+      "baseMaxManaByRarity": {
+        "common": 57.75,
+        "unusual": 115.5,
+        "rare": 231,
+        "epic": 462,
+        "legendary": 924,
+        "mythic": 1848,
+        "ultra": 3696,
+        "super": 7392,
+        "eternal": 14784
+      },
+      "enablesMagicPetalDrops": true,
+      "convertsRoseDrops": true
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "common",
+    "reloadSeconds": 2.5,
+    "activationSeconds": 1.5
+  },
+  {
+    "sid": "blueberries",
+    "page": "petals/Blueberries.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Magic projectile petal that splits into four parts when triggered and discharges non-chaining lightning damage on impact.",
+    "notes": "Blueberries works like Peas: entering the offensive or defensive position fires its four pieces in a straight line spread over 90 degrees (72 degrees with the Duplicator talent), each dealing lightning damage when it hits something. The lightning does not bounce or chain onto other enemies, so only the piece's own target is hit. Every piece costs mana to spawn (1.2 at Common, doubling per rarity), so one trigger costs four times that amount, and a piece that hits something before being triggered only deals ordinary projectile damage.",
+    "rarityGates": [],
+    "unknowns": [
+      "Mana cost per trigger at rarities above Common (the table's Ultra 76.8 x 4 conflicts with the text's 96 x 4 = 384)",
+      "Whether the lightning damage of the four pieces is per piece or divided"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Blueberries.md",
+      "reference/wiki/en/petals/Blueberries.md#Function"
+    ],
+    "ability": "multi_projectile",
+    "activation": "attack_or_defend",
+    "params": {
+      "count": 4,
+      "spreadDegrees": 90,
+      "duplicatorSpreadDegrees": 72,
+      "bounces": 0,
+      "lightningChains": false,
+      "spawnManaCostPerPetalByRarity": {
+        "common": 1.2,
+        "unusual": 2.4,
+        "rare": 4.8,
+        "epic": 9.6,
+        "legendary": 19.2,
+        "mythic": 38.4,
+        "ultra": 76.8,
+        "super": 153.6,
+        "eternal": 307.2
+      },
+      "lightningDamageByRarity": {
+        "common": 30,
+        "unusual": 90,
+        "rare": 270,
+        "epic": 810,
+        "legendary": 2430,
+        "mythic": 7290,
+        "ultra": 21870,
+        "super": 65610,
+        "eternal": 196830
+      },
+      "untriggeredHit": "projectile_damage_only"
+    },
+    "buff": null,
+    "stackable": null,
+    "firstRarity": "common",
+    "reloadSeconds": 0.05,
+    "activationSeconds": 0.5
+  },
+  {
+    "sid": "magic_cotton",
+    "page": "petals/Cotton_-_Magic.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Cotton variant that absorbs all damage taken by the flower and pays for it with mana proportional to the damage.",
+    "notes": "Magic Cotton absorbs every kind of damage dealt to the flower - contact, Poison, Lightning, Sponge damage over time and Salt reflection - spending mana equal to the damage taken divided by its damage absorption per mana (0.5 at Common, multiplying by 1.5 per rarity). When the mana runs out the flower takes the remaining damage, so unlike normal Cotton the petal itself never breaks. With a Sponge equipped the Sponge takes collision damage first and Magic Cotton only covers the Sponge's damage over time, and a normal Cotton placed to its right stays unused until the mana is depleted.",
+    "rarityGates": [],
+    "unknowns": [
+      "Per-rarity absorption values (the page gives only 0.5 at Common with a x1.5 multiplier per rarity)"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Cotton_-_Magic.md",
+      "reference/wiki/en/petals/Cotton_-_Magic.md#Function",
+      "reference/wiki/en/petals/Cotton.md"
+    ],
+    "ability": "absorb",
+    "activation": "always",
+    "params": {
+      "damageAbsorptionPerMana": 0.5,
+      "absorptionMultiplierPerRarity": 1.5,
+      "manaCostFormula": "damage_taken / damage_absorption_per_mana",
+      "absorbsAllDamageTypes": true,
+      "spongeAbsorbsCollisionFirst": true,
+      "destructible": false
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "common",
+    "reloadSeconds": 1.5,
+    "activationSeconds": null
+  },
+  {
+    "sid": "magic_stinger",
+    "page": "petals/Stinger_-_Magic.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Stinger variant whose short respawn is paid in mana instead of the normal 10 s reload, keeping Stinger's high damage and 1 Health.",
+    "notes": "Magic Stinger keeps Stinger's damage and 1 Health but replaces the long reload with a 1 s respawn paid in mana (10 at Common, doubling per rarity), so it can be re-fired as fast as mana allows. Unlike Stinger it does not split into extra copies at Mythic and above, and it is described as slightly smaller. Its damage is a little below a Dice critical hit of the same rarity.",
+    "rarityGates": [],
+    "unknowns": [
+      "Whether the mana spawn cost is charged again on every respawn"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Stinger_-_Magic.md",
+      "reference/wiki/en/petals/Stinger_-_Magic.md#Function",
+      "reference/wiki/en/petals/Stinger.md"
+    ],
+    "ability": "contact",
+    "activation": "attack_or_defend",
+    "params": {
+      "spawnManaCostByRarity": {
+        "common": 10,
+        "unusual": 20,
+        "rare": 40,
+        "epic": 80,
+        "legendary": 160,
+        "mythic": 320,
+        "ultra": 640,
+        "super": 1280,
+        "eternal": 2560
+      },
+      "splitsIntoCopiesAtHighRarity": false
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "common",
+    "reloadSeconds": 1.0,
+    "activationSeconds": null
+  },
+  {
+    "sid": "magic_leaf",
+    "page": "petals/Leaf_-_Magic.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Leaf variant that generates mana per second passively instead of healing, and grants the base max mana attribute.",
+    "notes": "Magic Leaf keeps Leaf's damage and health and replaces the passive healing with passive mana regeneration (2.5 per second at Common, 5.1 at Unusual, doubling with each further rarity), while also granting base max mana so the generated mana can be stored. It keeps Leaf's 1.8 s respawn and stackability. It is a magic petal, so it only drops while a Mana Orb is equipped, replacing Leaf, Golden Leaf and Dead Leaf drops.",
+    "rarityGates": [],
+    "unknowns": [
+      "Exact per-rarity regeneration (the table rounds to one decimal, e.g. 2.5 at Common but 5.1 at Unusual)"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Leaf_-_Magic.md",
+      "reference/wiki/en/petals/Leaf_-_Magic.md#Function",
+      "reference/wiki/en/petals/Leaf.md"
+    ],
+    "ability": "mana",
+    "activation": "passive",
+    "params": {
+      "manaPerSecondByRarity": {
+        "common": 2.5,
+        "unusual": 5.1,
+        "rare": 10.2,
+        "epic": 20.4,
+        "legendary": 40.8,
+        "mythic": 81.6,
+        "ultra": 163.2,
+        "super": 326.4,
+        "eternal": 652.8
+      },
+      "baseMaxManaByRarity": {
+        "common": 57.75,
+        "unusual": 115.5,
+        "rare": 231,
+        "epic": 462,
+        "legendary": 924,
+        "mythic": 1848,
+        "ultra": 3696,
+        "super": 7392,
+        "eternal": 14784
+      },
+      "healsInsteadOfMana": false
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "unusual",
+    "reloadSeconds": 1.8,
+    "activationSeconds": null
+  },
+  {
+    "sid": "magic_cactus",
+    "page": "petals/Cactus_-_Magic.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Cactus variant that raises the maximum amount of mana that can be stored instead of maximum flower health.",
+    "notes": "Magic Cactus stacks with itself and with other sources, raising the mana cap by 115.5 at Common and doubling with each rarity up to 29,568 at Eternal. Its damage and health are unchanged from Cactus (7 and 15 at Common) and it makes the mana bar permanently visible even when empty. It only raises the cap and generates no mana itself.",
+    "rarityGates": [],
+    "unknowns": [
+      "Whether the increase stacks additively with Mana Orb's and Magic Leaf's base max mana"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Cactus_-_Magic.md",
+      "reference/wiki/en/petals/Cactus_-_Magic.md#Function",
+      "reference/wiki/en/petals/Cactus.md"
+    ],
+    "ability": "buff",
+    "activation": "passive",
+    "params": {
+      "maxManaIncreaseByRarity": {
+        "common": 115.5,
+        "unusual": 231,
+        "rare": 462,
+        "epic": 924,
+        "legendary": 1848,
+        "mythic": 3696,
+        "ultra": 7392,
+        "super": 14784,
+        "eternal": 29568
+      },
+      "stacksAdditively": true,
+      "makesManaBarAlwaysVisible": true
+    },
+    "buff": {
+      "speedMultiplier": 1,
+      "sizeDelta": 0,
+      "visionDelta": 0,
+      "pickupMultiplier": 1,
+      "luck": 0,
+      "healMultiplier": 1,
+      "aggroMultiplier": 1,
+      "bodyDamage": 0,
+      "damageMultiplier": 1,
+      "reloadMultiplier": 1,
+      "armor": 0,
+      "shieldConversion": 0,
+      "mana": 115.5
+    },
+    "stackable": true,
+    "firstRarity": "common",
+    "reloadSeconds": 1.0,
+    "activationSeconds": null
+  },
+  {
+    "sid": "magic_eye",
+    "page": "petals/Third_Eye_-_Magic.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Wearable magic petal that consumes half of the flower's mana and deals lightning damage proportional to the mana spent, bouncing to further targets.",
+    "notes": "Magic Eye consumes half of the flower's current mana and deals lightning damage equal to the mana spent times a per-rarity rate (25.06 per mana at Mythic, 37.59 Ultra, 56.385 Super, 84.5775 Eternal), with the bolt able to bounce 7 times. It has to be in the offensive position to fire, and its 2 s reload is the cooldown between blasts rather than a respawn because the petal is wearable. This differs from Third Eye, which merely extends the attack range of other petals.",
+    "rarityGates": [
+      {
+        "minRarity": "mythic",
+        "effect": "First obtainable rarity; only drops while a Mythic+ Mana Orb is equipped."
+      }
+    ],
+    "unknowns": [
+      "Whether the bounce count scales with rarity (the Function table's garbled columns list 1 to 7 for the unobtainable rarities)"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Third_Eye_-_Magic.md",
+      "reference/wiki/en/petals/Third_Eye_-_Magic.md#Function",
+      "reference/wiki/en/petals/Third_Eye.md"
+    ],
+    "ability": "lightning",
+    "activation": "attack",
+    "params": {
+      "manaConsumedFraction": 0.5,
+      "lightningPerManaByRarity": {
+        "mythic": 25.06,
+        "ultra": 37.59,
+        "super": 56.385,
+        "eternal": 84.5775
+      },
+      "bounces": 7,
+      "isWearable": true,
+      "requiresOffensivePosition": true
+    },
+    "buff": null,
+    "stackable": false,
+    "firstRarity": "mythic",
+    "reloadSeconds": 2.0,
+    "activationSeconds": null
+  },
+  {
+    "sid": "magic_missile",
+    "page": "petals/Missile_-_Magic.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Missile variant that pays a mana spawn cost instead of having a reload time, but is otherwise identical to Missile.",
+    "notes": "Magic Missile is launched as a projectile in the offensive position with the same slight aim assist as Missile, but it has no reload and instead costs mana to spawn (5.4 at Common, doubling per rarity), so it can be re-fired as long as mana remains. The 0.2 s activation delay after respawning still applies before it can be fired. Nothing else about its flight differs from Missile.",
+    "rarityGates": [],
+    "unknowns": [
+      "Projectile speed and maximum travel time"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Missile_-_Magic.md",
+      "reference/wiki/en/petals/Missile_-_Magic.md#Function",
+      "reference/wiki/en/petals/Missile.md"
+    ],
+    "ability": "projectile",
+    "activation": "attack",
+    "params": {
+      "spawnManaCostByRarity": {
+        "common": 5.4,
+        "unusual": 10.8,
+        "rare": 21.6,
+        "epic": 43.2,
+        "legendary": 86.4,
+        "mythic": 172.8,
+        "ultra": 345.6,
+        "super": 691.2,
+        "eternal": 1382.4
+      },
+      "aimAssist": true,
+      "costsManaInsteadOfReload": true
+    },
+    "buff": null,
+    "stackable": null,
+    "firstRarity": "unusual",
+    "reloadSeconds": 0.0,
+    "activationSeconds": 0.2
+  },
+  {
+    "sid": "magic_stick",
+    "page": "petals/Mysterious_Stick_-_Magic.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Mysterious Stick variant that spends mana to summon friendly Sandstorms, up to fifteen at once, which follow the player's movement.",
+    "notes": "Magic Stick summons friendly Sandstorms (30 health and 30 damage at Common, doubling per rarity) whenever the flower has enough mana, keeping up to 15 alive at once instead of the 4 of a normal Stick; each lasts 20 seconds and follows the player's current movement direction. The spawn cost is 20 mana at Common and doubles with each rarity, 160 at Epic where the petal first becomes obtainable. The petal reloads in 4 s with a 0.5 s activation delay and consumes mana per Sandstorm, so it is limited by mana regeneration.",
+    "rarityGates": [],
+    "unknowns": [
+      "Whether the 15-Sandstorm cap is per petal or global",
+      "Whether summoning is automatic once mana suffices or requires an activation"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Mysterious_Stick_-_Magic.md",
+      "reference/wiki/en/petals/Mysterious_Stick_-_Magic.md#Function",
+      "reference/wiki/en/petals/Mysterious_Stick.md"
+    ],
+    "ability": "summon",
+    "activation": "always",
+    "params": {
+      "summon": "sandstorm",
+      "maxSummons": 15,
+      "durationSeconds": 20,
+      "spawnManaCostByRarity": {
+        "common": 20,
+        "unusual": 40,
+        "rare": 80,
+        "epic": 160,
+        "legendary": 320,
+        "mythic": 640,
+        "ultra": 1280,
+        "super": 2560,
+        "eternal": 5120
+      },
+      "summonHealthByRarity": {
+        "common": 30,
+        "unusual": 90,
+        "rare": 270,
+        "epic": 810,
+        "legendary": 2430,
+        "mythic": 7290,
+        "ultra": 21870,
+        "super": 65610,
+        "eternal": 196830
+      },
+      "summonDamageByRarity": {
+        "common": 30,
+        "unusual": 90,
+        "rare": 270,
+        "epic": 810,
+        "legendary": 2430,
+        "mythic": 7290,
+        "ultra": 21870,
+        "super": 65610,
+        "eternal": 196830
+      },
+      "summonFollowsPlayerDirection": true
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "epic",
+    "reloadSeconds": 4.0,
+    "activationSeconds": 0.5
+  },
+  {
+    "sid": "coral",
+    "page": "petals/Coral.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Contact petal that breaks into two halves on impact, each half breaking again, for seven damaging pieces in total.",
+    "notes": "When Coral takes damage it splits into two smaller pieces with 50% of the original damage, and each of those breaks again on impact into pieces with 25% of the original damage. The petal only respawns once every piece has been destroyed, and over its life it produces seven separate segments in total. Coral is unaffected by the Duplicator talent, and with 1 Health it cannot multihit.",
+    "rarityGates": [],
+    "unknowns": [
+      "Whether the second-generation pieces can break a third time (the page counts seven segments, i.e. 1 + 2 + 4)"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Coral.md",
+      "reference/wiki/en/petals/Coral.md#Function"
+    ],
+    "ability": "explode_on_break",
+    "activation": "on_break",
+    "params": {
+      "splitsPerBreak": 2,
+      "firstSplitDamageRatio": 0.5,
+      "secondSplitDamageRatio": 0.25,
+      "totalSegments": 7,
+      "duplicatorAffected": false
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "common",
+    "reloadSeconds": 1.5,
+    "activationSeconds": null
+  },
+  {
+    "sid": "magic_bubble",
+    "page": "petals/Bubble_-_Magic.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Bubble variant that propels the flower in the direction it is already moving, at the cost of mana.",
+    "notes": "In the defensive position Magic Bubble propels the flower along its current movement direction, whereas normal Bubble pushes it the opposite way relative to the petal's position. It is unstackable, deals no damage and is invincible, and it also propels Moon Rock. Each activation costs mana (5 at Common, doubling per rarity), with a 2.0 s reload plus a 0.7 s activation delay at Common.",
+    "rarityGates": [],
+    "unknowns": [
+      "The velocity or impulse applied to the flower and to Moon Rock"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Bubble_-_Magic.md",
+      "reference/wiki/en/petals/Bubble_-_Magic.md#Function",
+      "reference/wiki/en/petals/Bubble.md"
+    ],
+    "ability": "knockback",
+    "activation": "defend",
+    "params": {
+      "propelDirection": "current_movement",
+      "baseBubblePropelDirection": "opposite_of_petal_position",
+      "spawnManaCostByRarity": {
+        "common": 5,
+        "unusual": 10,
+        "rare": 20,
+        "epic": 40,
+        "legendary": 80,
+        "mythic": 160,
+        "ultra": 320,
+        "super": 640,
+        "eternal": 1280
+      },
+      "reloadSecondsByRarity": {
+        "common": 2.0,
+        "unusual": 1.8,
+        "rare": 1.5,
+        "epic": 1.2,
+        "legendary": 1.0,
+        "mythic": 0.8,
+        "ultra": 0.5,
+        "super": 0.2,
+        "eternal": 0.1
+      },
+      "affectsMoonRock": true,
+      "dealsDamage": false,
+      "invulnerable": true
+    },
+    "buff": null,
+    "stackable": false,
+    "firstRarity": "common",
+    "reloadSeconds": 2.0,
+    "activationSeconds": 0.7
+  },
+  {
+    "sid": "nazar",
+    "page": "petals/Nazar_Amulet.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Wearable amulet that reduces three incoming damage instances by 98% before going into a long reload.",
+    "notes": "Each of Nazar Amulet's three charges cuts one damage instance dealt to the flower down to 2% of its value (12,150 damage becomes 243), and once all three are spent the petal reloads for 60 s at Common, shrinking with rarity. Damage over time such as Poison or Sponge consumes charges very quickly because every tick counts as a separate instance. The amulet has no health attribute and cannot be destroyed.",
+    "rarityGates": [],
+    "unknowns": [
+      "Whether a single very large hit can consume more than one charge"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Nazar_Amulet.md",
+      "reference/wiki/en/petals/Nazar_Amulet.md#Function"
+    ],
+    "ability": "absorb",
+    "activation": "on_hit",
+    "params": {
+      "charges": 3,
+      "damageReductionPercent": 98,
+      "residualDamagePercent": 2,
+      "chargesPerDamageInstance": 1,
+      "reloadSecondsByRarity": {
+        "common": 60.0,
+        "unusual": 42.0,
+        "rare": 29.4,
+        "epic": 20.6,
+        "legendary": 14.4,
+        "mythic": 10.1,
+        "ultra": 7.1,
+        "super": 4.9,
+        "eternal": 3.5,
+        "unique": 3.5
+      }
+    },
+    "buff": null,
+    "stackable": false,
+    "firstRarity": "common",
+    "reloadSeconds": 60.0,
+    "activationSeconds": null
+  },
+  {
+    "sid": "mimic",
+    "page": "petals/Mimic.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Copies the petal in the slot to its left at Mimic's own rarity, taking over its damage, health, reload and special properties.",
+    "notes": "Mimic takes the name, icon, stats and special effects of the petal in the slot immediately to its left, at Mimic's own rarity; if Mimic sits in the leftmost slot it copies the rightmost petal instead. It cannot copy Corruption or another Mimic, so at most five Mimics can function, and only the Mimic adjacent to the real petal mirrors it while Mimics do not stack with each other. When the copied petal is unstackable, a Mimic of the same or lower rarity does nothing, while a higher-rarity Mimic disables the real petal and works in its place; Super Duplicator duplicates a Mimic that copies a stackable petal.",
+    "rarityGates": [],
+    "unknowns": [
+      "What Mimic does in the orbit for petals whose effect only applies while equipped (e.g. wearable petals)",
+      "Whether the copied reload replaces Mimic's own (the page says Mimic's reload depends on the mimicked petal)"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Mimic.md",
+      "reference/wiki/en/petals/Mimic.md#Function"
+    ],
+    "ability": "transform",
+    "activation": "passive",
+    "params": {
+      "copiedSlot": "left",
+      "leftmostCopiesSlot": "rightmost",
+      "copiedRarity": "own",
+      "maxActiveMimics": 5,
+      "cannotCopy": [
+        "corruption",
+        "mimic"
+      ],
+      "unstackableRule": "same or lower rarity than the copied unstackable petal: Mimic does not work; higher rarity: real petal disabled, Mimic works",
+      "duplicatorAffected": true
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "ultra",
+    "reloadSeconds": null,
+    "activationSeconds": null
+  },
+  {
+    "sid": "mjolnir",
+    "page": "petals/Mjölnir.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Unique hammer petal that deals its damage as lightning which does not bounce or chain, with very high health and an 8 s reload.",
+    "notes": "Mjölnir exists only at Unique rarity, forged from five Super Fragments, and behaves as an orbiting contact petal with 328,050 health that deals 328,050 lightning damage and reloads in 8 s. The lightning does not bounce onto nearby enemies, so each hit only affects the mob it touches. It cannot damage Bubble mobs, which are immune to lightning, and it cannot damage projectiles.",
+    "rarityGates": [
+      {
+        "minRarity": "unique",
+        "effect": "Only exists at Unique rarity; forged from five Super Fragments with the Titan (the Eternal Mjölnir was removed on 19 January 2026)."
+      }
+    ],
+    "unknowns": [
+      "No projectile or launch behaviour is documented; the page describes Mjölnir only as an orbiting petal that hits on contact",
+      "Whether the lightning damage is dealt as contact damage per hit or as a separate lightning tick"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Mjölnir.md",
+      "reference/wiki/en/petals/Mjölnir.md#Function"
+    ],
+    "ability": "lightning",
+    "activation": "attack_or_defend",
+    "params": {
+      "damageType": "lightning",
+      "bounces": 0,
+      "chains": false,
+      "isProjectile": false,
+      "damagesProjectiles": false,
+      "cannotDamageLightningImmune": true
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "unique",
+    "reloadSeconds": 8.0,
+    "activationSeconds": null
+  },
+  {
+    "sid": "mecha_missile",
+    "page": "petals/Missile_-_Mecha.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Missile variant that homes on the nearest enemy while a Mecha Antennae of at least the same rarity is equipped.",
+    "notes": "Mecha Missile is fired like Missile in the offensive position but homes on the nearest enemy, and only while the loadout holds a Mecha Antennae of the same or higher rarity; without it the missile flies straight. It travels more slowly than both Missile and Magic Missile. It respawns in 1.5 s with a 0.5 s activation delay, and rarities below Mythic are only obtainable by assembling a Missile with a Battery.",
+    "rarityGates": [],
+    "unknowns": [
+      "Homing turn rate and lock-on range"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Missile_-_Mecha.md",
+      "reference/wiki/en/petals/Missile_-_Mecha.md#Function",
+      "reference/wiki/en/petals/Missile.md"
+    ],
+    "ability": "projectile",
+    "activation": "attack",
+    "params": {
+      "homing": true,
+      "requiresPetal": "mecha_antennae",
+      "requiresSameOrHigherRarityAntennae": true,
+      "speedVsMissile": "slower",
+      "speedVsMagicMissile": "slower"
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "mythic",
+    "reloadSeconds": 1.5,
+    "activationSeconds": 0.5
+  },
+  {
+    "sid": "wax",
+    "page": "petals/Wax.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Spawns a large, pushable block of wax at the flower's position that blocks mobs and projectiles and deals no damage.",
+    "notes": "Wax does not orbit: when its 30 s cooldown ends a wax block appears where the flower stands, with 1,000 health and radius 30 at Common, both scaling with rarity (radius +30 per rarity step up to 270 at Eternal). The block stops mobs and projectiles and can be pushed around by flowers, but it deals no damage. It is unstackable and replaces a petal slot without ever travelling through the orbit.",
+    "rarityGates": [],
+    "unknowns": [
+      "Whether the wax block can be destroyed by its owner",
+      "The push force flowers and mobs apply to the block"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Wax.md",
+      "reference/wiki/en/petals/Wax.md#Function"
+    ],
+    "ability": "block",
+    "activation": "always",
+    "params": {
+      "radiusByRarity": {
+        "common": 30,
+        "unusual": 60,
+        "rare": 90,
+        "epic": 120,
+        "legendary": 150,
+        "mythic": 180,
+        "ultra": 210,
+        "super": 240,
+        "eternal": 270
+      },
+      "blocksMobs": true,
+      "blocksProjectiles": true,
+      "pushableByFlowers": true,
+      "dealsDamage": false,
+      "spawnsAtFlowerPosition": true,
+      "orbits": false
+    },
+    "buff": null,
+    "stackable": false,
+    "firstRarity": "rare",
+    "reloadSeconds": 30.0,
+    "activationSeconds": null
+  }
+]

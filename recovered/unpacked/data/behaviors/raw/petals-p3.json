@@ -1,0 +1,1000 @@
+[
+  {
+    "sid": "basil",
+    "page": "petals/Basil.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "buff",
+    "activation": "passive",
+    "summary": "Raises every heal the flower receives by a flat percentage, making the flower's own healing petals heal more.",
+    "notes": "Basil has no Healing, Damage or Health attribute of its own; it only amplifies the flower's equipped healing petals, covering burst healers (Dahlia, Rose), passive healers (Leaf, Starfish, Yucca) and non-standard ones (Fang, Totem). The bonus is additive with itself and with the Medic talent, so two Mythic Basils give +90%. It never affects other players, and it stops working while the petal is destroyed (swapped out or destroyed by Shovel).",
+    "rarityGates": [
+      {
+        "minRarity": "mythic",
+        "effect": "First obtainable rarity (drops from Ant Queens, shop); Common-Legendary variants exist in the game but are unobtainable."
+      }
+    ],
+    "params": {
+      "healingBonusPercentByRarity": {
+        "common": 20,
+        "unusual": 25,
+        "rare": 30,
+        "epic": 35,
+        "legendary": 40,
+        "mythic": 45,
+        "ultra": 50,
+        "super": 55,
+        "eternal": 60,
+        "unique": 60
+      },
+      "stacking": "additive",
+      "appliesToOtherPlayers": false
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "mythic",
+    "reloadSeconds": 2.5,
+    "activationSeconds": 0,
+    "unknowns": [
+      "The wiki gives no per-petal table of how much each healing petal actually gains, and does not state whether the bonus is applied before or after overheal is converted by Amulet."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Basil.md#Function"
+    ]
+  },
+  {
+    "sid": "orange",
+    "page": "petals/Orange.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "contact",
+    "activation": "attack",
+    "summary": "A three-part contact petal whose parts orbit farther out than most petals, so it hits mobs from a longer distance.",
+    "notes": "One Orange consists of three oranges in a single petal slot: one orbits at a normal distance from the flower and the other two orbit farther out, with the trio slowly spinning around itself while orbiting the user. In defensive (right click) mode the parts do not interact with anything. The petal reaches further than most others but is otherwise ordinary contact damage.",
+    "rarityGates": [
+      {
+        "minRarity": "unusual",
+        "effect": "First obtainable rarity; the Common variant exists but is unobtainable."
+      }
+    ],
+    "params": {
+      "count": 3,
+      "orbit": "one part at normal distance, two parts farther out",
+      "duplicatorMaxCount": 6,
+      "defensiveModeInteracts": false
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "unusual",
+    "reloadSeconds": 3.5,
+    "activationSeconds": 0,
+    "unknowns": [
+      "The wiki states only that Orange reaches 'further than most other petals' and gives no numeric orbit radius or distance multiplier."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Orange.md#Function"
+    ]
+  },
+  {
+    "sid": "ant_egg",
+    "page": "petals/Ant_Egg.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "summon",
+    "activation": "on_break",
+    "summary": "Holds four fragile eggs that each hatch one friendly Soldier Ant when they break on a mob.",
+    "notes": "The petal contains four separate eggs that squeeze neighbouring petals together until they break; each broken egg immediately spawns one friendly Soldier Ant, so one Ant Egg yields four ants, and the Duplicator talent adds one more egg. Since the 06/02/2025 change the eggs only hatch upon collision with a mob. Hatched ants wander near the flower, follow it when too far, and pick targets in the order aggressive mobs, neutral mobs, passive mobs, then flowers. If a Relic is equipped the hatched mobs are friendly Soldier Termites instead, keeping the same mob health and mob damage.",
+    "rarityGates": [],
+    "params": {
+      "summonMob": "soldier_ant",
+      "count": 4,
+      "duplicatorExtraEggs": 1,
+      "relicSubstituteMob": "soldier_termite",
+      "spawnTrigger": "egg breaks on collision with a mob",
+      "targetPriority": [
+        "aggressive",
+        "neutral",
+        "passive",
+        "flowers"
+      ]
+    },
+    "buff": null,
+    "stackable": null,
+    "firstRarity": "common",
+    "reloadSeconds": 60,
+    "activationSeconds": 0,
+    "unknowns": [
+      "The infobox lists no Stackability for Ant Egg.",
+      "The wiki does not give the hatch/break radius or the lifetime of the summoned ants, and gives no ant movement speed."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Ant_Egg.md#Function"
+    ]
+  },
+  {
+    "sid": "poo",
+    "page": "petals/Poo.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "debuff_aura",
+    "activation": "always",
+    "summary": "Shrinks the range at which aggressive mobs will target the flower, and does not stack.",
+    "notes": "Poo reduces the aggro range of mobs around the flower by a rarity-scaled percentage (the wiki gives the formula 0.75^rarity - 1, counting Common as rarity 1). It only works while the petal is alive: if it is destroyed, all nearby aggressive mobs instantly aggro on the user. Two Poos do not stack, so a second Poo adds nothing.",
+    "rarityGates": [
+      {
+        "minRarity": "unusual",
+        "effect": "First obtainable rarity; the Common variant exists but is unobtainable."
+      }
+    ],
+    "params": {
+      "aggroRangeReductionPercentByRarity": {
+        "common": 25,
+        "unusual": 43.8,
+        "rare": 57.8,
+        "epic": 68.4,
+        "legendary": 76.3,
+        "mythic": 82.2,
+        "ultra": 86.7,
+        "super": 90,
+        "eternal": 92.5,
+        "unique": 92.5
+      },
+      "aggroRangeMultiplierFormula": "0.75^rarity - 1 (Common = 1, Super = 8, Eternal and Unique = 9)",
+      "stacks": false,
+      "requiresPetalAlive": true
+    },
+    "buff": null,
+    "stackable": false,
+    "firstRarity": "unusual",
+    "reloadSeconds": 2.5,
+    "activationSeconds": 0,
+    "unknowns": [
+      "The wiki does not state whether the reduction is applied to the mob's base aggro radius or to the final computed value, and gives no radius numbers in map units."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Poo.md#Function",
+      "reference/wiki/en/petals/Poo.md#Trivia"
+    ]
+  },
+  {
+    "sid": "relic",
+    "page": "petals/Mysterious_Relic.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "absorb",
+    "activation": "always",
+    "summary": "Raises the flower's maximum health by a percentage and spreads all incoming damage across every nearby entity that also carries Psionic Connection.",
+    "notes": "An equipped Relic grants Psionic Connection, which splits 100% of incoming damage among other allied entities that also have Psionic Connection within a 2,000 unit radius, and the health increase is applied after other maximum-health effects such as the Health talent, Soil and Cactus. Damage from Sponge, reflection from Salt, and damage arriving from another Psionic Connection instance are not split again. At Eternal and Unique rarity the Relic also grants Psionic Connection to all nearby flowers inside the same 2,000 unit radius. With a Relic equipped, Ant Eggs hatch friendly Soldier Termites (same mob health and damage, plus Psionic Connection) instead of Soldier Ants.",
+    "rarityGates": [
+      {
+        "minRarity": "unusual",
+        "effect": "First obtainable rarity; the Common variant exists but is unobtainable."
+      },
+      {
+        "minRarity": "eternal",
+        "effect": "Also applies Psionic Connection to all nearby flowers within 2,000 units."
+      }
+    ],
+    "params": {
+      "flowerHealthIncreasePercentByRarity": {
+        "unusual": 20,
+        "rare": 30,
+        "epic": 40,
+        "legendary": 50,
+        "mythic": 60,
+        "ultra": 70,
+        "super": 80,
+        "eternal": 90,
+        "unique": 90
+      },
+      "damageSplitPercent": 100,
+      "psionicRadius": 2000,
+      "nearbyFlowersMinRarity": "eternal",
+      "excludedDamageSources": [
+        "sponge",
+        "salt_reflection",
+        "other_psionic_connection"
+      ],
+      "antEggSubstituteMob": "soldier_termite"
+    },
+    "buff": null,
+    "stackable": false,
+    "firstRarity": "unusual",
+    "reloadSeconds": null,
+    "activationSeconds": null,
+    "unknowns": [
+      "The infobox gives no Reload Time for Relic, so how fast it re-equips after being destroyed is unknown.",
+      "How the split portion is divided among N connected wearers (even share or otherwise) is not stated.",
+      "Whether the health increase is additive or multiplicative with other percentage health boosts is not stated beyond applying after them."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Mysterious_Relic.md#Function",
+      "reference/wiki/en/petals/Mysterious_Relic.md#Psionic-Connection"
+    ]
+  },
+  {
+    "sid": "lotus",
+    "page": "petals/Lotus.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "absorb",
+    "activation": "always",
+    "summary": "Negates a fixed amount of poison damage per second taken by the flower.",
+    "notes": "Lotus grants Poison Resistance: poison damage taken is the incoming poison per second minus Lotus's Poison Resistance per second, so an Ultra Lotus removes 10,206 of 10,935 poison per second and the user takes 729. If the result is zero or negative the flower takes no poison damage at all. The values add up when several Lotuses are equipped. Since the January 1, 2025 change the Lotus negates rather than absorbs, has no health or damage, and can no longer be destroyed.",
+    "rarityGates": [],
+    "params": {
+      "poisonResistancePerSecondByRarity": {
+        "common": 14,
+        "unusual": 42,
+        "rare": 126,
+        "epic": 378,
+        "legendary": 1134,
+        "mythic": 3402,
+        "ultra": 10206,
+        "super": 30618,
+        "eternal": 91854,
+        "unique": 91854
+      },
+      "stacking": "additive",
+      "clampedAtZero": true,
+      "destructible": false
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "common",
+    "reloadSeconds": 2.5,
+    "activationSeconds": 0,
+    "unknowns": [
+      "The wiki does not state whether Poison Resistance is applied per damage tick or per second."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Lotus.md#Function"
+    ]
+  },
+  {
+    "sid": "bulb",
+    "page": "petals/Light_Bulb.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "debuff_aura",
+    "activation": "always",
+    "summary": "Pulls neutral and aggressive mobs inside a rarity-scaled radius toward the flower by extending its aggro range.",
+    "notes": "Light Bulb attracts mobs within its radius to follow the user; the radius scales from 300 to 2,700 units with rarity and the pull works regardless of the mob's behaviour as long as it is sentient. Passive, non-sentient and stationary mobs (Bubble mob, Cactus mob, Sandstorm) cannot be attracted, and Baby Ants are not aggroed by it. The effect does not stack, so extra Bulbs do not pull from further away. The yellow glow is purely visual and is independent of the aggro range.",
+    "rarityGates": [],
+    "params": {
+      "aggroRadiusByRarity": {
+        "common": 300,
+        "unusual": 600,
+        "rare": 900,
+        "epic": 1200,
+        "legendary": 1500,
+        "mythic": 1800,
+        "ultra": 2100,
+        "super": 2400,
+        "eternal": 2700,
+        "unique": 2700
+      },
+      "stacks": false,
+      "attracts": [
+        "neutral",
+        "aggressive"
+      ],
+      "ignores": [
+        "passive",
+        "stationary",
+        "non-sentient"
+      ]
+    },
+    "buff": null,
+    "stackable": false,
+    "firstRarity": "common",
+    "reloadSeconds": 1.0,
+    "activationSeconds": 0.5,
+    "unknowns": [
+      "The wiki does not state whether the listed radius replaces or adds to the mob's own aggro range, nor how long a lured mob keeps following after the Bulb is destroyed."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Light_Bulb.md#Function"
+    ]
+  },
+  {
+    "sid": "cotton",
+    "page": "petals/Cotton.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "absorb",
+    "activation": "always",
+    "summary": "Redirects all damage dealt to the flower onto the petal itself until the petal's health runs out.",
+    "notes": "Cotton absorbs regular damage, poison, lightning, damage over time dealt by Sponge and damage reflected by Salt, taking it with its own health instead of the flower. Any damage remaining after the petal is destroyed is taken by the flower, except when the petal itself was hit directly. With several Cottons the left-most one in the loadout absorbs first, then the next left-most takes the remainder. With Sponge equipped, collision damage goes to the Sponge first and Cotton only covers the Sponge's damage over time.",
+    "rarityGates": [],
+    "params": {
+      "absorbedDamageTypes": [
+        "physical",
+        "poison",
+        "lightning",
+        "sponge_over_time",
+        "salt_reflection"
+      ],
+      "overflowToFlower": true,
+      "multipleOrder": "left_to_right",
+      "spongeTakesCollisionFirst": true
+    },
+    "buff": null,
+    "stackable": null,
+    "firstRarity": "common",
+    "reloadSeconds": 1.5,
+    "activationSeconds": 0,
+    "unknowns": [
+      "The infobox lists no Stackability for Cotton (multiple-Cotton ordering is described in the Function section instead).",
+      "The wiki does not state what fraction of the damage a partially destroyed Cotton passes on beyond the overflow case."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Cotton.md#Function"
+    ]
+  },
+  {
+    "sid": "carrot",
+    "page": "petals/Carrot.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "bouncing_projectile",
+    "activation": "attack",
+    "summary": "Can be shot off the orbit once per reload and bounces off walls, mobs and mob projectiles.",
+    "notes": "Carrot is fired like Missile when the flower is in attack position (left click), but unlike Missile it keeps bouncing: it rebounds off walls, mobs and even mob projectiles, and it redirects shortly before touching a wall rather than at the wall itself. It trades damage for durability compared with Missile. It is the only petal that bounces off walls.",
+    "rarityGates": [],
+    "params": {
+      "bounces": null,
+      "bouncesOff": [
+        "walls",
+        "mobs",
+        "mob_projectiles"
+      ],
+      "shotOncePerSpawn": true,
+      "turnsBeforeWallContact": true
+    },
+    "buff": null,
+    "stackable": null,
+    "firstRarity": "common",
+    "reloadSeconds": 1.0,
+    "activationSeconds": 0.5,
+    "unknowns": [
+      "The wiki states no maximum number of bounces or projectile lifetime for Carrot.",
+      "The infobox lists no Stackability for Carrot."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Carrot.md#Function"
+    ]
+  },
+  {
+    "sid": "bone",
+    "page": "petals/Bone.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "armor",
+    "activation": "always",
+    "summary": "Carries the Armor attribute but loses half of that Armor with every hit it takes.",
+    "notes": "Bone reduces physical damage taken by its Armor value, then halves the remaining Armor after each hit (a Super Bone blocks 21,870 then 10,935 then 16,402.5 of damage across three hits before breaking). Lightning damage bypasses Bone's Armor entirely. Poison cannot be applied to petals, so poison does not eat Bone's Armor.",
+    "rarityGates": [],
+    "params": {
+      "armorLossFractionPerHit": 0.5,
+      "lightningBypassesArmor": true,
+      "petalsTakePoison": false
+    },
+    "buff": null,
+    "stackable": null,
+    "firstRarity": "common",
+    "reloadSeconds": 2.5,
+    "activationSeconds": 0,
+    "unknowns": [
+      "The infobox lists no Stackability for Bone.",
+      "The wiki does not state whether Armor halves per hit taken or also on hits Bone deals."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Bone.md#Function"
+    ]
+  },
+  {
+    "sid": "plank",
+    "page": "petals/Plank.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "block",
+    "activation": "always",
+    "summary": "Deals 20 times its base damage to projectiles and to enemy petals, acting as a heavy shield with a large hitbox.",
+    "notes": "When hit by projectiles or by another player's petals, Plank deals up to 20x its base damage, and the damage it deals scales with its current petal health. Its hitbox is significantly larger than most petals but it cannot extend when attacking, so it stays close to the flower and intercepts incoming fire. It is one of only two petals that deal extra damage to specific things (the other is Claw).",
+    "rarityGates": [],
+    "params": {
+      "damageMultiplierVsProjectilesAndPetals": 20,
+      "extendable": false,
+      "damageScalesWithPetalHealth": true
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "common",
+    "reloadSeconds": 2.5,
+    "activationSeconds": 0,
+    "unknowns": [
+      "The wiki does not give a numeric hitbox size or the exact health threshold at which the 20x multiplier is capped."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Plank.md#Function"
+    ]
+  },
+  {
+    "sid": "tomato",
+    "page": "petals/Tomato.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "contact",
+    "activation": "always",
+    "summary": "Grows in size and damage after spawning, reaching 14 times its base damage one second after the activation delay.",
+    "notes": "Tomato spawns at base damage and grows continuously, hitting its maximum size and 14x base damage over a period of 1 second; damage scales with current petal health so the maximum is a multiplier rather than a constant. The 2.5 s reload is followed by a 1.0 s activation delay before the growth finishes. Tomatoes no longer destroy themselves at maximum size, so the grown petal persists until it is broken.",
+    "rarityGates": [],
+    "params": {
+      "growthSeconds": 1,
+      "maxDamageMultiplier": 14,
+      "growsHitbox": true,
+      "selfDestructsAtMaxSize": false
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "common",
+    "reloadSeconds": 2.5,
+    "activationSeconds": 1.0,
+    "unknowns": [
+      "The wiki does not state whether growth starts at spawn or after the 1.0 s activation delay, nor how hitbox radius maps to the damage multiplier."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Tomato.md#Function"
+    ]
+  },
+  {
+    "sid": "mark",
+    "page": "petals/Dark_Mark.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "teleport",
+    "activation": "on_death",
+    "summary": "Locks onto a nearby dead flower and, after a rarity-scaled delay, sends that player to the Hel zone and traps them there.",
+    "notes": "The Dark Mark is drawn to dead flowers within a certain radius like Yggdrasil; once attached it runs its activation delay and then teleports the dead flower to Hel and goes on respawn. Flowers sent by a Common-Super Mark are stuck in Hel for five minutes, those sent by an Eternal or Unique Mark for one hour, and a trapped player cannot choose any other spawn region. If the flower is revived by Yggdrasil or marked again before the delay finishes, the Mark returns to the orbit or simply respawns. It does nothing to a player who used Blood Sacrifice while their summoned mob is still alive, and does nothing at all in the Rift.",
+    "rarityGates": [
+      {
+        "minRarity": "eternal",
+        "effect": "Traps the target in Hel for one hour instead of five minutes."
+      }
+    ],
+    "params": {
+      "target": "dead_flower",
+      "activationDelaySecondsByRarity": {
+        "common": 960,
+        "unusual": 480,
+        "rare": 240,
+        "epic": 120,
+        "legendary": 60,
+        "mythic": 30,
+        "ultra": 10,
+        "super": 4,
+        "eternal": 2,
+        "unique": 2
+      },
+      "helTrapSeconds": {
+        "common_to_super": 300,
+        "eternal_and_unique": 3600
+      },
+      "worksInRift": false,
+      "blockedBy": "blood_sacrifice_with_living_summon",
+      "markCanStackOnTarget": true,
+      "activationSecondsScalarRarity": "common"
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "common",
+    "reloadSeconds": 1.0,
+    "activationSeconds": 960,
+    "unknowns": [
+      "The wiki says the Mark attracts to dead flowers 'within a certain radius' but gives no radius value in units."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Dark_Mark.md#Function",
+      "reference/wiki/en/petals/Dark_Mark.md#In-Hel"
+    ]
+  },
+  {
+    "sid": "rubber",
+    "page": "petals/Rubber.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "knockback",
+    "activation": "always",
+    "summary": "Increases the knockback the flower receives from collisions and absorbs lightning damage until the petal is destroyed.",
+    "notes": "Rubber adds a flat knockback bonus to collision knockback received (except player-versus-player collisions), and the bonus stacks and stays active even after the petal is destroyed. It also absorbs lightning damage with its own health, passing any leftover lightning damage to the flower once destroyed. The extra knockback is not applied while the flower is in the Undead state from Bandage.",
+    "rarityGates": [],
+    "params": {
+      "knockbackBonusByRarity": {
+        "common": 0.3,
+        "unusual": 0.6,
+        "rare": 0.9,
+        "epic": 1.2,
+        "legendary": 1.5,
+        "mythic": 1.8,
+        "ultra": 2.1,
+        "super": 2.4,
+        "eternal": 2.7,
+        "unique": 2.7
+      },
+      "absorbsLightning": true,
+      "appliesOnPlayerCollision": false,
+      "knockbackWorksWhenDestroyed": true,
+      "disabledWhileUndead": true
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "common",
+    "reloadSeconds": 2.5,
+    "activationSeconds": 0,
+    "unknowns": [
+      "The wiki gives the knockback bonus as an abstract '+0.3 to +2.7' figure without saying what unit or multiplier it is added to."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Rubber.md#Function"
+    ]
+  },
+  {
+    "sid": "blood_stinger",
+    "page": "petals/Blood_Stinger.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "contact",
+    "activation": "always",
+    "summary": "A high-damage one-health contact petal that deals a fixed amount of self-damage to its owner each time it spawns.",
+    "notes": "Blood Stinger hits for the same style of contact damage as Stinger but reloads 33.3% faster and has only 1 health. Every time it spawns it deals a fixed self-damage that is capped so it never kills the flower: the flower is left at 1 HP instead, which means it does not trigger Second Chance. The self-damage is skipped entirely while the flower has any form of invincibility. Damage diverted through Cotton or Sponge still counts as the flower having taken it, so those petals can neutralise the cost.",
+    "rarityGates": [],
+    "params": {
+      "selfDamageByRarity": {
+        "common": 5,
+        "unusual": 15,
+        "rare": 45,
+        "epic": 135,
+        "legendary": 405,
+        "mythic": 405,
+        "ultra": 420.9,
+        "super": 729,
+        "eternal": 1262.7,
+        "unique": 1262.7
+      },
+      "selfDamageCanKill": false,
+      "selfDamageSkippedWhenInvincible": true,
+      "reloadReductionVsStingerPercent": 33.3
+    },
+    "buff": null,
+    "stackable": null,
+    "firstRarity": "common",
+    "reloadSeconds": 7.5,
+    "activationSeconds": 0,
+    "unknowns": [
+      "The infobox lists no Stackability for Blood Stinger.",
+      "The wiki does not state whether the self-damage is dealt before or after the petal becomes active in the orbit."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Blood_Stinger.md#Function"
+    ]
+  },
+  {
+    "sid": "bur",
+    "page": "petals/Bur.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "debuff_aura",
+    "activation": "on_hit",
+    "summary": "Applies an Armor Debuff to whatever it hits, lowering the target's armor for three seconds.",
+    "notes": "When Bur hits an enemy it deals its base damage and then applies Armor Debuff, subtracting a rarity-scaled amount from the target's Armor for 3 seconds; the debuff itself does not stack, though Bur petals otherwise stack. Armor can be pushed below zero, in which case armor adds to every hit instead of subtracting from it (a -200 armor mob takes 210 from a 10-damage Basic). The debuff is delivered by a normal contact hit, not by an area of effect.",
+    "rarityGates": [],
+    "params": {
+      "armorDebuffByRarity": {
+        "common": -1.5,
+        "unusual": -4.5,
+        "rare": -13.5,
+        "epic": -40.5,
+        "legendary": -121.5,
+        "mythic": -364.5,
+        "ultra": -1093.5,
+        "super": -3280.5,
+        "eternal": -9841.5,
+        "unique": -9841.5
+      },
+      "debuffDurationSeconds": 3,
+      "debuffStacks": false,
+      "armorCanGoNegative": true,
+      "delivery": "on_hit"
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "common",
+    "reloadSeconds": 2.0,
+    "activationSeconds": 0,
+    "unknowns": [
+      "The wiki does not say whether a second Bur hit refreshes the 3 s duration or only re-applies the debuff value."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Bur.md#Function"
+    ]
+  },
+  {
+    "sid": "root",
+    "page": "petals/Root.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "armor",
+    "activation": "always",
+    "summary": "Grants the flower one layer of Flower Armor every two seconds, up to ten layers, and loses a layer each time the flower takes physical damage.",
+    "notes": "Root adds a layer of Flower Armor every 2.0 s until 10 layers are reached, and each layer is worth the rarity's Flower Armor value, so a full Mythic Root carries 607.5 x 10 = 6,075 armor. One layer is removed every time the flower takes physical damage, and the armor is subtracted from that hit. It does not mitigate poison or lightning damage, and it stacks with Nazar Amulet. Since the November 3, 2025 rework the flower does not need to be in defensive position, and Root has no health or damage and is not destroyed by collisions.",
+    "rarityGates": [],
+    "params": {
+      "flowerArmorPerLayerByRarity": {
+        "common": 2.5,
+        "unusual": 7.5,
+        "rare": 22.5,
+        "epic": 67.5,
+        "legendary": 202.5,
+        "mythic": 607.5,
+        "ultra": 1052.2,
+        "super": 1822.5,
+        "eternal": 3156.7,
+        "unique": 3156.7
+      },
+      "intervalSeconds": 2.0,
+      "maxLayers": 10,
+      "layerRemovedPerPhysicalHit": true,
+      "mitigates": [
+        "physical"
+      ],
+      "requiresDefensivePosition": false,
+      "destructible": false
+    },
+    "buff": null,
+    "stackable": false,
+    "firstRarity": "common",
+    "reloadSeconds": 5.0,
+    "activationSeconds": 0,
+    "unknowns": [
+      "The wiki does not state whether layers build up while the petal is in the orbit only, or also while it is off-cooldown but not yet spawned."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Root.md#Function"
+    ]
+  },
+  {
+    "sid": "ankh",
+    "page": "petals/Ankh.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "teleport",
+    "activation": "on_break",
+    "summary": "Places a persistent marker on the ground and teleports the flower back to it as soon as the petal is destroyed or swapped out.",
+    "notes": "Either mouse button drops the Ankh on the ground, where it stays indefinitely on its own. When the Ankh is destroyed by any mob, or when its loadout slot is changed or the petal is unequipped, the flower is teleported to the petal's exact position before it disappeared, regardless of the reason for the loss. Teleporting too far resets all of the petals in the main loadout. Ankh is the only petal whose respawn time halves with each rarity (256 s at Common down to 1 s at Eternal).",
+    "rarityGates": [],
+    "params": {
+      "dropOnGround": true,
+      "staysOnGround": "indefinitely",
+      "teleportsOn": [
+        "destruction",
+        "loadout_slot_change",
+        "unequip"
+      ],
+      "teleportTooFarResetsLoadout": true,
+      "reloadSecondsByRarity": {
+        "common": 256,
+        "unusual": 128,
+        "rare": 64,
+        "epic": 32,
+        "legendary": 16,
+        "mythic": 8,
+        "ultra": 4,
+        "super": 2,
+        "eternal": 1,
+        "unique": 1
+      },
+      "reloadSecondsScalarRarity": "common"
+    },
+    "buff": null,
+    "stackable": null,
+    "firstRarity": "common",
+    "reloadSeconds": 256,
+    "activationSeconds": 0.5,
+    "unknowns": [
+      "The infobox lists no Stackability for Ankh.",
+      "The wiki does not give the distance at which the teleport counts as 'too far' and resets the loadout."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Ankh.md#Function"
+    ]
+  },
+  {
+    "sid": "dice",
+    "page": "petals/Dice.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "contact",
+    "activation": "always",
+    "summary": "Deals Basic-like contact damage with a 5% chance to critically hit for 35 times its base damage.",
+    "notes": "Dice has exactly Basic's stats and a 5% base chance to deal 35x its base damage, with the chance rising by 4% for every point of Luck from Clover and the Luck talent (Eternal Luck plus Super Clover gives 5% + (2.7 + 0.8) x 4% = 19%). Critical damage is not a constant because petal damage scales with the petal's current health, and the displayed pip face does not affect the chance. Its six faces change pips every 0.5 s as decoration only.",
+    "rarityGates": [],
+    "params": {
+      "critChancePercent": 5,
+      "critDamageMultiplier": 35,
+      "critChancePerLuckPercent": 4,
+      "luckSources": [
+        "clover",
+        "luck_talent"
+      ],
+      "critScalesWithPetalHealth": true,
+      "pipFaceAffectsCrit": false
+    },
+    "buff": null,
+    "stackable": null,
+    "firstRarity": "common",
+    "reloadSeconds": 2.5,
+    "activationSeconds": 0,
+    "unknowns": [
+      "The infobox lists no Stackability for Dice.",
+      "The wiki does not state the pip-change interval as a rule (it appears only in Trivia, as 0.5 s)."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Dice.md#Function"
+    ]
+  },
+  {
+    "sid": "talisman",
+    "page": "petals/Talisman_of_Evasion.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "passive",
+    "activation": "always",
+    "summary": "Grants the flower a rarity-scaled chance to evade a physical damage instance entirely.",
+    "notes": "Talisman grants evasion: a chance to negate a damage instance, excluding Sponge damage, lightning damage, poison damage and Blood Stinger self-damage. The effect stays active even when the petal is destroyed, and several Talismans stack multiplicatively regardless of rarity, so an Ultra (21%) plus a Mythic (18%) gives 1 - (1 - 0.21) x (1 - 0.18) at about 35.2%. Evasion can never reach 100%, even with many copies.",
+    "rarityGates": [],
+    "params": {
+      "evasionPercentByRarity": {
+        "common": 3,
+        "unusual": 6,
+        "rare": 9,
+        "epic": 12,
+        "legendary": 15,
+        "mythic": 18,
+        "ultra": 21,
+        "super": 24,
+        "eternal": 27,
+        "unique": 27
+      },
+      "stacking": "multiplicative",
+      "excludedDamage": [
+        "poison",
+        "lightning",
+        "sponge",
+        "blood_stinger_self_damage"
+      ],
+      "activeWhenDestroyed": true,
+      "canReachHundredPercent": false
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "common",
+    "reloadSeconds": 2.5,
+    "activationSeconds": 0,
+    "unknowns": [
+      "The wiki gives no hard cap value for stacked evasion, only that it cannot reach 100%."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Talisman_of_Evasion.md#Function"
+    ]
+  },
+  {
+    "sid": "battery",
+    "page": "petals/Battery.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "lightning",
+    "activation": "on_hit",
+    "summary": "Releases three lightning discharges at the nearest enemy whenever the flower takes body contact damage from a mob or flower.",
+    "notes": "When the flower makes body contact with a mob or another flower, Battery fires three lightning discharges at once at the closest enemy, each bouncing to a rarity-scaled number of extra entities like Lightning's chain. Only ram/body damage triggers it: projectile hits, petal hits, lightning, poison, Salt reflection, Blood Stinger self-damage, Uranium self-poison and Sponge-relayed damage do not, though damage that was diverted to Cotton or Sponge still counts if it started as body contact. Battery has no health or damage and phases through enemies.",
+    "rarityGates": [],
+    "params": {
+      "chargesPerTrigger": 3,
+      "lightningDamageByRarity": {
+        "common": 12,
+        "unusual": 36,
+        "rare": 108,
+        "epic": 324,
+        "legendary": 972,
+        "mythic": 2916,
+        "ultra": 8748,
+        "super": 26244,
+        "eternal": 78732,
+        "unique": 78732
+      },
+      "bouncesByRarity": {
+        "common": 2,
+        "unusual": 3,
+        "rare": 4,
+        "epic": 5,
+        "legendary": 6,
+        "mythic": 7,
+        "ultra": 8,
+        "super": 9,
+        "eternal": 10,
+        "unique": 10
+      },
+      "trigger": "body_contact_with_mob_or_flower",
+      "nonTriggers": [
+        "projectiles",
+        "petal_hits",
+        "lightning",
+        "poison",
+        "salt_reflection",
+        "blood_stinger_self_damage",
+        "uranium_self_poison",
+        "sponge_relayed_damage"
+      ]
+    },
+    "buff": null,
+    "stackable": null,
+    "firstRarity": "common",
+    "reloadSeconds": 2.5,
+    "activationSeconds": 0,
+    "unknowns": [
+      "The infobox lists no Stackability for Battery.",
+      "The wiki does not state the lightning chain radius or the delay between discharges."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Battery.md#Function"
+    ]
+  },
+  {
+    "sid": "amulet",
+    "page": "petals/Amulet.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "buff",
+    "activation": "passive",
+    "summary": "Converts a rarity-scaled percentage of overheal from healing petals into Shield instead of wasting it.",
+    "notes": "Overheal is healing that pushes the flower past its maximum health, whether from burst healers (Dahlia, Fang, Rose) or passive healers (Leaf, Yucca); Amulet turns a percentage of that excess into Shield. The conversion percentage rises with rarity and stacks with more Amulets, while more healing petals simply produce more overheal to convert. Basil and the Medic talent increase the conversion indirectly because they raise the healing that creates the overheal. The petal must be unbroken for the effect to work, and Starfish cannot trigger it because Starfish only heals below 75% health.",
+    "rarityGates": [],
+    "params": {
+      "overhealToShieldPercentByRarity": {
+        "common": 5,
+        "unusual": 10,
+        "rare": 15,
+        "epic": 20,
+        "legendary": 25,
+        "mythic": 30,
+        "ultra": 35,
+        "super": 40,
+        "eternal": 45,
+        "unique": 45
+      },
+      "stacking": "additive",
+      "requiresPetalAlive": true,
+      "starfishCannotTrigger": true
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "common",
+    "reloadSeconds": 2.0,
+    "activationSeconds": 0,
+    "unknowns": [
+      "The wiki does not state whether the created Shield has a maximum size or decays over time."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Amulet.md#Function"
+    ]
+  },
+  {
+    "sid": "compass",
+    "page": "petals/Compass.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "passive",
+    "activation": "passive",
+    "summary": "A tracking petal whose needle points to the nearest Super+ mob, refreshing after a rarity-scaled activation delay.",
+    "notes": "An Ultra or better Compass tracks and points to the nearest Super+ mob; Common through Mythic Compasses are Broken and point at nothing. Ultra Compasses are attracted by Magnet within a certain radius and prioritise the Magnet over the nearest Super mob, while Eternal and Unique Compasses additionally point to the nearest Square (Mob), choosing whichever of the Square or Super+ mob is closer. When nothing valid is present the needle keeps refreshing and points in a randomised direction each time.",
+    "rarityGates": [
+      {
+        "minRarity": "ultra",
+        "effect": "First functional rarity: Common-Mythic Compasses are Broken and point at nothing; Ultra Compasses are also affected by Magnet."
+      },
+      {
+        "minRarity": "eternal",
+        "effect": "Also points to the nearest Square (Mob) and picks whichever of Square or Super+ mob is closer."
+      }
+    ],
+    "params": {
+      "pointsTo": "nearest_super_plus_mob",
+      "activationDelaySecondsByRarity": {
+        "ultra": 3.0,
+        "super": 2.0,
+        "eternal": 1.0,
+        "unique": 1.0
+      },
+      "brokenBelowRarity": "ultra",
+      "magnetPriorityMinRarity": "ultra",
+      "squareTrackingMinRarity": "eternal",
+      "activationSecondsScalarRarity": "ultra"
+    },
+    "buff": null,
+    "stackable": null,
+    "firstRarity": "ultra",
+    "reloadSeconds": 2.5,
+    "activationSeconds": 3.0,
+    "unknowns": [
+      "The infobox lists no Stackability for Compass.",
+      "The wiki does not state the radius in which an Ultra Compass is pulled by Magnet, only that it exists."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Compass.md#Function"
+    ]
+  },
+  {
+    "sid": "disc",
+    "page": "petals/Disc.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "armor",
+    "activation": "always",
+    "summary": "Reduces all collision damage the flower takes from mobs and flowers by a rarity-scaled percentage.",
+    "notes": "Disc grants Collision Damage Resistance, cutting incoming collision damage by a percentage that scales from 9% at Common to 57.2% at Eternal. It applies only to body collisions: damage from enemy projectiles or from other players' petals is not reduced. The reduction is multiplicative since the December 12, 2024 rework, and the petal is unstackable so a second Disc adds nothing.",
+    "rarityGates": [],
+    "params": {
+      "collisionDamageResistancePercentByRarity": {
+        "common": 9,
+        "unusual": 17.2,
+        "rare": 24.6,
+        "epic": 31.4,
+        "legendary": 37.6,
+        "mythic": 43.2,
+        "ultra": 48.3,
+        "super": 53,
+        "eternal": 57.2,
+        "unique": 57.2
+      },
+      "appliesToProjectiles": false,
+      "appliesToPetals": false,
+      "stacking": "multiplicative",
+      "stackablePetal": false
+    },
+    "buff": null,
+    "stackable": false,
+    "firstRarity": "common",
+    "reloadSeconds": null,
+    "activationSeconds": null,
+    "unknowns": [
+      "The infobox gives no Reload Time for Disc, so its respawn time is unknown."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Disc.md#Function"
+    ]
+  }
+]

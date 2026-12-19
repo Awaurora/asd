@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>florr.io · local client resource preview</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#181818" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="florr.io" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="icon" href="/favicon-32x32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/favicon-32x32.png" />
+    <link rel="manifest" href="/app.webmanifest" />
+    <style>
+      @font-face { font-family: Game; font-style: normal; font-weight: 700; src: url('/Ubuntu-B.ttf') format('truetype'); }
+      :root { --sat: env(safe-area-inset-top); --sar: env(safe-area-inset-right); --sab: env(safe-area-inset-bottom); --sal: env(safe-area-inset-left); }
+      html,body,#canvas { border:0; margin:0; padding:0; overflow:hidden; }
+      body { background:#181818; position:fixed; width:100%; height:100%; }
+      #canvas,#canvasOverlay { position:fixed; inset:0; width:100%; height:100%; width:100dvw; height:100dvh; }
+      #canvasOverlay { pointer-events:none; }
+      #profile-open { position:fixed; z-index:21; top:calc(8px + var(--sat)); right:calc(8px + var(--sar)); max-width:185px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      :is(#profile-menu,#shop-drop-dialog) { width:min(320px, calc(100vw - 56px)); max-height:85dvh; box-sizing:border-box; border:1px solid #536b59; border-radius:14px; padding:20px; color:#f1faf3; background:#1b3126; font:15px system-ui,sans-serif; }
+      :is(#profile-menu,#shop-drop-dialog)::backdrop { background:#101a14aa; }
+      :is(#profile-menu,#shop-drop-dialog) h2 { font-size:19px; margin:0 0 15px; }
+      :is(#profile-menu,#shop-drop-dialog) form { display:grid; gap:10px; }
+      :is(#profile-menu,#shop-drop-dialog) :is(select,input:not([type=checkbox])) { box-sizing:border-box; width:100%; margin-top:4px; }
+      :is(#profile-menu,#shop-drop-dialog) :is(input,select,button), #profile-open { font:inherit; color:#f1faf3; background:#294638; border:1px solid #71917e; border-radius:6px; padding:6px 9px; }
+      :is(#profile-menu,#shop-drop-dialog) button, #profile-open { cursor:pointer; }
+      :is(#profile-menu,#shop-drop-dialog) [type=submit] { background:#245f43; }
+      #profile-menu hr { border:0; border-top:1px solid #53715f; margin:15px 0; }
+      :is(#profile-message,#shop-drop-message):empty { display:none; }
+      :is(#profile-message,#shop-drop-message) { color:#ffd096; }
+      #shop-drop-open { position:fixed; z-index:5; font:700 12px Game,system-ui,sans-serif; color:#fff; background:#386d32; border:1px solid #295926; border-radius:5px; padding:3px 8px; cursor:pointer; white-space:nowrap; }
+      #canvas[data-fake-landscape="true"],#textInputContainer[data-fake-landscape="true"] { width:100dvh; height:100dvw; transform:translate(100dvw,0) rotate(90deg); transform-origin:left top; }
+      #textInputContainer { position:fixed; pointer-events:none; }
+      .textInput { background:transparent; font-family:Game,'Microsoft YaHei',sans-serif; font-weight:700; padding:0; border:0; outline:none; pointer-events:all; }
+      #status-container { color:white; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); font:700 32px sans-serif; text-align:center; }
+      #status-container small { font-size:50%; }
+      #xsolla-container { display:none; }
+      #local-network-status { position:fixed; z-index:2; bottom:24px; left:50%; transform:translateX(-50%); max-width:80%; padding:10px 16px; border-radius:6px; background:#342510; color:white; font:700 16px Game,sans-serif; text-align:center; pointer-events:none; }
+    </style>
+  </head>
+  <body>
+    <div id="preroll"></div>
+    <div id="xsolla-container">
+      <div id="xsolla-container2"><div id="xsolla-close"></div></div>
+    </div>
+    <div id="status-container">
+      <span id="loading">Loading...</span>
+      <script>
+        if (location.protocol === 'file:') {
+          document.getElementById('loading').textContent =
+            '请双击上一级目录中的 Start.cmd 启动游戏，并保持启动窗口打开。';
+        }
+      </script>
+      <span id="unsupported" style="display:none">Unsupported browser</span>
+      <span id="errorDialog" style="display:none">Client could not load</span>
+    </div>
+    <canvas id="canvas" oncontextmenu="return false;"></canvas>
+    <div style="font-family:Game;display:none">&nbsp;花</div>
+    <div id="textInputContainer"></div>
+    <div id="local-network-status" role="status" hidden></div>
+    <script>
+      // Local WebAssembly client.
+      window.cp6 = {};
+      window.Module = {
+        canvas: document.getElementById('canvas'),
+        locateFile: (name) => '/' + name,
+        onRuntimeInitialized: () => {
+          const format = Module._malloc(5);
+          Module.HEAPU8.set([37,46,51,102,0],format); // %.3f
+          Module.asm.timeFormat.value = format;
+          document.getElementById('loading').style.display='none';
+        },
+        onAbort: () => {
+          document.getElementById('loading').style.display='none';
+          document.getElementById('canvas').style.display='none';
+          document.getElementById('errorDialog').style.display='block';
+        }
+      };
+      window.baseHref = '/';
+      window.versionHash = '367f7f58cf1d58cdab9c5375804f83d84adb471f';
+    </script>
+
+    <div id="joining" style="position:fixed;inset:0;background:#181818;display:grid;place-items:center;color:white;font:700 22px sans-serif;z-index:20">正在进入本地世界…</div>
+    <script>if (location.protocol === "file:") document.getElementById("joining").remove();</script>
+    <button id="profile-open" type="button">存档</button>
+    <dialog id="profile-menu" aria-labelledby="profile-title">
+      <h2 id="profile-title">本地存档</h2>
+      <label for="profile-list">选择存档</label>
+      <select id="profile-list"></select>
+      <p><button id="profile-load" type="button">切换存档</button></p>
+      <hr>
+      <form id="profile-create">
+        <label>新存档名称<input name="profileName" required maxlength="32" autocomplete="off"></label>
+        <label>初始等级<input name="level" type="number" min="1" max="200" step="1" value="1" required></label>
+        <label><input name="all" type="checkbox">初始拥有全部花瓣</label>
+        <button type="submit">创建并进入</button>
+      </form>
+      <p id="profile-message" role="status"></p>
+      <form method="dialog"><button>关闭</button></form>
+    </dialog>
+    <button id="shop-drop-open" type="button" hidden>掉落 1.0×</button>
+    <dialog id="shop-drop-dialog" aria-labelledby="shop-drop-title">
+      <h2 id="shop-drop-title">掉落倍率</h2>
+      <form id="shop-drop-form">
+        <label>倍率（1.0×–100.0×）<input name="rate" type="number" min="1" max="100" step="0.1" inputmode="decimal" required></label>
+        <button type="submit">保存并重新载入</button>
+      </form>
+      <p id="shop-drop-message" role="status"></p>
+      <form method="dialog"><button>取消</button></form>
+    </dialog>
+    <script src="/offline.js"></script>
+    <script src="/tablet.js"></script>
+    <script src="/client.js"></script>
+  </body>
+</html>

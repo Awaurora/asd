@@ -1,0 +1,933 @@
+[
+  {
+    "sid": "corn",
+    "page": "petals/Corn.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Plain contact-damage petal with a very long reload and very high health, and no special ability.",
+    "notes": "Corn deals its Damage on contact and is otherwise inert: no projectile, aura, debuff or position requirement. Its identity is the trade-off between a 7.0s reload and very high Health, which lets it stay inside a mob's hitbox and land repeated hits (multihitting). The English page leaves the Function section empty; the Chinese page only repeats the long cooldown and high durability.",
+    "rarityGates": [],
+    "unknowns": [
+      "hitbox size",
+      "whether it can be used in the defensive position (no position-specific text)"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Corn.md",
+      "reference/wiki/zh/petals/玉米.md"
+    ],
+    "ability": "contact",
+    "activation": "always",
+    "params": {},
+    "buff": null,
+    "stackable": null,
+    "firstRarity": "common",
+    "reloadSeconds": 7.0,
+    "activationSeconds": null
+  },
+  {
+    "sid": "sand",
+    "page": "petals/Sand.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Four sand particles clustered in one orbit slot, each hitting and taking damage separately.",
+    "notes": "Sand is a single petal made of four particles in a square formation; unlike Light, all four occupy the same spot on the orbit, so the listed Damage and Health are per particle (x4 for the slot). Damage and Health triple per rarity and the slot respawns in 1.5s. The Duplicator talent adds one more particle per stack (pentagon, hexagon, heptagon).",
+    "rarityGates": [],
+    "unknowns": [
+      "per-particle hit cooldown / how multihitting is resolved across the four particles",
+      "whether the four particles can hit the same target simultaneously"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Sand.md"
+    ],
+    "ability": "contact",
+    "activation": "always",
+    "params": {
+      "count": 4,
+      "statsArePerParticle": true,
+      "sharesOneOrbitSlot": true,
+      "duplicatorAddsParticles": true
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "common",
+    "reloadSeconds": 1.5,
+    "activationSeconds": null
+  },
+  {
+    "sid": "pincer",
+    "page": "petals/Pincer.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "On-hit poison that also slows the victim's movement for 0.75s.",
+    "notes": "A Pincer hit poisons the victim and slows it; poison does not stack, and re-applying resets the poison value to the higher of the existing value and the new petal's rather than adding. The slow does not stack with other Pincers either, but re-application extends its 0.75s duration, and its strength follows the rarity gap: about 20% speed (5x travel time) against an equal-rarity mob, 10% (10x) against one rarity lower and 57.5% (1.7x) against one rarity higher. Poison is listed as total damage with a DPS in brackets (Unusual 45 total at 60/s), both tripling per rarity.",
+    "rarityGates": [],
+    "unknowns": [
+      "slow formula beyond the three stated rarity gaps",
+      "total poison duration",
+      "whether the slow also applies to player flowers"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Pincer.md"
+    ],
+    "ability": "poison",
+    "activation": "on_hit",
+    "params": {
+      "poisonDamage": 45,
+      "poisonDps": 60,
+      "poisonDoesNotStack": true,
+      "slowDurationSeconds": 0.75,
+      "slowSpeedMultiplierSameRarity": 0.2,
+      "slowSpeedMultiplierMobOneRarityLower": 0.1,
+      "slowSpeedMultiplierMobOneRarityHigher": 0.575,
+      "slowDoesNotStack": true
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "unusual",
+    "reloadSeconds": 2.5,
+    "activationSeconds": null
+  },
+  {
+    "sid": "yucca",
+    "page": "petals/Yucca.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Constant self-heal that only runs while the flower holds the defensive position.",
+    "notes": "Yucca heals its owner at a constant rate while the flower is in the defensive position (holding right-click or Shift), and the heal continues even if the petal is destroyed. Heal is 6.8/s at Unusual and scales with rarity; the petal's own Damage and Health are ordinary for its rarity. Because the trigger is the stance rather than contact, it does nothing while attacking.",
+    "rarityGates": [],
+    "unknowns": [
+      "whether the heal is self-only (no ally radius is stated)",
+      "how multiple Yuccas combine their heal rate"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Yucca.md"
+    ],
+    "ability": "heal_aura",
+    "activation": "defend",
+    "params": {
+      "healPerSecond": 6.8,
+      "requiresDefensivePosition": true,
+      "healPersistsWhenDestroyed": true
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "unusual",
+    "reloadSeconds": 2.5,
+    "activationSeconds": null
+  },
+  {
+    "sid": "magnet",
+    "page": "petals/Magnet.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Passive pickup-range boost that is only active while the petal is alive.",
+    "notes": "Magnet adds a flat Pickup Range bonus (Rare +240, then +180 per rarity, i.e. max(0, 180*rarityIndex - 120)); the bonus is lost whenever the petal is destroyed or recharging, and Magnet never extends outward when attacking. It does not stack with itself but adds to the Magnetism talent (Ultra Magnet 960 + 1000 talent = 1960). Regardless of rarity it also disrupts nearby Ultra Compasses, making them point at the Magnet.",
+    "rarityGates": [],
+    "unknowns": [
+      "unit of the '2k' compass disruption range",
+      "whether the bonus covers only petal drops or also other pickups"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Magnet.md"
+    ],
+    "ability": "buff",
+    "activation": "passive",
+    "params": {
+      "pickupRangeBonus": 240,
+      "pickupRangeFormula": "max(0, 180*rarityIndex - 120)",
+      "pickupRangeByRarity": {
+        "common": 0,
+        "unusual": 60,
+        "rare": 240,
+        "epic": 420,
+        "legendary": 600,
+        "mythic": 780,
+        "ultra": 960,
+        "super": 1140,
+        "eternal": 1320,
+        "unique": 1320
+      },
+      "activeOnlyWhileAlive": true,
+      "stacksWithMagnetismTalent": true,
+      "disruptsUltraCompass": true,
+      "compassDisruptionRange": 2000
+    },
+    "buff": null,
+    "stackable": false,
+    "firstRarity": "rare",
+    "reloadSeconds": 1.5,
+    "activationSeconds": null
+  },
+  {
+    "sid": "yggdrasil",
+    "page": "petals/Yggdrasil.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Mark-like petal laid on a corpse that revives the dead flower at full health.",
+    "notes": "Yggdrasil is placed onto a dead flower the way a Dark Mark is laid down, and after the revive delay that flower returns to life with 100% of its health plus 5 seconds of invulnerability. Each revive puts the target on an Unrevivable timer whose length depends on the Yggdrasil's rarity (Legendary 10 minutes down to Unique 7.4 seconds), and it cannot revive anyone in Hel. Respawn uses the A+B form: 5.0s reload plus 5.0s before the revive action is enabled.",
+    "rarityGates": [],
+    "unknowns": [
+      "placement / effect radius around the corpse",
+      "whether the petal is consumed or simply recharges after a revive"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Yggdrasil.md"
+    ],
+    "ability": "revive",
+    "activation": "on_death",
+    "params": {
+      "reviveHealPercent": 100,
+      "invulnerabilitySeconds": 5,
+      "unrevivableSecondsByRarity": {
+        "common": 48600,
+        "unusual": 16200,
+        "rare": 5400,
+        "epic": 1800,
+        "legendary": 600,
+        "mythic": 198,
+        "ultra": 66,
+        "super": 22.2,
+        "unique": 7.4
+      },
+      "requiresCorpseTarget": true,
+      "blockedInZone": "Hel"
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "legendary",
+    "reloadSeconds": 5.0,
+    "activationSeconds": 5.0
+  },
+  {
+    "sid": "starfish",
+    "page": "petals/Starfish.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Constant self-heal that only runs while flower health is below 75%.",
+    "notes": "Starfish heals its owner at a constant rate, but only while the flower's health is below 75%; the heal keeps running even while the petal is reloading. Heal is 6.8/s at Unusual and scales with rarity. Unlike Yucca it needs no stance, so it heals during attacking as well as defending.",
+    "rarityGates": [],
+    "unknowns": [
+      "whether several Starfish combine their heal rate",
+      "whether the 75% check uses current health vs maximum health at heal tick time"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Starfish.md"
+    ],
+    "ability": "heal_aura",
+    "activation": "passive",
+    "params": {
+      "healPerSecond": 6.8,
+      "healThresholdPercent": 75,
+      "activeWhileReloading": true
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "unusual",
+    "reloadSeconds": 1.5,
+    "activationSeconds": null
+  },
+  {
+    "sid": "pearl",
+    "page": "petals/Pearl.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Thrown on attack and pulled back on release, damaging whatever it crosses on the way.",
+    "notes": "Pressing attack throws the Pearl away from the flower; while thrown it stays on a leash, moving away when too close to the owner and following when too far, and it flies back the moment the attack button is released. Damage happens on every collision along that path, so the return trip is the damaging part; in thrown state it is easily knocked back, which stretches its hits over a few seconds. If the path between Pearl and its flower is completely blocked, it despawns and reloads into the orbit.",
+    "rarityGates": [],
+    "unknowns": [
+      "throw speed and leash distance",
+      "per-target hit cooldown while flying",
+      "whether it can be thrown into the defensive position"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Pearl.md"
+    ],
+    "ability": "projectile",
+    "activation": "attack",
+    "params": {
+      "thrownOnAttack": true,
+      "returnsOnRelease": true,
+      "followsOwnerLeash": true,
+      "despawnsWhenPathBlocked": true
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "unusual",
+    "reloadSeconds": 4.0,
+    "activationSeconds": 0.5
+  },
+  {
+    "sid": "lightning",
+    "page": "petals/Lightning.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Contact-triggered chain lightning that bounces through several nearby enemies and freezes them briefly.",
+    "notes": "Lightning only activates when its body touches a mob, a flower or an Assembler, and then discharges chain lightning that bounces to nearby enemies up to its Bounces value (Unusual 3 up to Eternal 10), damaging every entity it reaches. Every struck unit has its velocity set to zero for an instant, which is the paralysis effect, and no longer duration is stated. It does not activate on projectiles (they consume bounces but take no damage), destroys itself on contact despite having Health, and lightning damage bypasses Evasion and Armor.",
+    "rarityGates": [],
+    "unknowns": [
+      "chain/bounce search radius",
+      "paralysis duration (stated only as an instant)",
+      "damage falloff per bounce"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Lightning.md"
+    ],
+    "ability": "lightning",
+    "activation": "on_hit",
+    "params": {
+      "bounces": 3,
+      "bouncesByRarity": {
+        "unusual": 3,
+        "rare": 4,
+        "epic": 5,
+        "legendary": 6,
+        "mythic": 7,
+        "ultra": 8,
+        "super": 9,
+        "eternal": 10,
+        "unique": 10
+      },
+      "zeroesVelocityOnHit": true,
+      "selfDestructsOnContact": true,
+      "ignoresArmor": true,
+      "ignoresEvasion": true,
+      "triggersOnProjectiles": false,
+      "damagesProjectiles": false
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "unusual",
+    "reloadSeconds": 2.5,
+    "activationSeconds": null
+  },
+  {
+    "sid": "jelly",
+    "page": "petals/Jelly.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Contact petal whose Knockback stat shoves whatever it touches away.",
+    "notes": "Jelly's mechanic is its Knockback attribute, which pushes hit entities away by that many pixels (Common 300, scaling to 120k at Eternal) on top of the normal petal-collision knockback. It applies on every contact, so it also pushes while multihitting, and its Damage and Health equal a same-rarity Basic. It is the only petal with a Knockback stat; other petals that feel like knockback (Corn, Heavy) only push by staying in contact longer.",
+    "rarityGates": [],
+    "unknowns": [
+      "knockback units/velocity conversion and any decay over time",
+      "whether knockback direction is radial from the petal or along petal motion"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Jelly.md"
+    ],
+    "ability": "knockback",
+    "activation": "on_hit",
+    "params": {
+      "knockback": 300,
+      "knockbackByRarity": {
+        "common": 300,
+        "unusual": 432,
+        "rare": 675,
+        "epic": 1083,
+        "legendary": 2700,
+        "mythic": 7500,
+        "ultra": 19200,
+        "super": 50700,
+        "eternal": 120000,
+        "unique": 120000
+      },
+      "addsToBaseCollisionKnockback": true,
+      "appliesWhileMultihitting": true
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "common",
+    "reloadSeconds": 10.0,
+    "activationSeconds": null
+  },
+  {
+    "sid": "claw",
+    "page": "petals/Claw.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Contact petal that adds 20x extra damage against victims still at or above 80% health.",
+    "notes": "Claw adds a fixed Extra Damage value on top of its normal Damage whenever the victim has 80% health or more, which is 20x its listed Damage (Common 5 + 100, so 105 total per hit). That bonus ignores the damage reduction from multihitting and bypasses Armor, but against other flowers - including non-player flowers such as Mecha Flower and Gambler - it is halved to 10x. It is otherwise an ordinary orbiting contact petal with a 3.5s reload.",
+    "rarityGates": [],
+    "unknowns": [
+      "whether the 80% test uses current or maximum health",
+      "how several Claws resolve against the same target"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Claw.md"
+    ],
+    "ability": "contact",
+    "activation": "on_hit",
+    "params": {
+      "extraDamage": 100,
+      "extraDamageMultiplier": 20,
+      "extraDamageThresholdPercent": 80,
+      "flowerDamageMultiplier": 0.5,
+      "ignoresMultihitReduction": true,
+      "ignoresArmor": true
+    },
+    "buff": null,
+    "stackable": null,
+    "firstRarity": "common",
+    "reloadSeconds": 3.5,
+    "activationSeconds": null
+  },
+  {
+    "sid": "shell",
+    "page": "petals/Shell.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Grants a temporary, decaying shield to the owner and nearby allies.",
+    "notes": "A Shell adds a shield bar on top of the owner's and nearby allies' health (Common 7, scaling with rarity to 8839 at Eternal); the shield is depleted before health and decays at a rate proportional to how much shield is present. Respawn uses the A+B form: 3.5s reload plus 1.5s before the shield effect is enabled. Shield per second is low compared with healing petals, so the wiki frames it as a supplement rather than a replacement.",
+    "rarityGates": [],
+    "unknowns": [
+      "shield decay rate constant / units per second",
+      "ally radius",
+      "whether shields from several Shells add or overwrite"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Shell.md"
+    ],
+    "ability": "armor",
+    "activation": "always",
+    "params": {
+      "shield": 7,
+      "shieldByRarity": {
+        "common": 7,
+        "unusual": 21,
+        "rare": 63,
+        "epic": 189,
+        "legendary": 567,
+        "mythic": 1701,
+        "ultra": 2946.2,
+        "super": 5103,
+        "eternal": 8838.7,
+        "unique": 8838.7
+      },
+      "affectsAllies": true,
+      "decaysOverTime": true
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "common",
+    "reloadSeconds": 3.5,
+    "activationSeconds": 1.5
+  },
+  {
+    "sid": "cutter",
+    "page": "petals/Cutter.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Wearable petal that raises the flower's body damage.",
+    "notes": "Cutter is worn rather than orbited: equipping it immediately adds extra body damage (Common 27 up to Eternal ~34.1k), so ramming a mob or flower deals that much more on contact. It does not stack - the highest-rarity Cutter wins, and among equals the first slot of the main build - and it has no cooldown, appearing as soon as it is equipped. It adds no damage resistance, and because it does not orbit, the remaining petals are spaced further apart.",
+    "rarityGates": [],
+    "unknowns": [
+      "whether the bonus is a flat add to the flower's own body damage",
+      "ordering against Salt-style reflection damage"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Cutter.md"
+    ],
+    "ability": "buff",
+    "activation": "passive",
+    "params": {
+      "extraBodyDamage": 27,
+      "extraBodyDamageByRarity": {
+        "common": 27,
+        "unusual": 81,
+        "rare": 243,
+        "epic": 729,
+        "legendary": 2187,
+        "mythic": 6561,
+        "ultra": 11363.99,
+        "super": 19683,
+        "eternal": 34091.96,
+        "unique": 34091.96
+      },
+      "wearable": true,
+      "noCooldown": true,
+      "prioritisesHighestRarity": true
+    },
+    "buff": {
+      "bodyDamage": 27
+    },
+    "stackable": false,
+    "firstRarity": "common",
+    "reloadSeconds": null,
+    "activationSeconds": null
+  },
+  {
+    "sid": "dahlia",
+    "page": "petals/Dahlia.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Three mini-Rose bursts that heal the owner in small doses on a fast cycle.",
+    "notes": "Dahlia spends 1.5s orbiting after each 1.5s reload and is then consumed, healing the owner and allied flowers in that burst; individually each mini Rose heals about 1/6 of a Rose. It is three mini Roses in one slot (Common 1.25 heal, 1.7 damage, 1.7 health each), so it can absorb a few hits and still heal if some are destroyed. It cannot enter the offensive position and cannot be given to friendly mobs; Duplicator adds up to three more mini Roses.",
+    "rarityGates": [],
+    "unknowns": [
+      "whether all three mini Roses heal in the same burst or independently",
+      "heal radius for allied flowers"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Dahlia.md"
+    ],
+    "ability": "heal_burst",
+    "activation": "always",
+    "params": {
+      "burstCount": 3,
+      "healPerBurst": 3.8,
+      "healPerMiniRose": 1.25,
+      "orbitingDelaySeconds": 1.5,
+      "cannotAttack": true,
+      "healsAlliedFlowers": true,
+      "duplicatorAddsMiniRoses": true
+    },
+    "buff": null,
+    "stackable": null,
+    "firstRarity": "unusual",
+    "reloadSeconds": 1.5,
+    "activationSeconds": 1.5
+  },
+  {
+    "sid": "uranium",
+    "page": "petals/Uranium.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Periodic radiation aura that poisons everything in range, including the owner.",
+    "notes": "While alive, Uranium ticks poison damage roughly every second to every mob in a large radius, including underground mobs such as Worm and through walls, and the same tick hits the owner's flower. Its damage falls off with distance from the petal and is reduced by 75% against other flowers, and all neutral mobs in range except Sandstorm, Bubble, Cactus, Bush, Dandelion, Barrel, Rock and Sponge are made aggressive. Uranium can be dropped on the ground, and a dropped Uranium keeps poisoning the owner until it despawns even after the petal leaves the loadout.",
+    "rarityGates": [],
+    "unknowns": [
+      "aura radius",
+      "distance falloff curve",
+      "whether the listed /s value is a per-second tick or a poison pool with duration"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Uranium.md"
+    ],
+    "ability": "radiation",
+    "activation": "always",
+    "params": {
+      "poisonPerSecond": 450,
+      "tickSeconds": 1,
+      "poisonPerSecondByRarity": {
+        "common": 50,
+        "unusual": 150,
+        "rare": 450,
+        "epic": 1350,
+        "legendary": 4050,
+        "mythic": 12150,
+        "ultra": 36450,
+        "super": 109350,
+        "eternal": 328050,
+        "unique": 328050
+      },
+      "damageFalloffWithDistance": true,
+      "flowerDamageMultiplier": 0.25,
+      "damagesOwner": true,
+      "aggrosNeutralMobs": true,
+      "hitsUndergroundMobs": true,
+      "ignoresWalls": true,
+      "canBePlacedOnGround": true
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "rare",
+    "reloadSeconds": 2.5,
+    "activationSeconds": 1.5
+  },
+  {
+    "sid": "sponge",
+    "page": "petals/Sponge.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Spreads all incoming damage into a damage-over-time debt while halving flower health.",
+    "notes": "Equipping a Sponge cuts the flower's health by 50% and makes it absorb all damage the flower takes - except poison, damage reflected by Salt and damage shared via Relic - then pay it back gradually over the Absorb Period (Unusual 6s up to Eternal 27s); an Ultra Sponge turns 21,870 damage into about 1,041 per second. If the Sponge is destroyed, unequipped, taken out of range or removed with Shovel, the entire remaining debt is dealt at once. After its Health stat was removed it has no durability of its own, so damage cannot break it, but the wiki notes it does have a limit on how much it can store.",
+    "rarityGates": [],
+    "unknowns": [
+      "maximum stored damage (a limit is mentioned but no value given)",
+      "whether the 50% cut applies to current health as well as maximum",
+      "exact damage release curve within the period"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Sponge.md"
+    ],
+    "ability": "absorb",
+    "activation": "always",
+    "params": {
+      "absorbPeriodSeconds": 6,
+      "absorbPeriodByRarity": {
+        "common": 3,
+        "unusual": 6,
+        "rare": 9,
+        "epic": 12,
+        "legendary": 15,
+        "mythic": 18,
+        "ultra": 21,
+        "super": 24,
+        "eternal": 27
+      },
+      "flowerHealthMultiplier": 0.5,
+      "absorbsPoison": false,
+      "absorbsReflectedDamage": false,
+      "absorbsRelicSharedDamage": false,
+      "releasesRemainingOnDestroy": true,
+      "hasNoOwnHealth": true
+    },
+    "buff": null,
+    "stackable": false,
+    "firstRarity": "unusual",
+    "reloadSeconds": 2.5,
+    "activationSeconds": null
+  },
+  {
+    "sid": "soil",
+    "page": "petals/Soil.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Raises flower health and flower size, and slows movement.",
+    "notes": "Each Soil adds flower health (Common 50, tripling per rarity) and 10 units of flower radius, which enlarges the hitbox and pushes the petal ring outward, while reducing movement speed by an unstated percentage. Its health, size and speed parts stack with the matching petals (Cactus/Relic for health, Air for size, Powder for speed), and it stacks with itself. If Soil or Air is equipped while the flower is against a wall or another flower, the size change does not apply until it moves away.",
+    "rarityGates": [],
+    "unknowns": [
+      "movement speed penalty percentage",
+      "order of application when Soil and Air are both equipped"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Soil.md"
+    ],
+    "ability": "buff",
+    "activation": "passive",
+    "params": {
+      "flowerHealthBonus": 50,
+      "flowerHealthBonusByRarity": {
+        "common": 50,
+        "unusual": 150,
+        "rare": 450,
+        "epic": 1350,
+        "legendary": 4050,
+        "mythic": 12150,
+        "ultra": 36450,
+        "super": 109350,
+        "eternal": 328050,
+        "unique": 328050
+      },
+      "sizeDelta": 10,
+      "stacks": true,
+      "sizeBlockedByAdjacentHitbox": true
+    },
+    "buff": {
+      "sizeDelta": 10
+    },
+    "stackable": true,
+    "firstRarity": "common",
+    "reloadSeconds": 2.5,
+    "activationSeconds": null
+  },
+  {
+    "sid": "fang",
+    "page": "petals/Fang.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Offensive lifesteal petal that heals a percentage of the damage it deals.",
+    "notes": "Fang heals the owner only when the petal itself damages something; damage dealt to projectiles does not count. It restores 35% of that damage from Unusual through Mythic, then drops to 20.2% at Ultra, 11.7% at Super and 6.7% at Eternal to match other healers' scaling, and the percentage can be raised by the Medic talent. Its Health is 1, so it normally lands one hit per 3.5s cycle and only heals while the flower is actually hitting something.",
+    "rarityGates": [],
+    "unknowns": [
+      "whether healing is applied instantly per hit",
+      "whether overheal is capped or lost"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Fang.md"
+    ],
+    "ability": "heal_burst",
+    "activation": "on_hit",
+    "params": {
+      "healPercentOfDamage": 0.35,
+      "healPercentOfDamageByRarity": {
+        "unusual": 0.35,
+        "rare": 0.35,
+        "epic": 0.35,
+        "legendary": 0.35,
+        "mythic": 0.35,
+        "ultra": 0.202,
+        "super": 0.117,
+        "eternal": 0.067,
+        "unique": 0.067
+      },
+      "health": 1,
+      "countsProjectileDamage": false,
+      "affectedByMedicTalent": true
+    },
+    "buff": null,
+    "stackable": null,
+    "firstRarity": "unusual",
+    "reloadSeconds": 3.5,
+    "activationSeconds": null
+  },
+  {
+    "sid": "third_eye",
+    "page": "petals/Third_Eye.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Wearable petal that extends offensive petals further out while attacking.",
+    "notes": "Third Eye adds flat Attack Range (Legendary +40, Mythic +90, Ultra +140, Super +190, Eternal +240) which stacks additively with the Reach talent, so all offensive petals extend much further when attacking. The extension only applies in the attacking position; while defending or neutral the petals extend their normal distance, and projectiles, defensive petals such as Rose and other wearables such as Antennae are unaffected. It does not stack with itself and occupies a loadout slot.",
+    "rarityGates": [],
+    "unknowns": [
+      "whether the bonus is a flat world-unit extension applied identically to every offensive petal"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Third_Eye.md"
+    ],
+    "ability": "buff",
+    "activation": "attack",
+    "params": {
+      "attackRangeBonus": 90,
+      "attackRangeBonusByRarity": {
+        "common": 0,
+        "legendary": 40,
+        "mythic": 90,
+        "ultra": 140,
+        "super": 190,
+        "eternal": 240,
+        "unique": 240
+      },
+      "attackPositionOnly": true,
+      "stacksWithReachTalent": true,
+      "affectsProjectiles": false,
+      "affectsDefensivePetals": false
+    },
+    "buff": null,
+    "stackable": false,
+    "firstRarity": "mythic",
+    "reloadSeconds": null,
+    "activationSeconds": null
+  },
+  {
+    "sid": "peas",
+    "page": "petals/Peas.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Splits into four peas launched 90 degrees apart when attacking or defending.",
+    "notes": "On entering the attacking or defensive position, Peas splits into four separate peas fired in four directions at 90 degrees to each other; each pea travels a fixed distance or until it hits something and carries the listed per-pea Damage and Health (the table's x4 marks stats per pea). No volley fires in the neutral position, so at point-blank range the split is wasted, and the Duplicator talent adds further peas. Respawn is 1.5s with a 0.5s activation delay.",
+    "rarityGates": [],
+    "unknowns": [
+      "pea travel distance and speed",
+      "per-target hit cooldown",
+      "starting offset of the four peas relative to the flower's facing"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Peas.md"
+    ],
+    "ability": "multi_projectile",
+    "activation": "attack_or_defend",
+    "params": {
+      "count": 4,
+      "spreadDegrees": 90,
+      "statsArePerProjectile": true,
+      "duplicatorAddsPeas": true
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "common",
+    "reloadSeconds": 1.5,
+    "activationSeconds": 0.5
+  },
+  {
+    "sid": "stick",
+    "page": "petals/Mysterious_Stick.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Summons four allied Sandstorms that live for 20 seconds.",
+    "notes": "Each Stick cycle summons up to four friendly Sandstorms lasting 20 seconds, after which they vanish and the petal runs its 4s reload plus 5s activation; the infobox ('Spawn 4x Sandstorm'), the body text and the Chinese page agree on four, while the Special line's 'eight' contradicts them. Each summon uses the Stick's rarity values (Common 30 health and 30 damage, tripling per rarity) and moves with the Sandstorm's random wander. The Chinese page adds that the owner's stance bends their path, straighter while defending and wider while attacking.",
+    "rarityGates": [],
+    "unknowns": [
+      "whether the summon count is 4 or 8 (Special box says eight)",
+      "what happens if a summoned Sandstorm dies before its 20s expire",
+      "whether summoned Sandstorms can be re-summoned while others are alive"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Mysterious_Stick.md",
+      "reference/wiki/zh/petals/神秘的树枝.md"
+    ],
+    "ability": "summon",
+    "activation": "always",
+    "params": {
+      "summonMob": "sandstorm",
+      "count": 4,
+      "durationSeconds": 20,
+      "summonHealth": 30,
+      "summonDamage": 30,
+      "summonStatsScaleWithPetalRarity": true,
+      "stanceAffectsSummonMovement": true
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "epic",
+    "reloadSeconds": 4.0,
+    "activationSeconds": 5.0
+  },
+  {
+    "sid": "clover",
+    "page": "petals/Clover.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Passive Luck boost feeding Dice crits and mob-spawn rarity, plus a Legendary-only extra-drop chance.",
+    "notes": "Clover adds Luck (Common +0.1, +0.1 per rarity up to Eternal +0.9), stacking additively with the Luck talent but not with other Clovers. Luck raises the chance of a Dice critical hit and, summed over players within 2000 units of a mob spawner, raises that spawner's difficulty through a logarithmic relationship. The Legendary Clover additionally gives a 1% chance of an extra drop from mobs, which stacks additively with other extra-drop sources such as the daily bonus.",
+    "rarityGates": [
+      {
+        "minRarity": "legendary",
+        "effect": "1% chance of an extra drop from mobs, additive with other extra-drop sources"
+      }
+    ],
+    "unknowns": [
+      "formula mapping Luck to Dice critical-hit chance",
+      "formula mapping summed Luck to spawner difficulty",
+      "whether the extra-drop chance grows above 1% at higher rarities"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Clover.md"
+    ],
+    "ability": "buff",
+    "activation": "passive",
+    "params": {
+      "luck": 0.1,
+      "luckByRarity": {
+        "common": 0.1,
+        "unusual": 0.2,
+        "rare": 0.3,
+        "epic": 0.4,
+        "legendary": 0.5,
+        "mythic": 0.6,
+        "ultra": 0.7,
+        "super": 0.8,
+        "eternal": 0.9,
+        "unique": 0.9
+      },
+      "extraDropChancePercent": 1,
+      "spawnerInfluenceRadius": 2000,
+      "spawnerEffect": "logarithmic"
+    },
+    "buff": {
+      "luck": 0.1
+    },
+    "stackable": false,
+    "firstRarity": "common",
+    "reloadSeconds": 2.5,
+    "activationSeconds": null
+  },
+  {
+    "sid": "powder",
+    "page": "petals/Mysterious_Powder.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Speed multiplier that is destroyed by taking damage or nearing a mob above its rarity cap.",
+    "notes": "Powder multiplies movement speed (Rare +75% up to Eternal +225%, i.e. x1.75 to x3.25) and does not stack with itself. It is destroyed - not merely disabled - when the flower takes damage or comes near a mob above the Powder's Maximum Mob Rarity, which is one rarity below the Powder's own for Rare through Eternal (Rare caps at Common, Eternal at Ultra). The 4s reload means it comes back quickly, but any hit removes the boost.",
+    "rarityGates": [],
+    "unknowns": [
+      "'near' radius for the mob-rarity check",
+      "whether the multiplier applies to base movement speed or to the current total",
+      "whether the petal is destroyed or merely disabled (body text says destroyed)"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Mysterious_Powder.md"
+    ],
+    "ability": "buff",
+    "activation": "passive",
+    "params": {
+      "speedMultiplier": 1.75,
+      "speedMultiplierByRarity": {
+        "rare": 1.75,
+        "epic": 2.0,
+        "legendary": 2.25,
+        "mythic": 2.5,
+        "ultra": 2.75,
+        "super": 3.0,
+        "eternal": 3.25,
+        "unique": 3.25
+      },
+      "maxMobRarityByRarity": {
+        "rare": "common",
+        "epic": "unusual",
+        "legendary": "rare",
+        "mythic": "epic",
+        "ultra": "legendary",
+        "super": "mythic",
+        "eternal": "ultra",
+        "unique": "ultra"
+      },
+      "destroyedOnDamage": true,
+      "destroyedNearHigherRarityMob": true,
+      "unstackable": true
+    },
+    "buff": {
+      "speedMultiplier": 1.75
+    },
+    "stackable": false,
+    "firstRarity": "rare",
+    "reloadSeconds": 4.0,
+    "activationSeconds": null
+  },
+  {
+    "sid": "air",
+    "page": "petals/Air.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Wearable petal that enlarges the flower and its hitbox.",
+    "notes": "Air is invisible but, once equipped, adds flat flower radius (Common 8, +8 per rarity up to Eternal 72), enlarging the hitbox. Because the body is larger it also pushes out the petal ring, increasing effective petal attack radius and the spacing between petals, and it never appears in the orbit itself. It does not stack with itself, but its size bonus does stack with Soil's.",
+    "rarityGates": [],
+    "unknowns": [
+      "order of application when combined with Soil",
+      "effect of the larger hitbox on collision mass/knockback taken"
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Air.md"
+    ],
+    "ability": "buff",
+    "activation": "passive",
+    "params": {
+      "sizeDelta": 8,
+      "sizeDeltaByRarity": {
+        "common": 8,
+        "unusual": 16,
+        "rare": 24,
+        "epic": 32,
+        "legendary": 40,
+        "mythic": 48,
+        "ultra": 56,
+        "super": 64,
+        "eternal": 72,
+        "unique": 72
+      },
+      "stacksWithSoil": true,
+      "partOfOrbit": false
+    },
+    "buff": {
+      "sizeDelta": 8
+    },
+    "stackable": false,
+    "firstRarity": "common",
+    "reloadSeconds": null,
+    "activationSeconds": null
+  }
+]

@@ -1,0 +1,1006 @@
+[
+  {
+    "sid": "fly",
+    "page": "mobs/Fly.md",
+    "status": "Aggressive.",
+    "move": "Moderately Fast.",
+    "attack": "Body Damage",
+    "summary": "Garbage-spawned Sewers swarmer that chases in a sine-like path and evades 90% of physical damage.",
+    "notes": "The Fly never spawns naturally: a Common-Ultra Garbage releases 3-6 Flies over time and may release one more when destroyed, while a Super+ Garbage releases 100 Ultra Flies, one per 1% of its Health lost. In its passive state it wanders along random curves for a few tiles at a moderate pace; when a flower or friendly unit enters its aggression radius, or it is damaged with Uranium or provoked with a Light Bulb, it chases along a sinusoidal path at a fast speed. It leashes back to the Garbage that spawned it and turns passive if it strays past a set radius, but a Fly spawned by a destroyed Garbage has no home and chases indefinitely. Its 90% Evasion applies to physical damage only; Poison and Lightning ignore it.",
+    "rarityGates": [],
+    "unknowns": [
+      "leash radius around the home Garbage",
+      "interval between the 3-6 Fly spawns from one Garbage",
+      "whether Evasion also reduces damage dealt by other mobs"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Fly.md"
+    ],
+    "aggro": "aggressive",
+    "aggroMinRarity": null,
+    "idle": "curve_wander",
+    "pursuit": "sine",
+    "speedClass": "fast",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [
+      "evasion"
+    ],
+    "spawns": [],
+    "mechanics": {
+      "evasionPercent": 90,
+      "evasionBypassedBy": [
+        "poison",
+        "lightning"
+      ],
+      "passiveSpeedClass": "moderate",
+      "aggressiveSpeedClass": "fast",
+      "leashToSpawner": true,
+      "spawnSourceSid": "garbage",
+      "spawnCountPerGarbage": {
+        "min": 3,
+        "max": 6
+      }
+    },
+    "segments": null,
+    "family": "fly"
+  },
+  {
+    "sid": "leafbug",
+    "page": "mobs/Leafbug.md",
+    "status": "Neutral.",
+    "move": "Moderate.",
+    "attack": "Body Damage",
+    "summary": "Neutral Jungle mob with the highest Armor in the game, aggressive only once damaged or provoked.",
+    "notes": "In its passive state it walks in random straight lines for a few tiles, stops, then picks a new direction; once damaged or provoked with Light Bulb, Honey or Uranium it chases the player or friendly unit directly at a moderate speed until one of them dies, then reverts to passive. Its Armor is higher than any other mob's, so Poison, Lightning and Laser damage, which ignore Armor, are the only kinds that are not reduced against it. 2026-12-04 Ocean/Ocean-2/Jungle calibration: see docs/protocol/ocean-jungle-calibration.md for observed intervals, fits and unresolved values. These are reconstruction fits, not recovered official server constants.",
+    "rarityGates": [],
+    "unknowns": [
+      "aggro-loss radius after the provoker dies",
+      "reaction delay before it turns aggressive",
+      "any attack other than body contact"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Leafbug.md",
+      "docs/protocol/ocean-jungle-calibration.md"
+    ],
+    "aggro": "neutral",
+    "aggroMinRarity": null,
+    "idle": "wander",
+    "pursuit": "direct",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [
+      "high_armor"
+    ],
+    "spawns": [],
+    "mechanics": {
+      "armorBypassedBy": [
+        "poison",
+        "lightning",
+        "laser"
+      ],
+      "armorReducedBy": [
+        "bur"
+      ],
+      "chaseSpeed": 300,
+      "retainTargetUntilDeath": true
+    },
+    "segments": null,
+    "family": "leafbug"
+  },
+  {
+    "sid": "mantis",
+    "page": "mobs/Mantis.md",
+    "status": "Aggressive.",
+    "move": "Moderate.",
+    "attack": "Body Damage, shoots out peas.",
+    "summary": "Aggressive Jungle mob that fires a three-pea burst which applies a stacking Armor Debuff on hit.",
+    "notes": "It fires its peas in a burst of three: the first aimed at the target's current position, the second where the target is moving, and the third in the direction the target would have gone had it moved the opposite way; if the target is standing still all three are fired straight at it. Each pea that hits a flower or friendly unit applies an Armor Debuff of -4 at Common, multiplied by three for every rarity, lasting 10 seconds, and debuffs from several Mantises stack additively. Like a Crab or Hornet it tries to hold a set distance from its target and only begins firing once it is close enough. 2026-12-04 Ocean/Ocean-2/Jungle calibration: see docs/protocol/ocean-jungle-calibration.md for observed intervals, fits and unresolved values. These are reconstruction fits, not recovered official server constants.",
+    "rarityGates": [],
+    "unknowns": [
+      "exact pea burst tick constants (Jungle supports ~3.33s cycle and ~0.3–0.4s spacing)",
+      "exact prediction lead time for the second and third shots",
+      "the standoff distance it tries to keep",
+      "range at which firing starts"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Mantis.md",
+      "docs/protocol/ocean-jungle-calibration.md"
+    ],
+    "aggro": "aggressive",
+    "aggroMinRarity": null,
+    "idle": "curve_wander",
+    "pursuit": "strafe",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact",
+      "pea"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "peaVolleyCount": 3,
+      "aimPattern": "shot 1 at the target's current position, shot 2 at its predicted moving position, shot 3 mirrored to the opposite direction the target would have moved; all three aim straight at a stationary target",
+      "armorDebuffByRarity": {
+        "common": -4,
+        "unusual": -12,
+        "rare": -36,
+        "epic": -108,
+        "legendary": -324,
+        "mythic": -972,
+        "ultra": -2916,
+        "super": -8748,
+        "eternal": -26244,
+        "unique": -26244
+      },
+      "armorDebuffDurationSeconds": 10,
+      "armorDebuffStacking": "additive",
+      "peaHealthCommon": 2.5,
+      "peaDamageCommon": 2,
+      "peaStatScalingPerRarity": {
+        "healthMultiplier": 5,
+        "damageMultiplier": 3
+      },
+      "chaseSpeed": 300,
+      "peaSpeed": 600,
+      "peaRadius": 7,
+      "peaIntervalSeconds": 3.3333333333333335,
+      "peaBurstSpacingSeconds": 0.3333333333333333
+    },
+    "segments": null,
+    "family": "mantis"
+  },
+  {
+    "sid": "termite_baby",
+    "page": "mobs/白幼蚁.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Smallest termite, a passive/neutral body that still carries the termite-wide Psionic Connection damage sharing.",
+    "notes": "Only the Chinese wiki documents it (no English page exists): it is described as a passive/neutral mob with nothing dangerous about it, spawning in Ant Hell, the Termite Mound interior, Jungle and the Rift. Like every termite it has Psionic Connection, so damage dealt to it is divided among the nearby termites, which is why the zh page calls it a health pack for other termites. Destroying a Termite Egg has a 10% chance to summon an already-hostile Baby Termite of the same rarity.",
+    "rarityGates": [],
+    "unknowns": [
+      "speed class (the zh page states no movement speed)",
+      "whether it is passive or neutral (the zh page says both 被动型 and 中立型)",
+      "aggression radius",
+      "all English-wiki facts (no en page exists)"
+    ],
+    "evidence": [
+      "reference/wiki/zh/mobs/白幼蚁.md",
+      "reference/wiki/en/mobs/Psyonic_Connection.md"
+    ],
+    "aggro": "neutral",
+    "aggroMinRarity": null,
+    "idle": "wander",
+    "pursuit": "direct",
+    "speedClass": null,
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [
+      "damage_mitigation"
+    ],
+    "spawns": [],
+    "mechanics": {
+      "psionicConnection": true,
+      "psionicConnectionScope": "divides incoming damage among all nearby termites on the same team",
+      "psionicConnectionAggro": "damage to any connected termite aggroes the rest of the group"
+    },
+    "segments": null,
+    "family": "termite"
+  },
+  {
+    "sid": "termite_worker",
+    "page": "mobs/Worker_Termite.md",
+    "status": "Neutral.",
+    "move": "Moderate.",
+    "attack": "Body Damage",
+    "summary": "Neutral termite worker whose Psionic Connection spreads its damage across every nearby termite.",
+    "notes": "It wanders in random lines for a few tiles, stopping and changing direction, and only turns aggressive when damaged or provoked with Light Bulb, Honey or Uranium, after which it chases directly at a moderate speed until the provoker or itself dies. Psionic Connection divides any incoming damage with all nearby termites on the same team, so a Worker Termite effectively adds its Health to the Soldier Termites around it. In Termite Ant Hell its share of the spawn distribution falls from roughly 60% in the Common zone to roughly 10% in the Ultra zone.",
+    "rarityGates": [],
+    "unknowns": [
+      "Psionic Connection effect radius",
+      "how the shared damage is split between linked entities"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Worker_Termite.md",
+      "reference/wiki/en/mobs/Psyonic_Connection.md"
+    ],
+    "aggro": "neutral",
+    "aggroMinRarity": null,
+    "idle": "wander",
+    "pursuit": "direct",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [
+      "damage_mitigation"
+    ],
+    "spawns": [],
+    "mechanics": {
+      "psionicConnection": true,
+      "psionicConnectionScope": "divides incoming damage among all nearby termites on the same team",
+      "antHellSpawnShare": {
+        "common": 0.6,
+        "ultra": 0.1
+      }
+    },
+    "segments": null,
+    "family": "termite"
+  },
+  {
+    "sid": "termite_soldier",
+    "page": "mobs/Soldier_Termite.md",
+    "status": "Aggressive.",
+    "move": "Moderate.",
+    "attack": "Body Damage",
+    "summary": "Aggressive termite that aggroes on sight, on provocation, or when any connected termite is damaged, and shares all incoming damage.",
+    "notes": "It becomes aggressive when a flower or friendly unit enters its aggression radius (which is smaller than a Beetle's), when provoked with Light Bulb or Uranium, or when any nearby termite is damaged inside the Psionic Connection radius. Psionic Connection divides its incoming damage with every nearby termite, and a flower holding a Mysterious Relic passes the attribute on, so its Ant Egg summons friendly Soldier Termites that share damage with the summoner. In Termite Ant Hell its spawn share rises from roughly 20% in the Common zone to roughly 80% in the Ultra zone, so it arrives in swarms.",
+    "rarityGates": [],
+    "unknowns": [
+      "Psionic Connection effect radius",
+      "how the shared damage is split between linked entities",
+      "size of its (reduced) aggression radius in tiles"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Soldier_Termite.md",
+      "reference/wiki/en/mobs/Psyonic_Connection.md"
+    ],
+    "aggro": "aggressive",
+    "aggroMinRarity": null,
+    "idle": "wander",
+    "pursuit": "direct",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [
+      "damage_mitigation"
+    ],
+    "spawns": [],
+    "mechanics": {
+      "psionicConnection": true,
+      "psionicConnectionScope": "divides incoming damage among all nearby termites on the same team",
+      "aggroOnNearbyTermiteDamaged": true,
+      "aggressionRadiusSmallerThanBeetle": true,
+      "antHellSpawnShare": {
+        "common": 0.2,
+        "ultra": 0.8
+      }
+    },
+    "segments": null,
+    "family": "termite"
+  },
+  {
+    "sid": "termite_overmind",
+    "page": "mobs/Termite_Overmind.md",
+    "status": "Neutral.",
+    "move": "Very Slow.",
+    "attack": "Body Damage",
+    "summary": "Enormous, very slow neutral termite leader that shares damage through Psionic Connection and, at Super+, periodically disables nearby players' petal slots.",
+    "notes": "It crawls in random lines and clockwise circles until damaged directly, damaged through Psionic Connection, provoked with Light Bulb, Honey or Uranium, or until a nearby Termite Egg is damaged, after which it chases at a very slow speed. Psionic Connection divides its huge Health pool with every nearby termite, so hitting the surrounding Soldier Termites damages the Overmind and vice versa. At Super+ it also periodically disables one of a nearby player's petal slots for a while, forcing the player to move important petals to another slot. In Ant Hell its spawn regions cover only the central part of a chamber and each chamber waits an extra 30 seconds before attempting to spawn one.",
+    "rarityGates": [
+      {
+        "minRarity": "super",
+        "effect": "periodically disables a nearby player's petal slots for a while (the wiki notes the Super+ Overmind is one of only two mobs able to do this, the other being the Super+ Jellyfish)"
+      },
+      {
+        "minRarity": "super",
+        "effect": "the Characteristic box marks Psionic Connection itself as Super+ only, while the body text and the other termite pages describe damage sharing at every rarity"
+      }
+    ],
+    "unknowns": [
+      "duration of the petal-slot disable",
+      "cooldown between petal-slot disables and how many slots can be disabled at once",
+      "whether Psionic Connection is really Super+ gated on this mob (Characteristic box vs body text)",
+      "Psionic Connection effect radius"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Termite_Overmind.md",
+      "reference/wiki/en/mobs/Psyonic_Connection.md"
+    ],
+    "aggro": "neutral",
+    "aggroMinRarity": null,
+    "idle": "curve_wander",
+    "pursuit": "direct",
+    "speedClass": "very_slow",
+    "attackKinds": [
+      "contact",
+      "psionic"
+    ],
+    "defenseKinds": [
+      "damage_mitigation"
+    ],
+    "spawns": [],
+    "mechanics": {
+      "psionicConnection": true,
+      "psionicConnectionScope": "divides incoming damage among all nearby termites on the same team",
+      "petalSlotDisable": true,
+      "petalSlotDisableMinRarity": "super",
+      "petalSlotDisableTargeting": "nearby players, one random slot at a time",
+      "petalSlotDisableDurationSeconds": null,
+      "petalSlotDisableCooldownSeconds": null,
+      "aggroOnNearbyEggDamaged": true,
+      "antHellExtraSpawnDelaySeconds": 30,
+      "largestMobInGame": true
+    },
+    "segments": null,
+    "family": "termite"
+  },
+  {
+    "sid": "termite_mound",
+    "page": "mobs/Termite_Mound.md",
+    "status": "Passive",
+    "move": "Stationary",
+    "attack": "None",
+    "summary": "Invulnerable stationary entrance that teleports a player into its own Termite Mound instance and pays out only when every termite inside is dead.",
+    "notes": "It has no Health or Damage; stepping on it transports the player to a random spot inside a Termite Mound area instance generated for that mound, whose map size scales with the mound's rarity. Rewards are granted only when every mob inside is destroyed, which also sends the players back; otherwise the mound self-destructs on a timer and spills its surviving mobs out into the Jungle at the mound's position with no rewards. Each instance spawns 1 Termite Overmind (always the mound's rarity), 26 Soldier Termites, 8 Worker Termites and 5 Baby Termites, plus a 10% chance of one Digger of the same rarity.",
+    "rarityGates": [],
+    "unknowns": [
+      "self-destruct timer: the mob page says ten minutes, the Termite Mound (Area) page says five",
+      "respawn/cooldown rules for a new mound after one is cleared or expires",
+      "whether the interior spawn counts vary with mound rarity"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Termite_Mound.md",
+      "reference/wiki/en/areas/Termite_Mound_(Area).md"
+    ],
+    "aggro": "object",
+    "aggroMinRarity": null,
+    "idle": "stationary",
+    "pursuit": "none",
+    "speedClass": null,
+    "attackKinds": [],
+    "defenseKinds": [],
+    "spawns": [
+      {
+        "mob": "termite_overmind",
+        "count": 1,
+        "trigger": "player_nearby",
+        "intervalSeconds": null
+      },
+      {
+        "mob": "termite_soldier",
+        "count": 26,
+        "trigger": "player_nearby",
+        "intervalSeconds": null
+      },
+      {
+        "mob": "termite_worker",
+        "count": 8,
+        "trigger": "player_nearby",
+        "intervalSeconds": null
+      },
+      {
+        "mob": "termite_baby",
+        "count": 5,
+        "trigger": "player_nearby",
+        "intervalSeconds": null
+      },
+      {
+        "mob": "digger",
+        "count": 1,
+        "trigger": "player_nearby",
+        "intervalSeconds": null
+      }
+    ],
+    "mechanics": {
+      "invulnerable": true,
+      "enterable": true,
+      "entryTeleportsToOwnAreaInstance": true,
+      "areaSizeScalesWithRarity": true,
+      "rewardsRequireClearingAllMobs": true,
+      "selfDestructSeconds": 600,
+      "selfDestructSecondsAreaPage": 300,
+      "mobsEjectedOnSelfDestruct": true,
+      "areaMobTotal": 40,
+      "diggerSpawnChancePercent": 10
+    },
+    "segments": null,
+    "family": "termite"
+  },
+  {
+    "sid": "termite_egg",
+    "page": "mobs/白蚁卵.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Obstacle-type termite egg that carries no connection of its own but aggros the whole termite family when struck.",
+    "notes": "Only the Chinese wiki documents it: it is an obstacle/summon-type mob that spawns in the Ant Hell termite region and, unlike the other termites, does not have Psionic Connection. Hitting it once, even without killing it, gives every nearby termite - including Baby Termites - aggro on the attacker, so it works as a termite-wide aggro trigger. Destroying it additionally has a 10% chance to summon an already-hostile Baby Termite of the same rarity.",
+    "rarityGates": [],
+    "unknowns": [
+      "Health and Damage (the zh page gives none; the catalog carries the numbers)",
+      "whether the egg moves at all",
+      "radius of the termite-wide aggro it triggers",
+      "all English-wiki facts (no en page exists)"
+    ],
+    "evidence": [
+      "reference/wiki/zh/mobs/白蚁卵.md",
+      "reference/wiki/zh/mobs/白幼蚁.md",
+      "reference/wiki/en/mobs/Psyonic_Connection.md"
+    ],
+    "aggro": "object",
+    "aggroMinRarity": null,
+    "idle": "stationary",
+    "pursuit": "none",
+    "speedClass": null,
+    "attackKinds": [],
+    "defenseKinds": [],
+    "spawns": [
+      {
+        "mob": "termite_baby",
+        "count": 1,
+        "trigger": "on_death",
+        "intervalSeconds": null
+      }
+    ],
+    "mechanics": {
+      "psionicConnection": false,
+      "aggroesAllNearbyTermitesWhenAttacked": true,
+      "aggroRequiresOnlyOneHit": true,
+      "onDeathSpawnChancePercent": 10,
+      "spawnedBabyIsAggressive": true
+    },
+    "segments": null,
+    "family": "termite"
+  },
+  {
+    "sid": "bush",
+    "page": "mobs/Bush.md",
+    "status": "Passive.",
+    "move": "Stationary.",
+    "attack": "Body Damage<br>Spawns multiple jungle mobs that was below a single rarity upon attacking. (At Super)",
+    "summary": "Stationary passive Jungle plant with a randomized Health range that, at Super, summons Ultra jungle mobs whenever it is damaged.",
+    "notes": "It cannot move or chase at all, so it only deals body damage to whatever runs into it; its Health is rolled inside a per-rarity range rather than being fixed. A Super Bush summons Ultra Firefly, Leafbug, Mantis, Soldier Termite and Wasp when it takes damage, mirroring the Super Rock's ability, and damage dealt to those summons does not count as damage credit toward the Bush. Ultra Bushes never summon anything.",
+    "rarityGates": [
+      {
+        "minRarity": "super",
+        "effect": "summons Ultra Firefly, Leafbug, Mantis, Soldier Termite and Wasp when damaged; damage to the summons gives no credit toward the Bush"
+      }
+    ],
+    "unknowns": [
+      "how many mobs each damage event summons and their cap",
+      "cooldown between summon procs",
+      "how the Health range is rolled"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Bush.md"
+    ],
+    "aggro": "passive",
+    "aggroMinRarity": null,
+    "idle": "stationary",
+    "pursuit": "none",
+    "speedClass": null,
+    "attackKinds": [
+      "contact",
+      "summon"
+    ],
+    "defenseKinds": [],
+    "spawns": [
+      {
+        "mob": "firefly",
+        "count": null,
+        "trigger": "on_damage",
+        "intervalSeconds": null
+      },
+      {
+        "mob": "leafbug",
+        "count": null,
+        "trigger": "on_damage",
+        "intervalSeconds": null
+      },
+      {
+        "mob": "mantis",
+        "count": null,
+        "trigger": "on_damage",
+        "intervalSeconds": null
+      },
+      {
+        "mob": "termite_soldier",
+        "count": null,
+        "trigger": "on_damage",
+        "intervalSeconds": null
+      },
+      {
+        "mob": "wasp",
+        "count": null,
+        "trigger": "on_damage",
+        "intervalSeconds": null
+      }
+    ],
+    "mechanics": {
+      "healthIsRandomRange": true,
+      "summonMinRarity": "super",
+      "summonedRarity": "ultra",
+      "summonTrigger": "on_damage",
+      "summonedMobsGiveNoCredit": true
+    },
+    "segments": null,
+    "family": "plant"
+  },
+  {
+    "sid": "roach",
+    "page": "mobs/Roach.md",
+    "status": "Neutral.",
+    "move": "Extremely fast (at high health) Slow (at low health)",
+    "attack": "Body Damage",
+    "summary": "Neutral Sewers mob whose movement speed is directly proportional to its remaining Health.",
+    "notes": "It is the fastest mob in the game when provoked at full Health, but its movement speed is directly proportional to its Health, decaying to a moderate pace and finally a crawl as it is damaged. Once damaged or provoked with Light Bulb, Honey or Uranium it chases directly and keeps chasing until it or its provoker dies, then returns to passive. It only deals body damage.",
+    "rarityGates": [],
+    "unknowns": [
+      "the exact Health-to-speed curve",
+      "the Health fraction at which its speed class drops to moderate",
+      "any speed modifier cap when slowed by Web or Pincer"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Roach.md"
+    ],
+    "aggro": "neutral",
+    "aggroMinRarity": null,
+    "idle": "wander",
+    "pursuit": "speed_from_health",
+    "speedClass": "extreme",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [
+      "speed_from_health"
+    ],
+    "spawns": [],
+    "mechanics": {
+      "speedProportionalToHealth": true,
+      "speedClassAtFullHealth": "extreme",
+      "speedClassAtLowHealth": "slow",
+      "fastestMobInGame": true
+    },
+    "segments": null,
+    "family": "roach"
+  },
+  {
+    "sid": "moth",
+    "page": "mobs/Moth.md",
+    "status": "Passive. Aggresive when using bulb.",
+    "move": "Yes, curvy movement.",
+    "attack": "Went away from flowers when they dealt damages.",
+    "summary": "Passive Sewers mob that never retaliates and instead flees along a sine-like path the first time it takes damage.",
+    "notes": "It drifts in slow curved lines, pausing before changing direction, and is provoked into approaching by Honey or a Light Bulb rather than by being attacked. The first time a player damages it, the Moth instead runs away along a sinusoidal path at a moderately fast speed, which is why it cannot be a neutral mob: it never turns on its aggressor. It stops fleeing and returns to passive once the provoker dies or leaves its line of sight.",
+    "rarityGates": [],
+    "unknowns": [
+      "line-of-sight distance",
+      "whether it can be provoked into fleeing repeatedly",
+      "its flee speed class versus its approach speed class (both described as moderately fast)"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Moth.md"
+    ],
+    "aggro": "passive",
+    "aggroMinRarity": null,
+    "idle": "curve_wander",
+    "pursuit": "flee",
+    "speedClass": "moderately_fast",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "fleesOnTakingDamage": true,
+      "fleePath": "sinusoidal",
+      "provokedToApproachBy": [
+        "honey",
+        "light_bulb"
+      ],
+      "neverRetaliates": true
+    },
+    "segments": null,
+    "family": "moth"
+  },
+  {
+    "sid": "firefly",
+    "page": "mobs/Firefly.md",
+    "status": "Below Unusual = PassiveAbove Rare = Aggressive when provoked.",
+    "move": "Moderate, in a random curvy movement.",
+    "attack": "Body Damage + **Lightning** Discharge",
+    "summary": "Jungle mob whose body contact discharges chain lightning that bounces through nearby flowers.",
+    "notes": "When its body touches a flower or friendly unit it discharges chain lightning, like a Battery, which bounces to further flowers; the bounce count grows by one per rarity, from 5 at Common to 12 at Super, and the lightning damage is listed separately from its body damage. Passive Fireflies drift in slow random curves and, once aggressive, chase along a sinusoidal path at a moderate speed. Only Rare+ Fireflies become aggressive from being damaged or provoked, while Common and Unusual Fireflies stay passive unless damaged by Uranium or provoked with a Light Bulb. 2026-12-04 Ocean/Ocean-2/Jungle calibration: see docs/protocol/ocean-jungle-calibration.md for observed intervals, fits and unresolved values. These are reconstruction fits, not recovered official server constants. Path-speed362.5 is fitted to a short Magic Firefly trace and provisionally shared by the regular variant; axis speed and sine shape are unresolved.",
+    "rarityGates": [
+      {
+        "minRarity": "rare",
+        "effect": "turns aggressive and chases when damaged or provoked; Common and Unusual Fireflies do not chase unless damaged with Uranium or provoked with a Light Bulb"
+      }
+    ],
+    "unknowns": [
+      "the page contradicts itself on whether a Light Bulb provokes Common/Unusual Fireflies",
+      "chain bounce radius between flowers",
+      "cooldown between discharges on repeated contact"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Firefly.md",
+      "docs/protocol/ocean-jungle-calibration.md"
+    ],
+    "aggro": "neutral",
+    "aggroMinRarity": "rare",
+    "idle": "curve_wander",
+    "pursuit": "sine",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact",
+      "lightning_chain"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "lightningChainsThroughFlowers": true,
+      "lightningBouncesByRarity": {
+        "common": 5,
+        "unusual": 6,
+        "rare": 7,
+        "epic": 8,
+        "legendary": 9,
+        "mythic": 10,
+        "ultra": 11,
+        "super": 12,
+        "eternal": 13
+      },
+      "lightningDamageByRarity": {
+        "common": 13,
+        "unusual": 39,
+        "rare": 117,
+        "epic": 351,
+        "legendary": 1053,
+        "mythic": 3159,
+        "ultra": 9477,
+        "super": 28431,
+        "eternal": 85293,
+        "unique": 85293
+      },
+      "passiveSpeedClass": "slow",
+      "aggressiveSpeedClass": "moderate",
+      "chaseSpeed": 362.5,
+      "retainTargetUntilDeath": true
+    },
+    "segments": null,
+    "family": "firefly"
+  },
+  {
+    "sid": "beetle_hel",
+    "page": "mobs/Hel_Beetle.md",
+    "status": "Aggressive.",
+    "move": "Moderately Fast.",
+    "attack": "Body Damage<br>Teleportation",
+    "summary": "Hel-exclusive Beetle that chases at moderately fast speed and periodically teleports onto its target, telegraphed by a pulsing pentagram.",
+    "notes": "It stays passive until it spots a player, then chases and turns very slowly, so its charges are wide. While aggressive it periodically teleports to its target's position, and a red pulsing pentagram appears at the destination before the teleport happens, which is the only warning the player gets. It aims the pentagram where the target is going to be, not where it currently is.",
+    "rarityGates": [],
+    "unknowns": [
+      "teleport interval and maximum range",
+      "how long the pentagram telegraph lasts",
+      "whether teleporting is interrupted by damage or by losing aggro"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Hel_Beetle.md"
+    ],
+    "aggro": "aggressive",
+    "aggroMinRarity": null,
+    "idle": "wander",
+    "pursuit": "teleport",
+    "speedClass": "moderately_fast",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "teleportTelegraph": "red pulsing pentagram drawn at the destination before the teleport resolves",
+      "teleportIntervalSeconds": null,
+      "teleportPredictsTargetPosition": true,
+      "turnsSlowly": true,
+      "hitboxExtendsForwardOfVisual": true
+    },
+    "segments": null,
+    "family": "beetle"
+  },
+  {
+    "sid": "wasp",
+    "page": "mobs/Wasp.md",
+    "status": "Aggressive.",
+    "move": "Moderate.",
+    "attack": "Body Damage, and shoots missiles in a curved path.",
+    "summary": "Aggressive Jungle mob that keeps its distance and fires a single sine-curving missile, with extra abilities from Epic and Super.",
+    "notes": "It holds a set distance from its target like a Crab, then spins 180 degrees and fires the missile mounted on its back, which then travels along a sinusoidal curve; the recoil pushes the Wasp away from its target. From Epic upward it is an Einstein Wasp that predicts where the target will move instead of firing at its current position, and Legendary+ Wasps fire noticeably faster. A Super Wasp adds two telegraphed special attacks: vibrating its antennae to summon up to five Ultra Wasps bound to it (only while fewer than five of them are alive), and vibrating its missile before circling clockwise while spraying Ultra Wasp missiles for several seconds. 2026-12-04 Ocean/Ocean-2/Jungle calibration: see docs/protocol/ocean-jungle-calibration.md for observed intervals, fits and unresolved values. These are reconstruction fits, not recovered official server constants.",
+    "rarityGates": [
+      {
+        "minRarity": "epic",
+        "effect": "predicts the target's future position when firing (Einstein Wasp)"
+      },
+      {
+        "minRarity": "legendary",
+        "effect": "fires noticeably faster than Common-Epic Wasps"
+      },
+      {
+        "minRarity": "super",
+        "effect": "adds the summon-up-to-five-Ultra-Wasps attack and the clockwise missile-spin attack, each preceded by a brief vibration tell"
+      }
+    ],
+    "unknowns": [
+      "C/U/R missile firing interval; exact tick constants behind E~1.4s/L~1.2s/M~1.0s fits",
+      "sinusoidal missile amplitude/frequency, exact recoil and pre-fire timing",
+      "the summon and missile-spin cooldowns",
+      "the standoff distance it tries to keep"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Wasp.md",
+      "docs/protocol/ocean-jungle-calibration.md"
+    ],
+    "aggro": "aggressive",
+    "aggroMinRarity": null,
+    "idle": "curve_wander",
+    "pursuit": "strafe",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact",
+      "curved_missile",
+      "summon"
+    ],
+    "defenseKinds": [],
+    "spawns": [
+      {
+        "mob": "wasp",
+        "count": 5,
+        "trigger": "periodic",
+        "intervalSeconds": null
+      }
+    ],
+    "mechanics": {
+      "missilePath": "sinusoidal",
+      "missileHealthCommon": 5,
+      "missileDamageCommon": 10,
+      "missileStatScalingPerRarity": {
+        "healthMultiplier": 5,
+        "damageMultiplier": 3
+      },
+      "recoilOnFire": true,
+      "predictsTargetMovementMinRarity": "epic",
+      "firesFasterMinRarity": "legendary",
+      "superSummonMaxAlive": 5,
+      "superSummonRarity": "ultra",
+      "superSummonTelegraph": "stops moving and vibrates antennae for a split second",
+      "superSpinAttack": "moves in a large clockwise circle while firing large amounts of Ultra Wasp missiles for several seconds",
+      "superSpinTelegraph": "stops moving and vibrates its missile for a split second",
+      "chaseSpeed": 300,
+      "curved_missileSpeed": 600,
+      "curved_missileRadius": 11,
+      "missileIntervalRarity3": 1.4,
+      "missileIntervalRarity4": 1.2,
+      "missileIntervalRarity5": 1
+    },
+    "segments": null,
+    "family": "wasp"
+  },
+  {
+    "sid": "spider_hel",
+    "page": "mobs/Hel_Spider.md",
+    "status": "Aggressive.",
+    "move": "Moderately Fast, Fast",
+    "attack": "Body Damage, **Poison**<br>Lays down [Webs](Web) (Legendary+)",
+    "summary": "Hel-exclusive Spider that poisons on contact, is immune to webs and lays its own web trail from Legendary upward.",
+    "notes": "It chases directly and its aggression range is far larger than other aggressive mobs, seeing players from a long distance even through Poo. Contact inflicts Poison worth twice the normal Spider's amount and lasting slightly longer, listed as a total with a per-second rate (80 total / 30 per second at Common). It ignores Web and Electric Web entirely, receives no slowdown and no damage from them, and from Legendary upward it leaves a web trail as it moves; a Super+ Hel Spider periodically stops to rotate in place before laying an extremely large web.",
+    "rarityGates": [
+      {
+        "minRarity": "legendary",
+        "effect": "periodically lays webs, leaving a trail of webs while moving"
+      },
+      {
+        "minRarity": "super",
+        "effect": "periodically lays an extremely large web, preceded by briefly rotating in place"
+      }
+    ],
+    "unknowns": [
+      "web trail placement interval and web lifetime",
+      "radius of the Super+ large web",
+      "the exact aggression radius (only described as much larger than other mobs)"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Hel_Spider.md"
+    ],
+    "aggro": "aggressive",
+    "aggroMinRarity": null,
+    "idle": "wander",
+    "pursuit": "direct",
+    "speedClass": "moderately_fast",
+    "attackKinds": [
+      "contact",
+      "poison_contact",
+      "web_trail"
+    ],
+    "defenseKinds": [
+      "immune_web"
+    ],
+    "spawns": [],
+    "mechanics": {
+      "speedClassByRarity": {
+        "commonEpic": "moderately_fast",
+        "legendaryPlus": "fast"
+      },
+      "poisonTotalCommon": 80,
+      "poisonPerSecondCommon": 30,
+      "poisonIsDoubleNormalSpider": true,
+      "immuneToWebAndElectricWeb": true,
+      "webTrailMinRarity": "legendary",
+      "superLargeWebTelegraph": "briefly rotates in place",
+      "aggressionRadiusLargerThanOtherMobs": true,
+      "seesThroughPoo": true
+    },
+    "segments": null,
+    "family": "spider"
+  },
+  {
+    "sid": "centipede_hel",
+    "page": "mobs/Hel_Centipede.md",
+    "status": "Aggressive.",
+    "move": "Moderately Fast.",
+    "attack": "Body Damage",
+    "summary": "Hel-exclusive centipede head that chases at moderately fast speed and is followed by ten body segments of randomized size.",
+    "notes": "Only the head has aggro behaviour: when a player, friendly unit or Uranium enters its aggression range the whole chain chases at a moderately fast speed, while each body segment simply follows the head or the segment ahead of it. A chain is ten segments (the stat table lists every value x10), the size of each segment is randomized even within one chain, and a Common-Rare Hel Centipede can rarely spawn as a massive one with up to 50 segments. Destroying a middle segment splits the chain into two Hel Centipedes, and a Pincer only slows the whole chain when it hits the head segment.",
+    "rarityGates": [],
+    "unknowns": [
+      "the head's aggression radius",
+      "how a split chain assigns new heads",
+      "the chance of the massive (up to 50 segment) variant"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Hel_Centipede.md"
+    ],
+    "aggro": "aggressive",
+    "aggroMinRarity": null,
+    "idle": "wander",
+    "pursuit": "direct",
+    "speedClass": "moderately_fast",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "segmentCount": 10,
+      "massiveVariantMaxSegments": 50,
+      "massiveVariantMaxRarity": "rare",
+      "splitsWhenMiddleSegmentDestroyed": true,
+      "variableSegmentSizes": true,
+      "pincerOnHeadSlowsAllSegments": true,
+      "idleSpeedClass": "slow",
+      "provokedSpeedClass": "moderately_fast"
+    },
+    "segments": {
+      "bodySid": "centipede_hel_body",
+      "count": 10
+    },
+    "family": "centipede"
+  },
+  {
+    "sid": "centipede_hel_body",
+    "page": "mobs/Hel_Centipede.md",
+    "status": "Aggressive.",
+    "move": "Moderately Fast.",
+    "attack": "Body Damage",
+    "summary": "Follower segment of the Hel Centipede; has no AI of its own and simply trails the segment in front of it.",
+    "notes": "A body segment never targets anything: it follows the head or the segment it is attached to, and only inherits the chain's moderately fast chase speed once the head is provoked. Segments have no spawn-location check of their own, so one can appear on top of another entity, but a segment that would spawn inside a wall is simply not created. Damaging a middle segment splits the chain, while hitting the head with a Pincer slows every segment.",
+    "rarityGates": [],
+    "unknowns": [
+      "how segments re-link after a split",
+      "whether a severed tail keeps the chain's aggro state"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Hel_Centipede.md"
+    ],
+    "aggro": "aggressive",
+    "aggroMinRarity": null,
+    "idle": "wander",
+    "pursuit": "segment",
+    "speedClass": "moderately_fast",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "followsParentChain": true,
+      "noOwnAggro": true,
+      "segmentBlockedByWallIsSkipped": true,
+      "splitsWhenMiddleSegmentDestroyed": true,
+      "variableSegmentSizes": true
+    },
+    "segments": {
+      "bodySid": "centipede_hel",
+      "count": 10
+    },
+    "family": "centipede"
+  },
+  {
+    "sid": "wasp_hel",
+    "page": "mobs/Hel_Wasp.md",
+    "status": "Aggressive.",
+    "move": "Moderate.",
+    "attack": "Shoots many small missiles in a \"shotgun\" formation.",
+    "summary": "Hel-exclusive Wasp that fires five small straight missiles from its mouth in a shotgun spread instead of one curved missile.",
+    "notes": "Unlike the normal Wasp it fires from the front of its body, shooting five small missiles at once - one per tooth in its mouth - in a fan whose directions depend on where the player is standing, with a recoil that pushes the Wasp backwards. Its missiles fly straight rather than curving, and each has half the Health and half the Damage of a normal Wasp missile. Otherwise its Health, body damage and armor match the normal Wasp.",
+    "rarityGates": [],
+    "unknowns": [
+      "volley interval",
+      "the spread angle of the five missiles",
+      "whether it keeps a standoff distance like the normal Wasp"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Hel_Wasp.md"
+    ],
+    "aggro": "aggressive",
+    "aggroMinRarity": null,
+    "idle": "curve_wander",
+    "pursuit": "direct",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact",
+      "shotgun_missile"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "missilesPerVolley": 5,
+      "missileSpread": "shotgun fan, aimed relative to the player's position",
+      "missileCurvature": "none",
+      "recoilOnFire": true,
+      "missileStatsFractionOfWasp": 0.5,
+      "missileHealthCommon": 2.5,
+      "missileDamageCommon": 5
+    },
+    "segments": null,
+    "family": "wasp"
+  },
+  {
+    "sid": "trader",
+    "page": "mobs/Trader.md",
+    "status": "Passive",
+    "move": "Yes (Random Curves)",
+    "attack": "",
+    "summary": "Invulnerable Desert NPC that drifts in random curves and trades one petal for a Coin of the same rarity on a 24 hour cooldown.",
+    "notes": "It drifts in a random pattern like a typical passive mob and can reach every part of the Desert; nothing can block or redirect its path, and it cannot be killed, with mobs only able to push it. Pressing C opens the Trade menu, where selecting a petal and confirming replaces it with a Coin of the same rarity; only one petal can be traded at a time and the trade has a 24 hour cooldown. Basic, Coin, Fragment and Blood Sacrifice cannot be traded, and Eternal and Unique rarities are not accepted, matching the eight orbiting Coins from Common to Super. It only spawns at Common rarity.",
+    "rarityGates": [],
+    "unknowns": [
+      "its movement speed class (the wiki gives no speed)",
+      "spawn interval and spawn-location rules",
+      "the Coin value or exchange rate per rarity"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Trader.md"
+    ],
+    "aggro": "npc",
+    "aggroMinRarity": null,
+    "idle": "drift",
+    "pursuit": "none",
+    "speedClass": null,
+    "attackKinds": [],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "invulnerable": true,
+      "tradeMenuKey": "C",
+      "tradeCooldownHours": 24,
+      "tradesPerCooldown": 1,
+      "tradedPetalBecomesCoinOfSameRarity": true,
+      "maxTradableRarity": "super",
+      "untradablePetals": [
+        "basic",
+        "coin",
+        "fragment",
+        "blood_sacrifice"
+      ],
+      "pathCannotBeBlocked": true,
+      "spawnsOnlyAtCommonRarity": true
+    },
+    "segments": null,
+    "family": "npc"
+  }
+]

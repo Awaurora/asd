@@ -1,0 +1,951 @@
+[
+  {
+    "sid": "golden_leaf",
+    "page": "petals/Golden_Leaf.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "buff",
+    "activation": "passive",
+    "summary": "Shortens the reload of every petal in the loadout, including its own, by a rarity-scaled percentage that stacks multiplicatively.",
+    "notes": "While equipped, Golden Leaf cuts the primary reload of every petal in the active loadout, including itself and any other Golden Leaves, by 2.5% at Common rising in 2.5-point steps to 17.5% at Ultra, 20% at Super and 22.5% at Eternal/Unique. Copies stack multiplicatively, so two Ultra Golden Leaves give 1 - (1 - 17.5%) = 31.9%, and the reduction also multiplies with the Reload talent. It only affects a petal's primary reload and never the separate Interval attribute, so Glass and Root gain nothing and petals with secondary reloads such as Mecha Missile gain less than the listed amount.",
+    "rarityGates": [
+      {
+        "minRarity": "ultra",
+        "effect": "First obtainable rarity (Bush and Golden Leafbug drops, plus the Shop); Common-Mythic variants exist in game but are unobtainable."
+      }
+    ],
+    "params": {
+      "reloadReductionPercentByRarity": {
+        "common": 2.5,
+        "unusual": 5,
+        "rare": 7.5,
+        "epic": 10,
+        "legendary": 12.5,
+        "mythic": 15,
+        "ultra": 17.5,
+        "super": 20,
+        "eternal": 22.5,
+        "unique": 22.5
+      },
+      "stacking": "multiplicative",
+      "affectsSelf": true,
+      "affectsOtherGoldenLeaves": true,
+      "appliesToIntervalAttribute": false,
+      "appliesToSecondaryReloads": false,
+      "stacksWithReloadTalent": true
+    },
+    "buff": {
+      "reloadMultiplier": 0.825
+    },
+    "stackable": true,
+    "firstRarity": "ultra",
+    "reloadSeconds": 2.5,
+    "activationSeconds": 0,
+    "unknowns": [
+      "The English page states only the Ultra value explicitly (through its two-copy example); the full per-rarity table is taken from the Chinese page, whose History also records the October 25, 2025 nerf to 17.5/20/22.5%.",
+      "The wiki does not state whether the reduced reload is floored to the 0.05 s game tick before the petal's cooldown is set."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Golden_Leaf.md#Function",
+      "reference/wiki/zh/petals/黄金之叶.md"
+    ]
+  },
+  {
+    "sid": "cog",
+    "page": "petals/Cogwheel.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "passive",
+    "activation": "passive",
+    "summary": "A Basic-like contact petal that also periodically freezes the whole petal orbit for a brief moment.",
+    "notes": "Cog behaves like a Basic with roughly double the damage, but while it is equipped the petal orbit periodically stops for a very brief period and then restarts, imitating a cog that turns in steps. Every rotation step advances the petals by 1 radian, about 57.3 degrees or 0.159 circles, so the orbit moves in discrete jumps instead of spinning smoothly. The stutter affects every orbiting petal rather than only Cog, and it is less noticeable the faster the petal rotation already is.",
+    "rarityGates": [],
+    "params": {
+      "rotationStepRadians": 1,
+      "rotationStepDegrees": 57.3,
+      "orbitPausesPeriodically": true,
+      "stopIntervalSeconds": null,
+      "stopDurationSeconds": null,
+      "affectsAllOrbitingPetals": true
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "common",
+    "reloadSeconds": 2.5,
+    "activationSeconds": 0,
+    "unknowns": [
+      "The wiki says the orbit stops 'periodically' for 'a very brief period' but gives neither the pause interval nor the pause duration.",
+      "Whether equipping several Cogwheels shortens the pause interval is not stated."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Cogwheel.md#Function"
+    ]
+  },
+  {
+    "sid": "monstera",
+    "page": "petals/Monstera.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "heal_aura",
+    "activation": "passive",
+    "summary": "Continuously heals the flower and every nearby player at a steady rate that fades with distance from the petal.",
+    "notes": "Monstera applies a steady rate of Healing to its owner and to all players within a certain radius, with the per-second amount fading over distance in the same way Uranium's poison does, so far-away players receive little or no healing. The petal must be alive to heal, and it does not stack with itself: when several Monsteras cover one player only the strongest heal is applied. Being a Healing petal it is increased by Basil's Heal Bonus and by the Medic talent.",
+    "rarityGates": [
+      {
+        "minRarity": "rare",
+        "effect": "Rare and Epic variants exist only as the Assembler recipe (Leaf + Uranium of the same rarity) and never drop."
+      },
+      {
+        "minRarity": "legendary",
+        "effect": "First rarity that drops, from Bush."
+      }
+    ],
+    "params": {
+      "healingFadesWithDistance": true,
+      "radius": null,
+      "stacking": "highest_only",
+      "requiresPetalAlive": true,
+      "affectedByBasil": true,
+      "affectedByMedic": true
+    },
+    "buff": null,
+    "stackable": false,
+    "firstRarity": "legendary",
+    "reloadSeconds": 2.5,
+    "activationSeconds": 0.5,
+    "unknowns": [
+      "The wiki never gives the healing radius in map units.",
+      "The distance falloff is only described as 'similar to Uranium', with no formula or exponent."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Monstera.md#Function",
+      "reference/wiki/en/petals/Monstera.md#Assembling"
+    ]
+  },
+  {
+    "sid": "mecha_antennae",
+    "page": "petals/Antennae_-_Mecha.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "buff",
+    "activation": "passive",
+    "summary": "A worn attachment that widens the flower's extra vision and lets Mecha Missiles of its own rarity or below home onto enemies.",
+    "notes": "Mecha Antennae is worn on the flower instead of orbiting and raises Extra Vision by +7.8% at Common up to +630% at Eternal/Unique, a smaller bonus than the regular Antennae gives at the same rarity. It also takes control of Mecha Missiles of the same rarity or lower so that they home on mobs and flowers. It does not stack with itself or with the Antennae talent, but it can be worn alongside a regular Antennae, in which case the higher vision bonus takes priority.",
+    "rarityGates": [
+      {
+        "minRarity": "rare",
+        "effect": "First obtainable rarity; Common and Unusual variants exist but are unobtainable."
+      }
+    ],
+    "params": {
+      "visionPercentByRarity": {
+        "common": 7.8,
+        "unusual": 12.4,
+        "rare": 17.5,
+        "epic": 23.3,
+        "legendary": 30,
+        "mythic": 70,
+        "ultra": 130,
+        "super": 280,
+        "eternal": 630,
+        "unique": 630
+      },
+      "controlsMechaMissilesUpToOwnRarity": true,
+      "mechaMissilesHome": true,
+      "orbits": false,
+      "stacksWithSelf": false,
+      "stacksWithAntennaeTalent": false,
+      "worksAlongsideRegularAntennae": true,
+      "higherVisionBonusTakesPriority": true
+    },
+    "buff": {
+      "visionDelta": 0.175
+    },
+    "stackable": false,
+    "firstRarity": "rare",
+    "reloadSeconds": null,
+    "activationSeconds": null,
+    "unknowns": [
+      "Mecha Antennae is a wearable petal, so the infobox lists no Reload Time.",
+      "The radius in which a controlled Mecha Missile acquires its target is not stated."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Antennae_-_Mecha.md#Function"
+    ]
+  },
+  {
+    "sid": "laser",
+    "page": "petals/Laser.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "lightning",
+    "activation": "always",
+    "summary": "Applies continuous lightning damage to everything touching its beam while the petal body still hits for normal damage.",
+    "notes": "While alive, Laser projects a beam that deals a constant rate of lightning damage to any entity in physical contact with it, which bypasses Armor and Evasion the way lightning damage always does. The petal body also collides like an ordinary petal and deals its standard Damage, making Laser the only petal that deals both lightning and regular damage. Because the beam is a fixed per-second rate rather than petal damage, Laser is unaffected by the Reload and Petal Health talents.",
+    "rarityGates": [],
+    "params": {
+      "lightningDamagePerSecondByRarity": {
+        "common": 50,
+        "unusual": 150,
+        "rare": 450,
+        "epic": 1350,
+        "legendary": 4050,
+        "mythic": 12150,
+        "ultra": 36450,
+        "super": 109350,
+        "eternal": 328050,
+        "unique": 328050
+      },
+      "dealsStandardContactDamage": true,
+      "beamLength": null,
+      "beamWidth": null,
+      "bypassesArmorAndEvasion": true,
+      "unaffectedByReloadTalent": true,
+      "unaffectedByPetalHealthTalent": true
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "common",
+    "reloadSeconds": 5.0,
+    "activationSeconds": 0,
+    "unknowns": [
+      "The wiki gives no beam length, beam width or lightning tick interval.",
+      "Whether the beam stops at the first entity it touches or passes through every entity along its length is not stated."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Laser.md#Function"
+    ]
+  },
+  {
+    "sid": "domino",
+    "page": "petals/Domino.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "contact",
+    "activation": "always",
+    "summary": "A fast-reloading contact petal whose damage is the product of the two pip counts shown on its tile.",
+    "notes": "Each Domino shows two random pip counts from 0 to 6, with the lower end never exceeding the higher one, and deals base damage multiplied by the product of the two ends, so 2 and 5 pips give 10x base damage and a blank end gives 0. Excluding mirrored duplicates there are 28 possible faces, each equally likely, so the average multiplier is 9.5 and the maximum is 36x (6 and 6). The tile art changes with the roll, and its 1.0 s reload lets it be used like a weaker, inconsistent Rice.",
+    "rarityGates": [],
+    "params": {
+      "pipMin": 0,
+      "pipMax": 6,
+      "combinations": 28,
+      "averageDamageMultiplier": 9.5,
+      "maxDamageMultiplier": 36,
+      "damageMultiplierRule": "product of the two pip counts",
+      "lowerPipsNeverExceedHigherPips": true
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "common",
+    "reloadSeconds": 1.0,
+    "activationSeconds": 0,
+    "unknowns": [
+      "The wiki does not say when a new pip face is rolled — on each spawn or on each hit."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Domino.md#Function"
+    ]
+  },
+  {
+    "sid": "bandage",
+    "page": "petals/Bandage.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "undead",
+    "activation": "on_death",
+    "summary": "Turns the flower Undead instead of dying for a rarity-scaled duration, then kills it and blocks revival for 30 seconds.",
+    "notes": "When the flower would die with a Bandage equipped it becomes Undead for 1.5 s at Common up to 22.1 s at Eternal/Unique; during that time it cannot die, cannot heal or gain Shield from any source, the body damage it takes is cut by 75%, and damage it deals does not count toward loot credit. When the timer runs out the flower dies automatically and cannot be revived by Yggdrasil for 30 s, although it can still be marked and sent to Hel. Rubber's knockback bonus stops working while Undead, and any petal that would replace Bandage during the Undead state is immediately replaced back by Bandage.",
+    "rarityGates": [
+      {
+        "minRarity": "mythic",
+        "effect": "First obtainable rarity (Mummy Beetle and Pharaoh Beetle drops, plus the Shop); Common-Legendary variants exist but are unobtainable."
+      }
+    ],
+    "params": {
+      "undeadSecondsByRarity": {
+        "common": 1.5,
+        "unusual": 2.1,
+        "rare": 2.9,
+        "epic": 4.1,
+        "legendary": 5.8,
+        "mythic": 8.1,
+        "ultra": 11.3,
+        "super": 15.4,
+        "eternal": 22.1,
+        "unique": 22.1
+      },
+      "unrevivableSeconds": 30,
+      "bodyDamageTakenReductionPercent": 75,
+      "healingBlocked": true,
+      "shieldBlocked": true,
+      "lootCreditSuppressed": true,
+      "rubberDisabledWhileUndead": true,
+      "forcesBandageInSlot": true,
+      "markableDuringCooldown": true
+    },
+    "buff": null,
+    "stackable": false,
+    "firstRarity": "mythic",
+    "reloadSeconds": 0,
+    "activationSeconds": null,
+    "unknowns": [
+      "The infobox lists Bandage's Respawn as 'Instant' and gives no activation delay, so both timings are recorded as zero/unknown rather than as a number.",
+      "Whether the 30 s unrevivable timer starts at death or when the Undead state expires is not stated explicitly.",
+      "Whether a second Bandage can refresh or extend an Undead state already running is not stated."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Bandage.md#Function"
+    ]
+  },
+  {
+    "sid": "pharaoh_crown",
+    "page": "petals/Pharaoh's_Crown.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "summon",
+    "activation": "always",
+    "summary": "A Unique wearable that keeps summoning undead Mythic Mummy Beetles to fight beside the flower.",
+    "notes": "Pharaoh's Crown is worn rather than orbited and exists only at Unique rarity; while equipped it summons undead Mummy Beetles of Mythic rarity once per second, each lasting 6 seconds, so at most six are alive at once. The summons keep a normal Mummy Beetle's damage and are in the Undead state, which keeps them attacking for their whole duration, and they do not vanish instantly when the crown is unequipped or the owner dies. The drop requires the player to already own at least four Super petals, and a newly obtained crown removes the previous owner's copy.",
+    "rarityGates": [
+      {
+        "minRarity": "unique",
+        "effect": "Only exists at Unique rarity (0.2% drop from a Super Pharaoh Beetle, 0.4% per the Chinese page), so every lower rarity is unobtainable."
+      }
+    ],
+    "params": {
+      "summonMob": "mummy_beetle",
+      "summonRarity": "mythic",
+      "summonIntervalSeconds": 1,
+      "summonDurationSeconds": 6,
+      "maxAliveSummons": 6,
+      "summonsAreUndead": true,
+      "summonsPersistAfterUnequipOrDeath": true,
+      "requiresSuperPetalsForDrop": 4
+    },
+    "buff": null,
+    "stackable": false,
+    "firstRarity": "unique",
+    "reloadSeconds": 1.0,
+    "activationSeconds": null,
+    "unknowns": [
+      "The English page gives neither a Reload Time nor the summon cadence; the 1.0 s reload, the one-per-second summon and the cap of six simultaneous Beetles all come from the Chinese page.",
+      "The wiki does not state whether a missing Beetle is replaced immediately or only on the next one-second tick."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Pharaoh's_Crown.md#Function",
+      "reference/wiki/zh/petals/法老之冠.md#功能"
+    ]
+  },
+  {
+    "sid": "totem",
+    "page": "petals/Totem.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "heal_aura",
+    "activation": "always",
+    "summary": "Grants one stack of ten-second regeneration each time the flower lands the last hit on a mob, with no cap on stacks.",
+    "notes": "Whenever the flower gets the last hit on a mob or entity, every equipped Totem gains one Healing stack lasting 10 seconds; stacks are unlimited and each is worth the Totem's full per-second Healing regardless of what was killed. Stacks are never gained from destroying projectiles or petals, and never from Mummy Beetles because their Undead state means the player cannot land the last hit. A Totem has no Health or Damage, so collisions cannot destroy it, but it loses all of its stacks the moment it is destroyed; its Healing is boosted by Basil and the Medic talent and its overheal can become Shield through Amulet.",
+    "rarityGates": [
+      {
+        "minRarity": "unusual",
+        "effect": "First obtainable rarity; the Common variant exists but is unobtainable."
+      }
+    ],
+    "params": {
+      "healPerSecondByRarity": {
+        "common": 1,
+        "unusual": 3,
+        "rare": 9,
+        "epic": 27,
+        "legendary": 81,
+        "mythic": 243,
+        "ultra": 420.9,
+        "super": 729,
+        "eternal": 1262.7,
+        "unique": 1262.7
+      },
+      "durationSeconds": 10,
+      "stacksPerKill": 1,
+      "maxStacks": null,
+      "unlimitedStacks": true,
+      "trigger": "last hit on a mob or entity",
+      "ignoresProjectilesAndPetals": true,
+      "ignoresMummyBeetles": true,
+      "losesStacksOnDestroy": true,
+      "hasHealth": false,
+      "destructibleByCollision": false,
+      "affectedByBasil": true,
+      "affectedByMedic": true
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "unusual",
+    "reloadSeconds": 2.5,
+    "activationSeconds": 0,
+    "unknowns": [
+      "The wiki only says there is no limit on stacks and gives no numeric maximum.",
+      "Whether stacks decay all at once ten seconds after they were gained, or one at a time per kill, is not stated.",
+      "Whether a kill by a projectile or another petal (as opposed to a body hit) also grants a stack is not stated."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Totem.md#Function"
+    ]
+  },
+  {
+    "sid": "triangle",
+    "page": "mechanics/Triangle.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "contact",
+    "activation": "always",
+    "summary": "A contact petal whose damage grows by a fixed bonus for every other Triangle of the same rarity in the loadout.",
+    "notes": "Each Triangle adds its rarity's per-Triangle bonus to every Triangle of the same rarity, so N identical Triangles each deal base + bonus x (N - 1); three Ultra Triangles hit for 3,645 + 2,916 x 2 = 9,477 each. Eternal and Unique Triangles are the exception and are boosted by Super Triangles instead of by other Eternal or Unique ones. Triangles of different rarities never reinforce each other, and the extra copy created by the Super+ Duplicator talent does not count toward the scaling.",
+    "rarityGates": [
+      {
+        "minRarity": "eternal",
+        "effect": "Eternal and Unique Triangles are boosted by Super Triangles rather than by Triangles of their own rarity."
+      }
+    ],
+    "params": {
+      "bonusScope": "same_rarity",
+      "bonusDamageFormula": "base + perTriangleBonus x (equippedSameRarityTriangles - 1)",
+      "eternalAndUniqueBoostedBySuperTriangles": true,
+      "countsTrianglesOfOtherRarities": false,
+      "duplicatorExtraCopiesCount": false
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "common",
+    "reloadSeconds": 2.0,
+    "activationSeconds": 0,
+    "unknowns": [
+      "The wiki's damage sheet stops at 10 Triangles and does not say what happens above that count.",
+      "Whether the bonus is recalculated the instant a Triangle breaks, or only when the next one spawns, is not stated.",
+      "The per-Triangle bonus values themselves are damage stats owned by the catalog; only the scaling rule is recorded here."
+    ],
+    "evidence": [
+      "reference/wiki/en/mechanics/Triangle.md#Function",
+      "reference/wiki/en/mechanics/Triangle_-_Triangle_damage_sheet.md"
+    ]
+  },
+  {
+    "sid": "electric_web",
+    "page": "petals/Electric_Web.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "web",
+    "activation": "attack_or_defend",
+    "summary": "Throws out a web that slows mobs and enemy flowers while dealing area lightning damage over its ten-second lifetime.",
+    "notes": "Electric Web is shot away a short distance and then becomes a stationary web that slows mobs and enemy flowers inside its radius while dealing lightning damage per second to them. Spiders, Hel Spiders, Mecha Spiders and Shells are immune to the slow, and the slow depends on the web's rarity relative to the target's: roughly 80% speed (1.25x travel time) against a target one rarity lower and 77.5% (1.3x) against two lower. It does not stack with other Webs or Electric Webs, but it does stack with other slowing petals, and its damage stacks across different players' webs while a single player's webs do not add up.",
+    "rarityGates": [
+      {
+        "minRarity": "rare",
+        "effect": "First obtainable rarity; Common and Unusual variants exist but are unobtainable."
+      }
+    ],
+    "params": {
+      "durationSeconds": 10,
+      "radiusByRarity": {
+        "common": 50,
+        "unusual": 60,
+        "rare": 70,
+        "epic": 80,
+        "legendary": 100,
+        "mythic": 150,
+        "ultra": 200,
+        "super": 250,
+        "eternal": 300,
+        "unique": 300
+      },
+      "lightningDamagePerSecondByRarity": {
+        "common": 5,
+        "unusual": 15,
+        "rare": 45,
+        "epic": 135,
+        "legendary": 405,
+        "mythic": 1215,
+        "ultra": 3645,
+        "super": 10935,
+        "eternal": 32805,
+        "unique": 32805
+      },
+      "slowTargetSpeedPercentByRarityGap": {
+        "1": 80,
+        "2": 77.5
+      },
+      "slowImmuneMobs": [
+        "spider",
+        "hel_spider",
+        "mecha_spider",
+        "shell"
+      ],
+      "slowsEnemyFlowers": true,
+      "slowStacksWithOtherWebs": false,
+      "slowStacksWithOtherSlowPetals": true,
+      "lightningStacksWithSamePlayerWebs": false,
+      "lightningStacksAcrossPlayers": true,
+      "thrownThenBecomesWeb": true
+    },
+    "buff": null,
+    "stackable": false,
+    "firstRarity": "rare",
+    "reloadSeconds": 3.0,
+    "activationSeconds": 0.5,
+    "unknowns": [
+      "Slow values are given only for one- and two-rarity gaps; what happens when the web is the same rarity as, or rarer than, the mob is not stated.",
+      "How far the petal is thrown before it turns into a web is not given.",
+      "The wiki gives no lightning tick interval, only a per-second rate."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Electric_Web.md#Function"
+    ]
+  },
+  {
+    "sid": "sacrifice",
+    "page": "petals/Blood_Sacrifice.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "summon",
+    "activation": "on_death",
+    "summary": "Is consumed on death to draw a ten-second summoning star that spawns one mob of the petal's rarity where the flower died.",
+    "notes": "If the flower dies wearing Blood Sacrifice, a hollow red star is drawn at the death spot, nearby screens shake, and after 10 seconds the star turns black and a mob of the petal's rarity is summoned there from the area's own spawn table; the petal is consumed by the summon. In areas whose difficulty is 20 or lower it does not activate and is therefore not consumed, and the player can still respawn, be revived or be marked as usual. The summoned mob follows the area's spawn rates, and Golden Leafbugs, Magic Fireflies and Nazar Beetles can never be produced this way.",
+    "rarityGates": [
+      {
+        "minRarity": "super",
+        "effect": "First obtainable rarity: spawns as a rare drop somewhere in Hel every 0-24 hours per server and never drops from mobs."
+      },
+      {
+        "minRarity": "eternal",
+        "effect": "Crafting only; the Eternal variant cannot drop."
+      },
+      {
+        "minRarity": "unique",
+        "effect": "Exists but is unobtainable, since forging a Unique Blood Sacrifice is disabled."
+      }
+    ],
+    "params": {
+      "summonRarity": "same_as_petal",
+      "ritualSeconds": 10,
+      "consumesPetal": true,
+      "blockedAtZoneDifficultyAtMost": 20,
+      "excludedSummons": [
+        "golden_leafbug",
+        "magic_firefly",
+        "nazar_beetle"
+      ],
+      "summonUsesAreaSpawnTable": true,
+      "playerCanStillRespawnOrBeRevived": true
+    },
+    "buff": null,
+    "stackable": false,
+    "firstRarity": "super",
+    "reloadSeconds": 0,
+    "activationSeconds": 10,
+    "unknowns": [
+      "The wiki does not state the radius in which the death star is visible or how far the screen shake reaches.",
+      "Whether the summoned mob drops its normal loot is not stated.",
+      "The wiki does not say what happens if the flower is revived or marked while the ten-second ritual is running."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Blood_Sacrifice.md#Function"
+    ]
+  },
+  {
+    "sid": "sawblade",
+    "page": "petals/Sawblade.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "contact",
+    "activation": "always",
+    "summary": "A very high damage and health contact petal that ignores the attack-range bonuses of Reach and Third Eye.",
+    "notes": "Sawblade has no behaviour beyond its stats: it orbits and deals contact damage, with damage and health above a Basic of its own rarity and close to a Basic of the next one. Its one quirk is that Reach talents and Third Eye cannot extend it, so its reach stays at the base amount even in the attacking position, which suits close-range Lentil and Yin Yang builds. It is obtainable only by assembling 20 Fragments and 1 Cogwheel of the same rarity, and it is the only petal with no official starting rarity.",
+    "rarityGates": [],
+    "params": {
+      "unaffectedByReach": true,
+      "unaffectedByThirdEye": true,
+      "hasStartingRarity": false,
+      "assemblerRecipe": {
+        "fragments": 20,
+        "cogwheels": 1
+      }
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": null,
+    "reloadSeconds": 2.5,
+    "activationSeconds": 0,
+    "unknowns": [
+      "The wiki does not say how much of a Reach or Third Eye bonus is discarded, only that the reach never grows past the base amount.",
+      "The wiki gives no hitbox size for Sawblade, only that its health and damage exceed a Basic's."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Sawblade.md#Function",
+      "reference/wiki/en/petals/Sawblade.md#Assembling"
+    ]
+  },
+  {
+    "sid": "clay",
+    "page": "petals/Clay.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "contact",
+    "activation": "always",
+    "summary": "Grows in damage and hitbox size as the flower travels, up to twenty times its base damage.",
+    "notes": "Clay's damage and hitbox scale with the distance the flower moves while the petal is alive, starting at its base damage and capping at 20x base, so a Common Clay runs from 5 to 100 damage. The charge is driven by the player's movement rather than the petal's own travel, so speed boosts such as Bubble and Magic Bubble make it grow faster. It is therefore the moving player's counterpart to Tomato, which charges by waiting instead.",
+    "rarityGates": [],
+    "params": {
+      "growsWithPlayerTravelDistance": true,
+      "maxDamageMultiplier": 20,
+      "hitboxGrows": true,
+      "chargeSource": "player movement"
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "common",
+    "reloadSeconds": 2.0,
+    "activationSeconds": 0,
+    "unknowns": [
+      "The wiki gives neither the distance needed to reach the 20x cap nor the growth curve in between.",
+      "Whether the growth resets when the petal spawns again or persists across reloads is not stated."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Clay.md#Function"
+    ]
+  },
+  {
+    "sid": "dust",
+    "page": "petals/Dust.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "contact",
+    "activation": "always",
+    "summary": "A three-particle petal that clumps together when neutral or defending and fans out into an arc when attacking.",
+    "notes": "One Dust slot holds three separate hexagonal particles, each with its own damage and health, which gather into a tight clump in neutral and defensive mode and spread into an arc in the attacking position, copying Sand and Light respectively. Because the petal counts as three copies it is affected by the Duplicator talent and can reach seven particles with Super Duplicator. Its 0.8 s reload and multiple hitboxes make it a fast-hitting substitute for Light or Sand in Lentil builds.",
+    "rarityGates": [],
+    "params": {
+      "count": 3,
+      "maxCountWithSuperDuplicator": 7,
+      "affectedByDuplicator": true,
+      "neutralAndDefensiveLayout": "clump",
+      "offensiveLayout": "arc",
+      "particlesHaveOwnHealth": true,
+      "hasTwoStates": true
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "common",
+    "reloadSeconds": 0.8,
+    "activationSeconds": 0,
+    "unknowns": [
+      "The wiki does not give the angular width of the arc in the attacking position.",
+      "Whether a particle can be destroyed on its own, leaving fewer than three, is not stated.",
+      "The petal's description mentions dust sticking to Clay, but the wiki states there is no in-game interaction between Clay and Dust."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Dust.md#Function",
+      "reference/wiki/en/petals/Dust.md#Trivia"
+    ]
+  },
+  {
+    "sid": "broccoli",
+    "page": "petals/Broccoli.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "explode_on_break",
+    "activation": "on_break",
+    "summary": "Explodes into three evenly spread projectiles whenever it is destroyed.",
+    "notes": "When Broccoli is destroyed it bursts into three small projectiles spaced 120 degrees apart, which fly out and damage whatever they hit. The burst is always exactly three missiles and is not increased by the Duplicator talent, and the missiles never hit the mob that landed the killing blow on the Broccoli. The game treats these children as projectiles rather than petals, and they no longer collide with players.",
+    "rarityGates": [],
+    "params": {
+      "childProjectiles": 3,
+      "spreadDegrees": 120,
+      "childKind": "projectile",
+      "ignoresKillerMob": true,
+      "affectedByDuplicator": false,
+      "collidesWithPlayers": false
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "common",
+    "reloadSeconds": 2.8,
+    "activationSeconds": 0,
+    "unknowns": [
+      "The wiki gives no damage, lifetime, speed or hitbox for the three missiles.",
+      "Whether the missiles inherit the Broccoli's rarity-scaled damage or use a fixed value is not stated.",
+      "Whether a Broccoli destroyed by a projectile also ignores that shooter is not stated; only the killer mob is mentioned."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Broccoli.md#Function"
+    ]
+  },
+  {
+    "sid": "lentil",
+    "page": "petals/Lentil.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "buff",
+    "activation": "passive",
+    "summary": "Widens the loadout's petal attraction range so petals home in on mobs from farther away.",
+    "notes": "Lentil raises the petal attraction range — the radius in which petals start drifting toward enemy mobs — for the whole loadout, including itself and any other Lentils, and copies add rather than multiply. Projectile petals such as Missile and Pearl, wearable petals such as Antennae, defensive petals such as Poo and fixed-layout petals such as Orange are completely unaffected. Attraction only works against mobs and never against other flowers in PvP, and because petals are pulled toward the target the knockback they deal always travels away from the player.",
+    "rarityGates": [],
+    "params": {
+      "attractionRangeBonus": 8,
+      "stacking": "additive",
+      "appliesToSelfAndOtherLentils": true,
+      "unaffectedPetalKinds": [
+        "projectile",
+        "wearable",
+        "defensive",
+        "fixed_layout"
+      ],
+      "affectsPvpFlowers": false
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "common",
+    "reloadSeconds": 2.0,
+    "activationSeconds": 0,
+    "unknowns": [
+      "The History section gives the attraction range as a bare 'nerfed from 10 to 8' with no unit, so the scale of the bonus and whether it scales with rarity are unknown.",
+      "The wiki does not state the base petal attraction range the bonus is added to."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Lentil.md#Function",
+      "reference/wiki/en/petals/Lentil.md#History"
+    ]
+  },
+  {
+    "sid": "dead_leaf",
+    "page": "petals/Dead_Leaf.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "buff",
+    "activation": "passive",
+    "summary": "Raises the health of every equipped petal by a rarity-scaled percentage at the cost of 5% longer reloads on everything.",
+    "notes": "Dead Leaf increases the health of all petals in the loadout by 15% at Mythic, 30% at Ultra, 45% at Super and 60% at Eternal, stacking additively with itself and with other Dead Leaves. It also lengthens every petal's reload by 5%, a penalty that stays 5% at every rarity, stacks multiplicatively and can be offset by Golden Leaf. The health bonus is computed from base petal health and ignores the Petal Health talent, so it does not compound with the talent's bonus.",
+    "rarityGates": [
+      {
+        "minRarity": "mythic",
+        "effect": "First obtainable rarity (Scuba Soldier Ant drops, plus the Shop); Common-Legendary variants exist but are unobtainable."
+      }
+    ],
+    "params": {
+      "petalHealthBonusPercentByRarity": {
+        "common": 0,
+        "mythic": 15,
+        "ultra": 30,
+        "super": 45,
+        "eternal": 60
+      },
+      "reloadPenaltyPercent": 5,
+      "healthBonusStacking": "additive",
+      "reloadPenaltyStacking": "multiplicative",
+      "basedOnBaseHealth": true,
+      "ignoresPetalHealthTalent": true,
+      "offsetByGoldenLeaf": true
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "mythic",
+    "reloadSeconds": 1.8,
+    "activationSeconds": 0,
+    "unknowns": [
+      "The petal-health table leaves the Unusual, Rare, Epic, Legendary and Unique rows blank, so those bonuses are not stated; only Common (+0%) and Mythic-Eternal are given.",
+      "The wiki does not say whether the 5% reload penalty is applied to the petal's listed reload before or after the Reload talent and Golden Leaf."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Dead_Leaf.md#Function"
+    ]
+  },
+  {
+    "sid": "splitter",
+    "page": "petals/Soul_Splitter.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "transform",
+    "activation": "always",
+    "summary": "Splits the flower into two or three independently controlled bodies, each with its own loadout and talents.",
+    "notes": "A Super Soul Splitter splits the flower into two bodies that each carry their own petal slots and talents, are controlled one at a time by clicking the petal to switch halves, and can revive each other if one dies. With both halves counted the player can equip up to 38 petals at once, and the bodies are limited by a maximum separation after which the other half automatically follows. Eternal and Unique Splitters split the flower into three parts instead of two, any marked part still sends the player to Hel, and a split flower can neither send nor receive squad invites.",
+    "rarityGates": [
+      {
+        "minRarity": "super",
+        "effect": "First rarity; the Super variant is unobtainable in normal play and has only been handed out by M28."
+      },
+      {
+        "minRarity": "eternal",
+        "effect": "Splits the flower into three parts instead of two."
+      }
+    ],
+    "params": {
+      "partsByRarity": {
+        "super": 2,
+        "eternal": 3,
+        "unique": 3
+      },
+      "separateLoadouts": true,
+      "separateTalents": true,
+      "maxPetalsWithSplit": 38,
+      "switchControlByClickingPetal": true,
+      "halvesCanReviveEachOther": true,
+      "maxDistanceApart": null,
+      "markOnAnyPartSendsToHel": true,
+      "squadInviteBlocked": true,
+      "unequipByHotkeyOrDrag": true
+    },
+    "buff": null,
+    "stackable": false,
+    "firstRarity": "super",
+    "reloadSeconds": null,
+    "activationSeconds": null,
+    "unknowns": [
+      "The infobox gives no Reload Time, and the wiki does not give the maximum distance the halves may separate before the other auto-follows.",
+      "Whether the split bodies share health, damage credit, loot rights or respawn timers is not stated."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Soul_Splitter.md#Function"
+    ]
+  },
+  {
+    "sid": "goggles",
+    "page": "petals/Paranormal_Goggles.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "buff",
+    "activation": "passive",
+    "summary": "Lets the wearer see and damage Ghosts up to its own rarity while cutting the flower's vision by 20%.",
+    "notes": "Paranormal Goggles are worn rather than orbited; they make Ghosts of the same rarity or lower visible and damageable, which matters because Ghosts cannot otherwise be interacted with. The trade-off is a flat 20% reduction in vision at every rarity, with the screen shown in a grayer tone, and the highest Ghost rarity the goggles work on is exactly the goggles' own rarity. Because a flower's vision drives mob aggro range, the reduction can also be used deliberately to reduce how far mobs notice the player.",
+    "rarityGates": [],
+    "params": {
+      "visionReductionPercent": 20,
+      "maxGhostRarityByRarity": {
+        "common": "common",
+        "unusual": "unusual",
+        "rare": "rare",
+        "epic": "epic",
+        "legendary": "legendary",
+        "mythic": "mythic",
+        "ultra": "ultra",
+        "super": "super",
+        "eternal": "eternal",
+        "unique": "unique"
+      },
+      "orbits": false,
+      "allowsSeeingGhosts": true,
+      "allowsDamagingGhosts": true,
+      "spawnsInAllBiomesExceptHel": true,
+      "visionTint": "gray"
+    },
+    "buff": {
+      "visionDelta": -0.2
+    },
+    "stackable": false,
+    "firstRarity": "common",
+    "reloadSeconds": null,
+    "activationSeconds": null,
+    "unknowns": [
+      "Goggles are a wearable petal, so the infobox lists no Reload Time.",
+      "The wiki does not state whether the 20% reduction is applied to base vision before or after Antennae and other vision bonuses; it is recorded as a flat -0.2 fraction.",
+      "The wiki notes that Unique Ghosts do not naturally spawn, so a Unique Goggles behaves like a Super one in practice."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Paranormal_Goggles.md#Function"
+    ]
+  },
+  {
+    "sid": "bean",
+    "page": "petals/Bean.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "contact",
+    "activation": "always",
+    "summary": "Deals 1.5 times its base damage whenever no allied flower is near the wearer.",
+    "notes": "Bean's damage is multiplied by 1.5 while no allied flower is nearby, and its appearance switches between the two damage states so the player can tell which is active. Allied flowers are players on the user's side that cannot damage them; Corruption users and players in Hel or Battle Royale are not counted as allies. Summoned mobs neither count as allies nor break the bonus, and the petal's stats otherwise match Wing with more health and a faster reload.",
+    "rarityGates": [],
+    "params": {
+      "bonusDamageMultiplier": 1.5,
+      "condition": "no allied flowers nearby",
+      "alliedExclusions": [
+        "corruption_users",
+        "hel_players",
+        "battle_royale_players"
+      ],
+      "summonedMobsAffectBonus": false,
+      "allyRadius": null,
+      "appearanceChangesWithBonus": true
+    },
+    "buff": null,
+    "stackable": true,
+    "firstRarity": "common",
+    "reloadSeconds": 2.0,
+    "activationSeconds": 0,
+    "unknowns": [
+      "The wiki does not give the radius within which another flower counts as allied.",
+      "Whether the 1.5x is applied before or after other damage multipliers, and how it rounds, is not stated."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Bean.md#Function"
+    ]
+  },
+  {
+    "sid": "champion_crown",
+    "page": "petals/Champion's_Crown.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "ability": "summon",
+    "activation": "always",
+    "summary": "A Unique wearable that hands a temporary Super Basic to up to 25 nearby players and credits their damage to the wearer.",
+    "notes": "Champion's Crown is worn rather than orbited and grants a temporary Super Basic to as many as 25 players including the wearer, and on the recipients it does not occupy a petal slot. Every hit those Basics land counts as damage credit for the crown's owner, which makes the petal a Super-hunting tool rather than a damage petal of its own. It has no Health or Damage, cannot be bought from the Shop, and is only awarded for winning a Rift battle.",
+    "rarityGates": [
+      {
+        "minRarity": "unique",
+        "effect": "Only exists at Unique rarity and is obtained by winning a Rift, not from drops or the Shop."
+      }
+    ],
+    "params": {
+      "grantedPetal": "basic",
+      "grantedRarity": "super",
+      "maxRecipients": 25,
+      "includesUser": true,
+      "occupiesRecipientSlot": false,
+      "damageCreditToWearer": true,
+      "hasHealth": false,
+      "hasDamage": false
+    },
+    "buff": null,
+    "stackable": false,
+    "firstRarity": "unique",
+    "reloadSeconds": null,
+    "activationSeconds": null,
+    "unknowns": [
+      "The wiki says the granted Super Basic is temporary but gives no duration.",
+      "The radius in which players receive the Basic, and whether it is refreshed while the crown stays equipped, are not stated."
+    ],
+    "evidence": [
+      "reference/wiki/en/petals/Champion's_Crown.md#Function",
+      "reference/wiki/zh/petals/王者之冠.md#功能"
+    ]
+  }
+]

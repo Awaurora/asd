@@ -1,0 +1,915 @@
+[
+  {
+    "sid": "scorpion",
+    "page": "mobs/Scorpion.md",
+    "status": "Aggressive.",
+    "move": "Moderate.",
+    "attack": "Body Damage, shoots poisonous Missiles.",
+    "aggro": "aggressive",
+    "aggroMinRarity": null,
+    "idle": "wander",
+    "pursuit": "direct",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact",
+      "poison_missile"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "legendaryPlusKeepsDistance": true,
+      "missileIntervalSeconds": 5,
+      "missileRegeneratesBelowLegendary": false,
+      "commonEpicChargeSpeedClass": "moderately_fast",
+      "recoilOnFire": true,
+      "provokedBy": [
+        "uranium",
+        "light_bulb",
+        "honey"
+      ],
+      "poisonPayloadSource": "catalog MissilePoison attribute (total, per second)"
+    },
+    "segments": null,
+    "family": "scorpion",
+    "summary": "Aggressive desert mob whose missile carries poison; low rarities fire once then charge, Legendary+ keep their distance and fire repeatedly.",
+    "notes": "Common-Epic Scorpions shoot their single missile once, then charge directly at moderately fast speed; Legendary+ Scorpions instead hold a set distance like Hornet/Crab and fire periodically, with the strategy section giving one shot every 5 seconds. Firing applies recoil that pushes the Scorpion away from its target, and the missile's poison payload scales by rarity (total and per-second values live in the catalog). It is provoked by Uranium, Light Bulb or Honey, and unlike Hornet/Wasp it shoots Honey rather than eating it.",
+    "rarityGates": [
+      {
+        "minRarity": "legendary",
+        "effect": "keeps a set distance from its target and fires its missiles periodically instead of firing one missile and then charging"
+      }
+    ],
+    "unknowns": [
+      "missile flight speed",
+      "aggression radius",
+      "poison duration in seconds (wiki gives only total and per-second)",
+      "exact stand-off distance kept from the target"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Scorpion.md"
+    ]
+  },
+  {
+    "sid": "fire_ant_soldier",
+    "page": "mobs/Soldier_Fire_Ant.md",
+    "status": "Aggressive",
+    "move": "Moderate.",
+    "attack": "Body Damage",
+    "aggro": "aggressive",
+    "aggroMinRarity": null,
+    "idle": "wander",
+    "pursuit": "direct",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "passiveSpeedClass": "slow",
+      "bodyDamageMultiplierVsSoldierAnt": 2,
+      "largestAggroRangeOfAllMobs": true
+    },
+    "segments": null,
+    "family": "ant",
+    "summary": "Aggressive fire-ant soldier that wanders slowly when passive and chases at moderate speed with double a Soldier Ant's body damage.",
+    "notes": "Speed is slow while passive and moderate while aggressive; it turns aggressive when a flower or friendly unit enters its aggression radius or when provoked by Light Bulb/Uranium. It deals twice the body damage of the standard Soldier Ant and has an increased aggression radius, which the Ant Hell page calls the highest aggro range of any mob. Spawns naturally in Ant Hell, pours out of provoked Fire Ant Burrows, and is summoned by Queen Fire Ants.",
+    "rarityGates": [],
+    "unknowns": [
+      "aggression radius value",
+      "passive wander distance"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Soldier_Fire_Ant.md",
+      "reference/wiki/en/mobs/Ant_Hell.md"
+    ]
+  },
+  {
+    "sid": "fire_ant_burrow",
+    "page": "mobs/Fire_Ant_Burrow.md",
+    "status": "Neutral.",
+    "move": "Stationary.",
+    "attack": "Spawns a swarm of Soldier Fire Ants when a player friendly unit comes nearby.",
+    "aggro": "neutral",
+    "aggroMinRarity": null,
+    "idle": "stationary",
+    "pursuit": "none",
+    "speedClass": null,
+    "attackKinds": [
+      "summon"
+    ],
+    "defenseKinds": [],
+    "spawns": [
+      {
+        "mob": "fire_ant_soldier",
+        "count": 30,
+        "trigger": "player_nearby",
+        "intervalSeconds": null
+      },
+      {
+        "mob": "digger",
+        "count": 1,
+        "trigger": "player_nearby",
+        "intervalSeconds": null
+      }
+    ],
+    "mechanics": {
+      "maxSpawnedSoldiers": 30,
+      "diggerSpawnChance": 0.05,
+      "neverSpawnsAntsOfHigherRarityThanItself": true,
+      "invulnerableUntilSpawnedAntsCleared": true,
+      "selfDestructsWhenSpawnedAntsCleared": true,
+      "shrinksWhileSpawning": true,
+      "noHitbox": true
+    },
+    "segments": null,
+    "family": "ant",
+    "summary": "Stationary, hitbox-less burrow that rapidly releases a swarm of Soldier Fire Ants when a flower comes near, then dies once they are cleared.",
+    "notes": "A flower or friendly unit coming near makes it rapidly spawn up to 30 Soldier Fire Ants of varying rarity while the burrow visibly shrinks; it also has a 5% chance to spawn a Digger of the same rarity as the burrow. It never spawns Soldier Fire Ants rarer than itself (a Super burrow spawns exactly one Super Soldier Fire Ant plus many Mythic and Ultra ones), and it is invulnerable to all damage until every ant it spawned is destroyed, after which it self-destructs and pays out drops and XP. Stats for both spawned mobs live in the catalog.",
+    "rarityGates": [],
+    "unknowns": [
+      "spawn interval between Soldier Fire Ants",
+      "trigger radius",
+      "Digger spawn timing relative to the swarm"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Fire_Ant_Burrow.md"
+    ]
+  },
+  {
+    "sid": "sandstorm",
+    "page": "mobs/Sandstorm.md",
+    "status": "Passive.",
+    "move": "Moderately Fast.",
+    "attack": "Body Damage; pulls nearby entities into itself (At Super)",
+    "aggro": "passive",
+    "aggroMinRarity": null,
+    "idle": "wander",
+    "pursuit": "phase",
+    "speedClass": "moderately_fast",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [
+      "phase_through"
+    ],
+    "spawns": [],
+    "mechanics": {
+      "phasesThrough": "all entities except walls and other Sandstorms",
+      "neverLeavesPassive": true,
+      "unprovokableBy": [
+        "honey",
+        "light_bulb",
+        "uranium"
+      ],
+      "superPullAffectsPetals": false,
+      "superPullMinRarity": "super"
+    },
+    "segments": null,
+    "family": "sandstorm",
+    "summary": "Passive desert drifter that moves erratically and phases through entities, gaining an inward pull on nearby entities at Super.",
+    "notes": "It moves in an erratic, random pattern and phases through every entity except walls and other Sandstorms, staying passive even when Honey, Light Bulb or Uranium is used on it. The Super+ Sandstorm applies a force pulling nearby entities (but not petals) into itself, which is its only attack beyond body damage. Because it ignores provocation and cannot be lured, it is fought where it spawns.",
+    "rarityGates": [
+      {
+        "minRarity": "super",
+        "effect": "applies a force on nearby entities, pulling them into itself; petals are not pulled"
+      }
+    ],
+    "unknowns": [
+      "pull radius and strength",
+      "erratic movement turn rate",
+      "no attackKinds enum value exists for the Super pull (schema gap)"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Sandstorm.md"
+    ]
+  },
+  {
+    "sid": "bubble",
+    "page": "mobs/Bubble_(Mob).md",
+    "status": "Passive.",
+    "move": "Very Slow.",
+    "attack": "Body Damage",
+    "aggro": "passive",
+    "aggroMinRarity": null,
+    "idle": "drift",
+    "pursuit": "none",
+    "speedClass": "very_slow",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [
+      "high_armor",
+      "immune_poison",
+      "immune_lightning"
+    ],
+    "spawns": [
+      {
+        "mob": "bubble",
+        "count": null,
+        "trigger": "on_damage",
+        "intervalSeconds": null
+      }
+    ],
+    "mechanics": {
+      "deathKnockback": true,
+      "deathKnockbackDamage": null,
+      "sizeVaries": true,
+      "neverLeavesPassive": true,
+      "onlyPassiveMobWithPoisonAndLightningImmunity": true,
+      "idleSpeed": 12.5
+    },
+    "segments": null,
+    "family": "bubble",
+    "summary": "Very slow passive drifter with negligible health but heavy armor, poison/lightning immunity, and a knockback burst when destroyed.",
+    "notes": "It drifts in random directions with occasional spins and never leaves its passive state, even under Light Bulb, Honey or Uranium. It is immune to poison and lightning (physical damage only) and its armor is far above other mobs of its rarity, which is why low single-hit petals can deal zero damage. When destroyed it applies a force launching nearby flowers and mobs away from its death point, and a damaged Super Bubble rapidly summons Mythic and Ultra Bubbles from itself. 2026-12-04 Ocean/Ocean-2/Jungle calibration: see docs/protocol/ocean-jungle-calibration.md for observed intervals, fits and unresolved values. These are reconstruction fits, not recovered official server constants.",
+    "rarityGates": [
+      {
+        "minRarity": "super",
+        "effect": "when damaged, rapidly summons Mythic and Ultra Bubbles out of itself"
+      }
+    ],
+    "unknowns": [
+      "magnitude of the on-death knockback force",
+      "whether the on-death force deals damage",
+      "Super summon interval and count"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Bubble_(Mob).md",
+      "docs/protocol/ocean-jungle-calibration.md"
+    ]
+  },
+  {
+    "sid": "bumble_bee",
+    "page": "mobs/Bumble_Bee.md",
+    "status": "Passive.",
+    "move": "Fast.",
+    "attack": "Body Damage and ambient Pollen drops",
+    "aggro": "passive",
+    "aggroMinRarity": null,
+    "idle": "wander",
+    "pursuit": "none",
+    "speedClass": "fast",
+    "attackKinds": [
+      "contact",
+      "pollen"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "laysPollenWhileAlive": true,
+      "pollenSizeScalesWithRarity": true,
+      "pollenIntervalSeconds": 0.32,
+      "immuneToLightBulbAndHoney": true,
+      "provokedByUranium": true,
+      "idleSpeed": 400,
+      "chaseSpeed": 400,
+      "movementResponse": 10,
+      "faceMovementDrive": true,
+      "idleSineAmplitude": 0.6,
+      "idleSineFrequency": 3,
+      "wanderPauseChance": 0,
+      "wanderMinSeconds": 5,
+      "wanderMaxSeconds": 8
+    },
+    "segments": null,
+    "family": "bee",
+    "summary": "Fast, erratic passive flyer that continuously drops damaging pollen behind itself.",
+    "notes": "It moves quickly in an erratic pattern and lays damaging pieces of Pollen in its tracks for as long as it is alive; the pollen's size scales with the Bumble Bee's rarity, and pollen health/damage live in the catalog. It is passive unless provoked by Uranium, and unlike most passive mobs it is immune to the effects of Light Bulb and Honey. Garden-SuperHornet: continuous idle drive400 with heading base+0.6*sin(3*t+phase), facing the drive before velocity catches up. Continuous windows fit the heading within about0.007-0.014rad. Occasional base-heading changes remain;5-8s between changes is a local approximation of clean4-8s stretches. No generic35% random stopping is observed. Ordinary damage does not initiate pursuit; the Uranium exception remains uncalibrated.",
+    "rarityGates": [],
+    "unknowns": [
+      "pollen drop interval",
+      "pollen lifetime",
+      "chase behaviour once provoked by Uranium",
+      "Garden measures Common Pollen radius 7 times the rarity multiplier and about 0.32s between 48 puffs from one Legendary bee. The 5s lifetime follows the Pollen petal wiki, not a direct mob TTL measurement.",
+      "Exact stochastic base-heading-change timing is not recovered; the5-8s interval is local. The speed400 and0.6rad/3rad/s heading oscillation are supported by continuous recording windows."
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Bumble_Bee.md",
+      "docs/protocol/evidence/ant-hell-ai.json",
+      "docs/protocol/garden-superhornet-calibration.md"
+    ]
+  },
+  {
+    "sid": "shell",
+    "page": "mobs/Shell_(Mob).md",
+    "status": "Neutral.",
+    "move": "Moves in periodic \"dash\" movements.",
+    "attack": "Body Damage, lays down pearls.",
+    "aggro": "neutral",
+    "aggroMinRarity": null,
+    "idle": "stationary",
+    "pursuit": "dash",
+    "speedClass": null,
+    "attackKinds": [
+      "contact",
+      "pearl"
+    ],
+    "defenseKinds": [
+      "shield"
+    ],
+    "spawns": [],
+    "mechanics": {
+      "stationaryWhilePassive": true,
+      "dashIsSplitSecondBurst": true,
+      "dashSpeedClass": "extreme",
+      "shieldEqualsMaxHealth": true,
+      "shieldRegeneratesAtFullHealth": false,
+      "returnsToPassiveWhenAggressorDies": true,
+      "retainTargetUntilDeath": true,
+      "dashImpulseSpeed": 3000,
+      "dashDrag": 8.212601674300902,
+      "dashInterval": 1.8,
+      "shieldRegenDelay": 5,
+      "shieldRegenPerSecond": 0.05,
+      "pearlRadius": 11
+    },
+    "segments": null,
+    "family": "shell",
+    "summary": "Neutral ocean mob that sits still until provoked, then chases in repeated split-second dashes while laying pearls, and carries a shield equal to its own health.",
+    "notes": "Passive it is stationary; once damaged or provoked by Light Bulb/Uranium it moves toward its target in periodic dash movements, staying still between extremely fast split-second bursts, and periodically lays pearls on the ground. It chases until the flower is dead or it is killed, and returns to passive if the flower (or friendly unit) that provoked it dies. Its shield equals its starting health and absorbs all incoming damage first, regenerating after a damage-free interval. The current wiki additionally requires full health, but current Ocean-2 tick526145..526165 directly shows health82/255 while shield2→13; the reconstruction follows that captured regeneration at partial health. 2026-12-04 Ocean/Ocean-2/Jungle calibration: see docs/protocol/ocean-jungle-calibration.md for observed intervals, fits and unresolved values. These are reconstruction fits, not recovered official server constants. Regeneration delay5s remains local; rate0.05/s is an approximate fit. Pearl cadence4s/lifetime12s remain unmeasured local fallbacks. Dash1.8s is a legacy Ocean fit; Ocean-2 also contains ~2.23s.",
+    "rarityGates": [
+      {
+        "minRarity": "super",
+        "effect": "does not lay pearls down but shoots them at its target, then shakes back and forth to pull the previously fired pearls into itself"
+      }
+    ],
+    "unknowns": [
+      "whether Shell dash cadence changed between historical Ocean (~1.8s) and current Ocean-2 (~2.23s observed cycle)",
+      "pearl-laying interval/count and natural lifetime (4s/12s are local fallbacks)",
+      "exact shield regeneration delay (5s remains local)",
+      "Super pearl shooting/recall timing; unseen in these recordings"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Shell_(Mob).md",
+      "docs/protocol/ocean-jungle-calibration.md"
+    ]
+  },
+  {
+    "sid": "starfish",
+    "page": "mobs/Starfish_(Mob).md",
+    "status": "Aggressive.",
+    "move": "Moderate.",
+    "attack": "Body Damage",
+    "aggro": "aggressive",
+    "aggroMinRarity": null,
+    "idle": "stationary",
+    "pursuit": "direct",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [
+      "regen",
+      "flee_low_health"
+    ],
+    "spawns": [],
+    "mechanics": {
+      "defensiveHealthFraction": 0.5,
+      "regenPercentMaxHealthPerSecond": 40,
+      "dandelionStacksToNullifyHealing": 5,
+      "limbsRetractWithHealthLost": true,
+      "chaseSpeed": 312.5,
+      "fleeSpeed": 125
+    },
+    "segments": null,
+    "family": "starfish",
+    "summary": "Aggressive ocean mob that switches to a fleeing, rapidly regenerating defensive state below 50% health until Dandelion debuffs shut the healing off.",
+    "notes": "It turns aggressive when a flower or friendly unit enters its aggression radius, or when damaged by Uranium or provoked by Light Bulb/Honey. Below 50% health it enters its defensive position, moving away from its target while healing at 40% of maximum health per second. If enough Dandelion debuffs are stacked (about five for non-Super rarities) the healing is nullified and it stays aggressive instead of fleeing. The defensive state persists through healing above 50% until full health, unless healing is fully suppressed. Its limbs retract as it loses health. 2026-12-04 Ocean/Ocean-2/Jungle calibration: see docs/protocol/ocean-jungle-calibration.md for observed intervals, fits and unresolved values. These are reconstruction fits, not recovered official server constants.",
+    "rarityGates": [
+      {
+        "minRarity": "super",
+        "effect": "takes a reduced healing-reduction debuff from Dandelions, so far more than five hits are needed to nullify its healing"
+      }
+    ],
+    "unknowns": [
+      "recorded healing-bar rate ~0.31–0.35 maxHP/s versus current wiki 0.4/s (possible unresolved effects/timing)",
+      "exact Dandelion hit count needed for full suppression, especially Super+",
+      "defensive flee distance/target standoff"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Starfish_(Mob).md",
+      "docs/protocol/ocean-jungle-calibration.md"
+    ]
+  },
+  {
+    "sid": "crab",
+    "page": "mobs/Crab.md",
+    "status": "Aggressive.",
+    "move": "Medium. Very Fast during its dash attack.",
+    "attack": "Body Damage",
+    "aggro": "aggressive",
+    "aggroMinRarity": null,
+    "idle": "wander",
+    "pursuit": "strafe_dash",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact",
+      "dash"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "strafeSpeedClass": "moderate",
+      "dashSpeedClass": "very_fast",
+      "strafeReversesDirection": true,
+      "keepsSetDistance": true,
+      "dashDurationSeconds": null,
+      "chaseSpeed": 350,
+      "idleSpeed": 87.5,
+      "strafeSpeedScale": 1,
+      "dashSpeed": 837.5,
+      "dashSeconds": 1.4,
+      "aggroRadiusRarity1": 780,
+      "aggroRadiusRarity2": 975
+    },
+    "segments": null,
+    "family": "crab",
+    "summary": "Aggressive ocean/jungle mob that circles its target at a set distance, then dashes in at very fast speed before resuming the strafe.",
+    "notes": "It becomes aggressive when a flower or friendly unit enters its aggression radius, or when Uranium or Light Bulb is used near it. In combat it circles its target at moderate speed keeping a set distance, may flip between counterclockwise and clockwise, and after a period of time dashes in the direction it faces at very fast speed for a few seconds before repeating the cycle. Its hitbox is larger than its sprite, so contact damage can land without visual overlap. 2026-12-04 Ocean/Ocean-2/Jungle calibration: see docs/protocol/ocean-jungle-calibration.md for observed intervals, fits and unresolved values. These are reconstruction fits, not recovered official server constants. Dash1.4s is a local duration within a captured >=1.2s fixed-heading run; full cycle/standoff remain unresolved.",
+    "rarityGates": [],
+    "unknowns": [
+      "strafe time before a dash",
+      "dash duration in seconds (wiki says only 'a few seconds')",
+      "distance kept while strafing"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Crab.md",
+      "docs/protocol/ocean-jungle-calibration.md"
+    ]
+  },
+  {
+    "sid": "jellyfish",
+    "page": "mobs/Jellyfish.md",
+    "status": "Aggressive.",
+    "move": "Slow.",
+    "attack": "Body Damage; periodically discharges chain Lightning; shoots out a large circular shockwave (At Super).",
+    "aggro": "aggressive",
+    "aggroMinRarity": null,
+    "idle": "curve_wander",
+    "pursuit": "strafe",
+    "speedClass": "slow",
+    "attackKinds": [
+      "lightning_contact",
+      "lightning_chain"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "bodyDamageType": "lightning",
+      "chainLightningAlwaysHits": true,
+      "chainBouncesSource": "catalog Bounces attribute (2 at Common up to 18 at Eternal/Unique)",
+      "armorAndEvasionIgnoredByBodyDamage": true,
+      "shockwaveDisablesPetals": true,
+      "shockwaveDamage": 0,
+      "telegraphsShockwaveByTentacleShake": true,
+      "chaseSpeed": 125,
+      "idleSpeed": 87.5,
+      "aggroRadiusRarity1": 800,
+      "aggroRadiusRarity2": 1000
+    },
+    "segments": null,
+    "family": "jellyfish",
+    "summary": "Slow aggressive ocean mob whose contact damage is lightning and which periodically discharges never-missing chain lightning, plus a petal-disabling shockwave at Super.",
+    "notes": "Its body deals lightning damage on contact, so armor (Bone, Root) and evasion (Poker Chip, Talisman of Evasion) are ineffective against it. It periodically discharges chain lightning at nearby players and friendly units, chaining onward as long as bounces remain (bounce count comes from the catalog), and the attack is instant and never misses. Passively it drifts in slow random circles; aggressively it approaches at slow speed and tries to hold a set distance like the Hornet. At Super+ it periodically fires a circular shockwave that temporarily disables the petals of affected flowers and deals no damage itself, preceded by erratic tentacle shaking. 2026-12-04 Ocean/Ocean-2/Jungle calibration: see docs/protocol/ocean-jungle-calibration.md for observed intervals, fits and unresolved values. These are reconstruction fits, not recovered official server constants.",
+    "rarityGates": [
+      {
+        "minRarity": "super",
+        "effect": "periodically fires a circular shockwave around itself that temporarily disables the petals of affected flowers (no damage)"
+      }
+    ],
+    "unknowns": [
+      "chain lightning discharge interval",
+      "chain lightning search radius",
+      "shockwave interval and radius",
+      "stand-off distance kept from target"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Jellyfish.md",
+      "docs/protocol/ocean-jungle-calibration.md"
+    ]
+  },
+  {
+    "sid": "digger",
+    "page": "mobs/Digger.md",
+    "status": "Ally.",
+    "move": "Moderate.",
+    "attack": "Body Damage",
+    "aggro": "ally",
+    "aggroMinRarity": null,
+    "idle": "wander",
+    "pursuit": "direct",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [
+      "flee_low_health"
+    ],
+    "spawns": [],
+    "mechanics": {
+      "defensiveHealthFraction": 0.05,
+      "healthDrainsOverTime": true,
+      "lifespanSeconds": 180,
+      "immuneToPlayerDamageWhileFriendly": true,
+      "corruptedFormWhenSpawnerHasCorruption": true,
+      "spawnChanceFromFireAntBurrow": 0.05,
+      "spawnChanceFromAntHoleOrTermiteMound": 0.1,
+      "spawnedRarityEqualsHoleRarity": true
+    },
+    "segments": null,
+    "family": "digger",
+    "summary": "Friendly digdig.io cameo that rams nearby mobs, flees when nearly dead, and slowly bleeds health until it expires.",
+    "notes": "Its behavior has three states: aggressive (rams the nearest enemy unit at moderate speed with an angry face), passive (happy face, moves in random lines and turns at walls or map edges when no mob is available), and defensive (sad face, moves away from mobs at moderate speed once health drops below 5%). It is a friendly unit, so players cannot damage it normally, and its health drains over time until it dies after roughly three minutes. It spawns at 5% from Fire Ant Burrows and 10% from Ant Holes and Termite Mounds at the hole's rarity; if the spawner has Corruption active it becomes a red Corrupted Digger that attacks flowers too and can be damaged.",
+    "rarityGates": [],
+    "unknowns": [
+      "exact health-drain rate",
+      "defensive-state speed value",
+      "how Corruption changes its stats"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Digger.md"
+    ]
+  },
+  {
+    "sid": "sponge",
+    "page": "mobs/Sponge_(Mob).md",
+    "status": "Passive.",
+    "move": "Stationary.",
+    "attack": "Body Damage",
+    "aggro": "passive",
+    "aggroMinRarity": null,
+    "idle": "stationary",
+    "pursuit": "none",
+    "speedClass": null,
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "neverLeavesPassive": true,
+      "colorAndSizeVary": true,
+      "trulyStationary": true
+    },
+    "segments": null,
+    "family": "sponge",
+    "summary": "Truly stationary passive ocean mob with no special abilities beyond body contact damage.",
+    "notes": "It is the only truly stationary mob in the Ocean and never leaves its passive state, even when Honey, Light Bulb or Uranium is used on it. It has no special characteristic besides contact damage, and its colour and size vary even within one rarity. 2026-12-04 Ocean/Ocean-2/Jungle calibration: see docs/protocol/ocean-jungle-calibration.md for observed intervals, fits and unresolved values. These are reconstruction fits, not recovered official server constants.",
+    "rarityGates": [],
+    "unknowns": [
+      "none beyond catalog stats; the wiki states no mechanic numbers"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Sponge_(Mob).md",
+      "docs/protocol/ocean-jungle-calibration.md"
+    ]
+  },
+  {
+    "sid": "leech",
+    "page": "mobs/Leech.md",
+    "status": "Aggressive.",
+    "move": "Very Fast.",
+    "attack": "Body Damage, Lifesteal.",
+    "aggro": "aggressive",
+    "aggroMinRarity": null,
+    "idle": "curve_wander",
+    "pursuit": "attach",
+    "speedClass": "very_fast",
+    "attackKinds": [
+      "contact",
+      "lifesteal"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "sharedHealthPoolWithBody": true,
+      "lifestealTickIntervalSeconds": 1,
+      "bodySegmentsTakeReducedKnockback": true,
+      "statusEffectsAppliedToAnySegmentHitHead": true,
+      "secondFastestMobInGame": true,
+      "oneOfTheFarthestAggroRanges": true,
+      "chaseSpeed": 625,
+      "idleSpeed": 250,
+      "aggroRadiusRarity1": 1200
+    },
+    "segments": {
+      "bodySid": "leech_body",
+      "count": 10
+    },
+    "family": "leech",
+    "summary": "Very fast aggressive ocean mob that attaches to its target and drains health with lifesteal every second across a shared-health segmented body.",
+    "notes": "Passively it moves in slow random curved lines; aggressively it approaches at very fast speed (second only to the Roach) and attaches to the target once close, then deals steady lifesteal at set intervals until the victim dies. Head and body segments have separate mob IDs but share one health pool, unlike the Centipede. Body segments take reduced knockback from flower collisions, and any status effect (e.g. Pincer slow) applied to any segment is applied to the head. 2026-12-04 Ocean/Ocean-2/Jungle calibration: see docs/protocol/ocean-jungle-calibration.md for observed intervals, fits and unresolved values. These are reconstruction fits, not recovered official server constants.",
+    "rarityGates": [],
+    "unknowns": [
+      "attachment break condition",
+      "aggression radius",
+      "first lifesteal tick phase relative to attachment is not observed; 1s initial delay is local"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Leech.md",
+      "docs/protocol/ocean-jungle-calibration.md"
+    ]
+  },
+  {
+    "sid": "leech_body",
+    "page": "mobs/Leech.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "aggro": "aggressive",
+    "aggroMinRarity": null,
+    "idle": "curve_wander",
+    "pursuit": "segment",
+    "speedClass": "very_fast",
+    "attackKinds": [
+      "contact",
+      "lifesteal"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "followsHeadOrAttachedSegment": true,
+      "sharedHealthPoolWithHead": true,
+      "reducedKnockbackOnCollision": true,
+      "statusEffectsRedirectToHead": true,
+      "dropsNothingSeparately": true,
+      "chaseSpeed": 625,
+      "idleSpeed": 250
+    },
+    "segments": {
+      "bodySid": "leech",
+      "count": 10
+    },
+    "family": "leech",
+    "summary": "Leech body segment that follows the head or the segment it is attached to and contributes contact damage and lifesteal from the shared pool.",
+    "notes": "Body segments follow the head, or the body segment they are attached to, and never act independently. They take reduced knockback when colliding with flowers, pass any status effect applied to them on to the head segment, and share the single health pool of the whole Leech. Only the Leech as a whole drops loot, so the segment has no separate drops or XP. 2026-12-04 Ocean/Ocean-2/Jungle calibration: see docs/protocol/ocean-jungle-calibration.md for observed intervals, fits and unresolved values. These are reconstruction fits, not recovered official server constants.",
+    "rarityGates": [],
+    "unknowns": [
+      "segment spacing"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Leech.md",
+      "docs/protocol/ocean-jungle-calibration.md"
+    ]
+  },
+  {
+    "sid": "dandelion",
+    "page": "mobs/Dandelion_(Mob).md",
+    "status": "Neutral.",
+    "move": "Stationary.",
+    "attack": "Shoots out dandelion missiles when provoked.",
+    "aggro": "neutral",
+    "aggroMinRarity": null,
+    "idle": "stationary",
+    "pursuit": "none",
+    "speedClass": null,
+    "attackKinds": [
+      "dandelion_missile"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "healReductionPercent": 20,
+      "debuffDurationSeconds": 30,
+      "missilesFiredInSpiral": true,
+      "remainingMissilesFireAtOnceOnDeath": true,
+      "missilesAreOneTimeUse": true,
+      "missileCount": 10,
+      "dandelion_missileIntervalSeconds": 0.2,
+      "dandelion_missileSpeed": 600,
+      "missileLaunchSpeed": 300,
+      "missileSpeedResponse": 8
+    },
+    "segments": null,
+    "family": "dandelion",
+    "summary": "Stationary neutral Garden mob that answers damage by firing all of its dandelion missiles in a spiral, each cutting the target's healing by 20% for 30 seconds.",
+    "notes": "It never moves and only attacks when damaged, at which point it slowly shoots out all of its dandelion missiles in a spiral formation; if it dies before the volley finishes, every remaining missile is fired at once immediately. On contact a missile reduces the flower's healing by 20% for 30 seconds, the same debuff as the Dandelion petal. The missiles on its body are one-time use, and missile health/damage scale by rarity in the catalog. 2026-12-04 Garden-2/Garden-AntHole calibration: Garden-AntHole records a damage-triggered autonomous spiral starting next tick at local slot0, then one surviving seed every about.2s, independent of target range or survival. Destroyed slots are skipped without a new interval and never regrow. Death releases every remaining attached handle immediately. Cruise600 is measured; launch300 and exponential response8/s are LOCAL fits to the initial acceleration.",
+    "rarityGates": [],
+    "unknowns": [
+      "Rounded recording fits and unresolved variables are separated in docs/protocol/garden2-calibration.md; these engine values are not recovered official server constants."
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Dandelion_(Mob).md",
+      "docs/protocol/evidence/native-visual-recording-audit.json",
+      "docs/protocol/garden2-calibration.md",
+      "docs/protocol/garden-spider-dandelion-evidence.md"
+    ]
+  },
+  {
+    "sid": "fire_ant_baby",
+    "page": "mobs/Ant_Hell.md",
+    "status": "被动型生物",
+    "move": "",
+    "attack": "",
+    "aggro": "passive",
+    "aggroMinRarity": null,
+    "idle": "wander",
+    "pursuit": "none",
+    "speedClass": null,
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "bodyDamageMultiplierVsBabyAnt": 2,
+      "sameStatsAsBumbleBee": true,
+      "hatchedInstancesAreAggressive": true
+    },
+    "segments": null,
+    "family": "ant",
+    "summary": "Passive low-health fire-ant juvenile that wanders randomly and carries double a Baby Ant's body damage.",
+    "notes": "The English wiki has no dedicated page, so the mechanics come from the Ant Hell mob list: a passive mob with fairly low health that wanders around randomly, but with double the body damage of its normal (Baby Ant) variant, and the Bumble Bee page adds that its stats are identical to the Bumble Bee's. The Chinese page labels it a passive-type mob and states that breaking a Fire Ant Egg hatches a hostile (aggressive-typed) Baby Fire Ant. Its movement speed is not stated anywhere in the offline copy.",
+    "rarityGates": [],
+    "unknowns": [
+      "movement speed class",
+      "aggression radius once hatched from an egg",
+      "hatch chance (en Ant Hell says 30%, zh 火蚁卵 says 10%)"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Ant_Hell.md",
+      "reference/wiki/zh/mobs/火幼蚁.md",
+      "reference/wiki/en/mobs/Bumble_Bee.md"
+    ]
+  },
+  {
+    "sid": "fire_ant_worker",
+    "page": "mobs/Worker_Fire_Ant.md",
+    "status": "Neutral.",
+    "move": "Moderate.",
+    "attack": "Body Damage",
+    "aggro": "neutral",
+    "aggroMinRarity": null,
+    "idle": "wander",
+    "pursuit": "direct",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "bodyDamageMultiplierVsWorkerAnt": 2,
+      "provokedByDamage": true,
+      "returnsToPassiveWhenAggressorDies": true
+    },
+    "segments": null,
+    "family": "ant",
+    "summary": "Neutral Ant Hell worker that wanders until damaged or provoked, then chases its target at moderate speed.",
+    "notes": "It moves in random lines for a few tiles before stopping and changing direction while passive. When damaged, or provoked by Light Bulb, Honey or Uranium, it turns aggressive and chases the player or friendly unit at moderate speed until that target dies or it is killed, then reverts to passive. It has double the body damage of the standard Worker Ant, and its spawn weight in Ant Hell falls from about 60% in the Common zone to about 10% in the Ultra zone.",
+    "rarityGates": [],
+    "unknowns": [
+      "aggression radius",
+      "passive wander distance"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Worker_Fire_Ant.md",
+      "reference/wiki/en/mobs/Ant_Hell.md"
+    ]
+  },
+  {
+    "sid": "fire_ant_queen",
+    "page": "mobs/Queen_Fire_Ant.md",
+    "status": "Aggressive.",
+    "move": "Moderate.",
+    "attack": "Body Damage",
+    "aggro": "aggressive",
+    "aggroMinRarity": null,
+    "idle": "wander",
+    "pursuit": "direct",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact",
+      "summon"
+    ],
+    "defenseKinds": [],
+    "spawns": [
+      {
+        "mob": "fire_ant_egg",
+        "count": null,
+        "trigger": "periodic",
+        "intervalSeconds": null
+      }
+    ],
+    "mechanics": {
+      "eggHatchesRarityOffset": -1,
+      "bodyDamageMultiplierVsQueenAnt": 2,
+      "extraSpawnDelaySeconds": 30,
+      "spawnableAtAllRarities": true
+    },
+    "segments": null,
+    "family": "ant",
+    "summary": "Aggressive Ant Hell leader that chases at moderate speed and, from Rare upward, periodically lays eggs that hatch into lower-rarity Soldier Fire Ants.",
+    "notes": "It wanders a few tiles while passive and chases its target at moderate speed once a flower or friendly unit enters its aggression radius, or when provoked by Light Bulb/Uranium. Rare+ Queen Fire Ants periodically lay eggs that hatch into Soldier Fire Ants one rarity below the queen; the Chinese page adds that the queen's eggs hatch on their own and always produce a soldier one rarity lower. It has double the body damage of the Queen Ant, and Ant Hell chambers apply an extra 30-second spawn delay before attempting to spawn one.",
+    "rarityGates": [
+      {
+        "minRarity": "rare",
+        "effect": "periodically lays eggs that hatch into Soldier Fire Ants of one rarity below the queen"
+      }
+    ],
+    "unknowns": [
+      "egg-laying interval",
+      "hatch delay",
+      "maximum number of live eggs"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Queen_Fire_Ant.md",
+      "reference/wiki/en/mobs/Ant_Hell.md",
+      "reference/wiki/zh/mobs/火蚁后.md"
+    ]
+  },
+  {
+    "sid": "ant_egg",
+    "page": "mobs/Ant_Hell.md",
+    "status": "障碍型生物/召唤型生物",
+    "move": "",
+    "attack": "",
+    "aggro": "object",
+    "aggroMinRarity": null,
+    "idle": "stationary",
+    "pursuit": "none",
+    "speedClass": null,
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [
+      {
+        "mob": "ant_baby",
+        "count": 1,
+        "trigger": "on_death",
+        "intervalSeconds": null
+      }
+    ],
+    "mechanics": {
+      "hatchChance": 0.3,
+      "hatchRarityEqualsEggRarity": true,
+      "hatchedBabyAntIsAggressive": true,
+      "bodyDamageVeryLow": true,
+      "queenLaidEggsHatchSoldierAnts": true,
+      "queenEggDropsNothing": true,
+      "locatedInBulbsOfAntHellAntRegion": true
+    },
+    "segments": null,
+    "family": "ant",
+    "summary": "Static obstacle-type egg in Ant Hell that spawns an aggressive Baby Ant of the egg's rarity when destroyed.",
+    "notes": "The offline English copy has no dedicated Ant Egg (Mob) page, so the mechanics come from the Ant Hell mob list: a static mob sitting in the middle of each bulb of Ant Hell's ant region, which on destruction has a 30% chance to spawn an aggressive Baby Ant of the same rarity as the egg (the Chinese page says only 'a chance', and the zh Baby Ant page gives about 10%). Eggs laid by a Queen Ant are different: they auto-hatch into Soldier Ants one rarity below the queen, hatch instantly if destroyed early, and drop no Ant Egg. Body damage is very low.",
+    "rarityGates": [],
+    "unknowns": [
+      "exact hatch chance (en 30% vs zh ~10%)",
+      "body damage value",
+      "whether a natural Ant Egg can spawn more than one ant"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Ant_Hell.md",
+      "reference/wiki/zh/mobs/蚁卵（生物）.md",
+      "reference/wiki/zh/mobs/幼蚁.md"
+    ]
+  },
+  {
+    "sid": "fire_ant_egg",
+    "page": "mobs/Ant_Hell.md",
+    "status": "障碍型生物/召唤型生物",
+    "move": "",
+    "attack": "",
+    "aggro": "object",
+    "aggroMinRarity": null,
+    "idle": "stationary",
+    "pursuit": "none",
+    "speedClass": null,
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [
+      {
+        "mob": "fire_ant_baby",
+        "count": 1,
+        "trigger": "on_death",
+        "intervalSeconds": null
+      }
+    ],
+    "mechanics": {
+      "hatchChance": 0.3,
+      "hatchRarityEqualsEggRarity": true,
+      "hatchedBabyFireAntIsAggressive": true,
+      "bodyDamageNotDoubledVersusAntEgg": true,
+      "spawnsOnlyInAntHellFireAntSpecialZones": true
+    },
+    "segments": null,
+    "family": "ant",
+    "summary": "Static obstacle-type egg found only in Ant Hell's fire-ant special zones that hatches an aggressive Baby Fire Ant of its own rarity when broken.",
+    "notes": "There is no dedicated English page in the offline copy; the Ant Hell mob list describes it as a static mob that only spawns in the special zones of the bottom-left fire-ant region and has a 30% chance on destruction to spawn an aggressive Baby Fire Ant of the same rarity as the egg. Unlike the other fire-ant mobs it does not have doubled body damage compared with its normal (Ant Egg) variant. The Chinese page agrees on the hatched-baby behaviour but gives a 10% hatch chance.",
+    "rarityGates": [],
+    "unknowns": [
+      "hatch chance contradiction (en 30% vs zh 10%)",
+      "body damage value",
+      "whether queens also lay this egg type (zh 火蚁卵 says they do)"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Ant_Hell.md",
+      "reference/wiki/zh/mobs/火蚁卵.md"
+    ]
+  }
+]

@@ -1,0 +1,1030 @@
+[
+  {
+    "sid": "gambler",
+    "page": "mobs/赌徒.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Hostile flower-like mob that orbits its target and attacks with its own orbiting gambling petals, and corrupts players standing within range.",
+    "notes": "The zh page states it is a 敌对型生物 that attacks on its own, moves at high speed, and uses Dice, Poker Chip, Card, Domino and Clover petals whose rarity equals its own rarity. Carried petal count grows with rarity, starting at five and capped at ten. Players within its range are corrupted as if by the Corruption petal: summoned beetles become Hel Beetles with +50% health and teleportation, and corrupted players cannot use Bandage or the health-lock effect. It is treated as a flower in code and was an NPC before becoming hostile.",
+    "rarityGates": [],
+    "unknowns": [
+      "exact passive/idle movement pattern (page only describes high-speed movement and attacking)",
+      "corruption radius and duration",
+      "per-rarity petal counts (zh sentence is garbled: mentions five, nine and a ten-petal cap)",
+      "exact number of petals at each rarity for Dice, Poker Chip, Card and Domino"
+    ],
+    "evidence": [
+      "reference/wiki/zh/mobs/赌徒.md",
+      "reference/wiki/en/mobs/Mecha_Flower.md",
+      "reference/wiki/en/areas/Hel.md"
+    ],
+    "aggro": "aggressive",
+    "aggroMinRarity": null,
+    "idle": "wander",
+    "pursuit": "strafe",
+    "speedClass": "fast",
+    "attackKinds": [
+      "contact",
+      "psionic"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "petals": [
+        "dice",
+        "poker_chip",
+        "card",
+        "domino",
+        "clover"
+      ],
+      "petalCountBase": 5,
+      "petalCountPerRarity": 1,
+      "petalCountMax": 10,
+      "petalRarity": "same",
+      "orbitsTarget": true,
+      "corruptsPlayersInRange": true,
+      "corruptedBeetleHealthMultiplier": 1.5
+    },
+    "segments": null,
+    "family": "flower"
+  },
+  {
+    "sid": "oracle",
+    "page": "mobs/Oracle.md",
+    "status": "Passive",
+    "move": "Moderate",
+    "attack": "",
+    "summary": "Invulnerable passive Special Entity that drifts around a fixed Ocean region and provides guaranteed crafting plus shop-timing predictions.",
+    "notes": "The Oracle drifts slowly in a sine-wave motion, periodically switching direction, and now and then travels in a straight line to a random point in its spawn region at a fast speed. It is invulnerable, cannot damage anything, and is immune to petals that move or debuff mobs (Honey, Web) and to being pushed. Nearby players get the Oracle menu, whose crafts always succeed but cost the rounded-up average amount of petals, with a 28 minute cooldown per petal crafted. It also answers a fixed chat phrase with a shop prediction every 20 hours.",
+    "rarityGates": [],
+    "unknowns": [
+      "reposition interval",
+      "drift and reposition speeds in game units",
+      "duration of the 20h wish cooldown interaction beyond the stated 20h cycle"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Oracle.md"
+    ],
+    "aggro": "npc",
+    "aggroMinRarity": null,
+    "idle": "drift",
+    "pursuit": "none",
+    "speedClass": "moderate",
+    "attackKinds": [],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "invulnerable": true,
+      "driftSpeedClass": "slow",
+      "immuneMobEffects": true,
+      "immovable": true,
+      "noContactDamage": true,
+      "repositionSpeedClass": "fast",
+      "repositionIntervalSeconds": null,
+      "craftCooldownMinutesPerPetal": 28,
+      "shopCycleHours": 20,
+      "ambientChatLines": 41,
+      "spawnsPerServer": 1
+    },
+    "segments": null,
+    "family": "special_entity"
+  },
+  {
+    "sid": "firefly_magic",
+    "page": "mobs/Magic_Firefly.md",
+    "status": "Below Unusual = Passive. Above Rare = Neutral.",
+    "move": "Moderate.",
+    "attack": "Body Damage, lightning",
+    "summary": "Firefly variant that discharges chaining lightning on contact and only becomes aggressive at Rare and above.",
+    "notes": "Passive at Common and Unusual and neutral at Rare and above; Rare+ turn aggressive when damaged or provoked and chase until the target dies. It wanders in slow random curved lines when passive (slow speed) and approaches in a sinusoidal curve at moderate speed when aggressive. On contact it discharges lightning identical to the regular Firefly, and the chain bounce count rises with rarity, from 5 at Common to 14 at Unique. Spawns only during a Magic Firefly Wave in Jungle, which lasts 3 minutes and replaces all new Firefly spawns. 2026-12-04 Ocean/Ocean-2/Jungle calibration: see docs/protocol/ocean-jungle-calibration.md for observed intervals, fits and unresolved values. These are reconstruction fits, not recovered official server constants. Path-speed362.5 is fitted to a short Magic Firefly trace and provisionally shared by the regular variant; axis speed and sine shape are unresolved.",
+    "rarityGates": [
+      {
+        "minRarity": "rare",
+        "effect": "turns aggressive when damaged or provoked and chases its target"
+      }
+    ],
+    "unknowns": [
+      "exact wave interval (page says around 79 minutes, now randomized within the next three hours)",
+      "chain range of the lightning discharge"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Magic_Firefly.md",
+      "docs/protocol/ocean-jungle-calibration.md"
+    ],
+    "aggro": "neutral",
+    "aggroMinRarity": "rare",
+    "idle": "curve_wander",
+    "pursuit": "sine",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact",
+      "lightning_contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "passiveSpeedClass": "slow",
+      "aggressiveSpeedClass": "moderate",
+      "lightningBouncesByRarity": {
+        "common": 5,
+        "unusual": 6,
+        "rare": 7,
+        "epic": 8,
+        "legendary": 9,
+        "mythic": 10,
+        "ultra": 11,
+        "super": 12,
+        "eternal": 13,
+        "unique": 14
+      },
+      "waveDurationSeconds": 180,
+      "waveIntervalMinutesLegacy": 79,
+      "waveIntervalMaxHours": 3,
+      "chaseSpeed": 362.5,
+      "retainTargetUntilDeath": true
+    },
+    "segments": null,
+    "family": "firefly"
+  },
+  {
+    "sid": "titan",
+    "page": "mobs/Titan.md",
+    "status": "Ally",
+    "move": "Moderate.",
+    "attack": "Body Damage",
+    "summary": "Invulnerable Unique-rarity ally NPC that forges five Super petals into a Unique petal and kills nearby hostile mobs with its body.",
+    "notes": "The Titan is always in the attacking position, equips ten randomly selected Unique petals, and is the only Special Entity that can deal damage, killing nearby hostile mobs with very high body damage rather than with its petals. Being invulnerable, its body cannot be destroyed. Its Forge menu converts five Super petals of one type into the single Unique copy of that petal; reforging after another player takes the Unique costs the same five Super petals, with a cooldown from as low as 1 hour up to two weeks. Only Unique petals and never mob-summoning or event petals (Ant Egg, Beetle Egg, Stick, Square, Pharaoh's Crown and others) may be equipped.",
+    "rarityGates": [
+      {
+        "minRarity": "unique",
+        "effect": "exists only at Unique rarity, unlike the Common Special Entities"
+      }
+    ],
+    "unknowns": [
+      "exact body damage (page says very high, unknown)",
+      "idle roaming pattern and speed in game units",
+      "how often it sends ambient chat lines"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Titan.md"
+    ],
+    "aggro": "ally",
+    "aggroMinRarity": null,
+    "idle": "wander",
+    "pursuit": "none",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "invulnerable": true,
+      "equippedPetalCount": 10,
+      "forgeCostSuperPetals": 5,
+      "forgeCooldownHoursMin": 1,
+      "forgeCooldownHoursMax": 336,
+      "ambientChatLines": 8,
+      "petalsDealNoDamage": true
+    },
+    "segments": null,
+    "family": "special_entity"
+  },
+  {
+    "sid": "beetle_nazar",
+    "page": "mobs/Beetle_-_Nazar.md",
+    "status": "Neutral.",
+    "move": "Moderately Fast.",
+    "attack": "Body Damage",
+    "summary": "Neutral Beetle variant that nullifies the next few damage instances by 98% and becomes aggressive on sight at Ultra+.",
+    "notes": "Neutral until damaged or provoked (Light Bulb, Uranium, Honey) or, at Ultra and above, until a player or friendly unit enters its aggression radius; a provoked Nazar Beetle chases until its target dies. It mitigates damage instances by -98% using charges: 3 charges from Common to Ultra, each reloading at a 1 second interval, and 15 charges at Super and above. Passive movement is periodic random straight lines; aggressive movement is straight toward its target.",
+    "rarityGates": [
+      {
+        "minRarity": "ultra",
+        "effect": "aggressive on sight toward players and friendly units"
+      },
+      {
+        "minRarity": "super",
+        "effect": "has 15 charges instead of 3"
+      }
+    ],
+    "unknowns": [
+      "whether charges reload simultaneously or one at a time",
+      "aggression radius"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Beetle_-_Nazar.md",
+      "reference/wiki/en/areas/Pyramid.md"
+    ],
+    "aggro": "neutral",
+    "aggroMinRarity": "ultra",
+    "idle": "wander",
+    "pursuit": "direct",
+    "speedClass": "moderately_fast",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [
+      "damage_mitigation"
+    ],
+    "spawns": [],
+    "mechanics": {
+      "charges": 3,
+      "chargesSuper": 15,
+      "superMinRarity": "super",
+      "mitigationPercent": -98,
+      "chargeReloadSeconds": 1
+    },
+    "segments": null,
+    "family": "beetle"
+  },
+  {
+    "sid": "worm",
+    "page": "mobs/Worm.md",
+    "status": "Aggressive.",
+    "move": "Fast.",
+    "attack": "Body Damage, burrowing underground",
+    "summary": "Aggressive Ant Hell worm that is immobile above ground, moves fast while burrowed, and surfaces under its target to strike.",
+    "notes": "The Worm only moves while underground and is completely stationary while surfaced; above ground it burrows again after a set interval, and while underground it tries to surface when directly beneath its target. Its passive state is slow random lines and it never surfaces then. At Super and above it also swallows every player overlapping it when it surfaces, moving them into the Worm area where they take steady poison damage and must destroy the Worm Guts (whose damage transfers to the Worm) to escape.",
+    "rarityGates": [
+      {
+        "minRarity": "super",
+        "effect": "gains the Swallow and Poison attributes (swallows players on surfacing)"
+      }
+    ],
+    "unknowns": [
+      "surfacing damage separate from body damage",
+      "poison tick interval inside the Worm area",
+      "Ant-Hell-2 field96 transitions approximately fit surfaceSeconds=1.5, minimum burrowSeconds=2.0 and surfaceWindupSeconds=1.0; exact official timers are not recovered and surfaceRange=12 remains a local threshold."
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Worm.md",
+      "docs/protocol/evidence/ant-hell-ai.json",
+      "docs/protocol/evidence/ant-hell2-ai.json",
+      "docs/protocol/evidence/worm-cycle.json"
+    ],
+    "aggro": "aggressive",
+    "aggroMinRarity": null,
+    "idle": "wander",
+    "pursuit": "burrow",
+    "speedClass": "fast",
+    "attackKinds": [
+      "contact",
+      "swallow"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "swallowMinRarity": "super",
+      "resurfaceIntervalSeconds": null,
+      "immobileWhileSurfaced": true,
+      "surfacesWhenDirectlyUnderTarget": true,
+      "swallowedPlayersTakePoison": true,
+      "spawnRatePercentAntHell": 2.91,
+      "chaseSpeed": 750,
+      "idleSpeed": 100,
+      "movementResponse": 10,
+      "surfaceSeconds": 1.5,
+      "burrowSeconds": 2.0,
+      "surfaceWindupSeconds": 1.0,
+      "surfaceRange": 12
+    },
+    "segments": null,
+    "family": "worm"
+  },
+  {
+    "sid": "worm_guts",
+    "page": "mobs/Worm_-_Worm_Guts.md",
+    "status": "Passive",
+    "move": "Stationary",
+    "attack": "Body Damage",
+    "summary": "Stationary internal body of a Super+ Worm that redirects all damage it receives to the Worm it belongs to.",
+    "notes": "Worm Guts exist only inside the Worm area and never move or pursue on their own; the wiki gives them Status Passive and Move Stationary, and aggro/pursuit here are inherited from the parent Worm per the schema's segment rule. All damage dealt to them is redirected to the associated Worm, and their health is tied to that Worm's health. Damaging one Gut damages every other Gut, and they drop no petals and show no name or health bar.",
+    "rarityGates": [
+      {
+        "minRarity": "super",
+        "effect": "only exists inside a Super+ Worm"
+      }
+    ],
+    "unknowns": [
+      "number of Guts per Worm",
+      "how Gut health is split from the Worm's health",
+      "whether the damage transfer applies to poison and lightning damage"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Worm_-_Worm_Guts.md",
+      "reference/wiki/en/mobs/Worm.md"
+    ],
+    "aggro": "aggressive",
+    "aggroMinRarity": null,
+    "idle": "stationary",
+    "pursuit": "segment",
+    "speedClass": null,
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "damageTransferTo": "worm",
+      "healthTiedToWorm": true,
+      "sharedDamageAcrossGuts": true,
+      "dropsPetals": false,
+      "showsHealthBar": false,
+      "aggroInheritedFrom": "worm",
+      "stationaryBodySegment": true
+    },
+    "segments": {
+      "bodySid": "worm",
+      "count": null
+    },
+    "family": "worm"
+  },
+  {
+    "sid": "mecha_flower",
+    "page": "mobs/Mecha_Flower.md",
+    "status": "Aggressive.",
+    "move": "Moderate.",
+    "attack": "Body Damage, Cogwheel",
+    "summary": "Aggressive Factory flower that orbits its target while swinging five to ten Cogwheels and has above-average armor.",
+    "notes": "The Mecha Flower attacks anything it sees, including other mobs, but never other Mecha mobs. Like the Crab and the Gambler it orbits its target instead of ramming, so its orbiting Cogwheels do the hitting; Common uses five petals and each higher rarity adds one, maxing at ten with Mythic. Its Cogwheels convert petal rotation into set intervals, and its speed does not drop when pushing through slower mobs, so it can shove other mobs along as a shield.",
+    "rarityGates": [
+      {
+        "minRarity": "mythic",
+        "effect": "reaches the maximum of ten Cogwheels"
+      }
+    ],
+    "unknowns": [
+      "Cogwheel reach and rotation interval in game units/seconds",
+      "exact armor reduction formula"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Mecha_Flower.md"
+    ],
+    "aggro": "aggressive",
+    "aggroMinRarity": null,
+    "idle": "wander",
+    "pursuit": "strafe",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [
+      "high_armor"
+    ],
+    "spawns": [],
+    "mechanics": {
+      "petal": "cogwheel",
+      "petalCountCommon": 5,
+      "petalCountPerRarity": 1,
+      "petalCountMax": 10,
+      "petalCountMaxRarity": "mythic",
+      "orbitsTarget": true,
+      "pushesOtherMobs": true,
+      "spawnRatePercentFactory": 9.8
+    },
+    "segments": null,
+    "family": "mecha"
+  },
+  {
+    "sid": "wasp_mecha",
+    "page": "mobs/Mecha_Wasp.md",
+    "status": "Aggressive.",
+    "move": "Moderate.",
+    "attack": "Shoots out homing Missiles.",
+    "summary": "Aggressive Factory wasp that holds a set distance and fires homing Mecha Missiles that knock it backwards.",
+    "notes": "The Mecha Wasp keeps a set distance from its target like the Crab and Hornet, and once close enough it rotates and fires the Mecha Missile attached to its body, applying recoil that launches it away; it can fire from many angles because the missile homes. Legendary and above shoot noticeably faster. At Super and above it gains two special attacks: summoning up to five Ultra Mecha Wasps bound to it (only when fewer than five survive), and a clockwise circling barrage of Ultra Mecha Wasp missiles lasting several seconds.",
+    "rarityGates": [
+      {
+        "minRarity": "legendary",
+        "effect": "fires missiles noticeably faster than Common-Epic"
+      },
+      {
+        "minRarity": "super",
+        "effect": "gains the summon and circling-barrage special attacks"
+      }
+    ],
+    "unknowns": [
+      "missile launch interval in seconds",
+      "the set distance it keeps from its target",
+      "duration of the Super circling barrage",
+      "cooldown of the summon attack"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Mecha_Wasp.md"
+    ],
+    "aggro": "aggressive",
+    "aggroMinRarity": null,
+    "idle": "curve_wander",
+    "pursuit": "strafe",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact",
+      "homing_missile"
+    ],
+    "defenseKinds": [
+      "high_armor"
+    ],
+    "spawns": [
+      {
+        "mob": "wasp_mecha",
+        "count": 5,
+        "trigger": "periodic",
+        "intervalSeconds": null
+      }
+    ],
+    "mechanics": {
+      "missileHomes": true,
+      "recoilOnFire": true,
+      "summonMinRarity": "super",
+      "summonedMobRarity": "ultra",
+      "summonMaxAlive": 5,
+      "circlingBarrageMinRarity": "super",
+      "spawnRatePercentFactory": 39.2
+    },
+    "segments": null,
+    "family": "wasp"
+  },
+  {
+    "sid": "spider_mecha",
+    "page": "mobs/Mecha_Spider.md",
+    "status": "Aggressive.",
+    "move": "Fast.",
+    "attack": "Body Damage, Lightning damage from Electric Webs",
+    "summary": "Aggressive Factory spider whose body damage is dealt as lightning and which lays Electric Web trails from Legendary upward.",
+    "notes": "Its body damage is lightning, so armor and evasion do not apply and only Rubber-like absorption helps; it is unaffected by Web and Electric Web, taking no slowdown or damage from either. Speed is moderate from Common to Epic and moderately fast from Legendary, where the spider also begins periodically laying Electric Webs behind it, dealing steady lightning equal to the Electric Web petal of the same rarity. Super and above periodically spin out one very large Electric Web that also deals that lightning damage. Its aggression radius is much larger than that of other aggressive mobs.",
+    "rarityGates": [
+      {
+        "minRarity": "legendary",
+        "effect": "periodically lays Electric Web trails while moving"
+      },
+      {
+        "minRarity": "super",
+        "effect": "periodically spins and lays one very large Electric Web"
+      }
+    ],
+    "unknowns": [
+      "Electric Web laying interval and web lifetime",
+      "exact aggression radius",
+      "whether the infobox 'Fast' speed means the Legendary+ value or a separate stat"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Mecha_Spider.md"
+    ],
+    "aggro": "aggressive",
+    "aggroMinRarity": null,
+    "idle": "wander",
+    "pursuit": "direct",
+    "speedClass": "moderately_fast",
+    "attackKinds": [
+      "lightning_contact",
+      "electric_web_trail"
+    ],
+    "defenseKinds": [
+      "immune_web",
+      "high_armor"
+    ],
+    "spawns": [],
+    "mechanics": {
+      "speedClassCommonToEpic": "moderate",
+      "speedClassLegendaryPlus": "moderately_fast",
+      "electricWebMinRarity": "legendary",
+      "largeWebMinRarity": "super",
+      "lightningBypassesArmorAndEvasion": true,
+      "spawnRatePercentFactory": 39.2
+    },
+    "segments": null,
+    "family": "spider"
+  },
+  {
+    "sid": "leafbug_shiny",
+    "page": "mobs/Golden_Leafbug.md",
+    "status": "Neutral.",
+    "move": "Moderate.",
+    "attack": "Body Damage",
+    "summary": "Neutral Jungle Leafbug variant with greatly increased armor and body damage, provoked only by damage.",
+    "notes": "The Golden Leafbug is neutral: it turns aggressive only when damaged or provoked with Light Bulb, Honey or Uranium, and returns to passive when its target dies or leaves its field of view. Passive movement is slow random lines; aggressive movement is at a moderate speed toward its target. Its defining trait is a much higher Armor stat than the regular Leafbug plus a very large hitbox, so armor-bypassing poison and lightning are the reliable damage types against it.",
+    "rarityGates": [],
+    "unknowns": [
+      "hitbox radius",
+      "whether it spawns at all rarities (page says it rarely replaces a Leafbug spawn)"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Golden_Leafbug.md"
+    ],
+    "aggro": "neutral",
+    "aggroMinRarity": null,
+    "idle": "wander",
+    "pursuit": "direct",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [
+      "high_armor"
+    ],
+    "spawns": [],
+    "mechanics": {
+      "replacesLeafbugSpawn": true
+    },
+    "segments": null,
+    "family": "leafbug"
+  },
+  {
+    "sid": "crab_mecha",
+    "page": "mobs/Mecha_Crab.md",
+    "status": "Aggressive.",
+    "move": "Moderate.",
+    "attack": "Body Damage, Laser",
+    "summary": "Aggressive Factory crab that strafes around its target at a fixed distance and burns anything in its laser's path with steady lightning.",
+    "notes": "The Mecha Crab orbits its target at a set distance like the regular Crab and may switch from counterclockwise to clockwise while doing so. Once in range its head-mounted Laser deals steady lightning damage per second to its target and to anything else crossing the beam, which is why armor does not stop it. Its body damage is ordinary contact damage on top of the laser.",
+    "rarityGates": [],
+    "unknowns": [
+      "laser range and beam width",
+      "the set orbit distance",
+      "laser tick interval"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Mecha_Crab.md"
+    ],
+    "aggro": "aggressive",
+    "aggroMinRarity": null,
+    "idle": "wander",
+    "pursuit": "strafe",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact",
+      "laser"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "laserDamageType": "lightning",
+      "orbitsTargetAtFixedDistance": true,
+      "orbitDirectionSwitches": true,
+      "laserHitsAllVictimsInPath": true,
+      "spawnRatePercentFactory": 19.6
+    },
+    "segments": null,
+    "family": "crab"
+  },
+  {
+    "sid": "assembler",
+    "page": "mobs/Assembler.md",
+    "status": "",
+    "move": "Stationary.",
+    "attack": "",
+    "summary": "Invulnerable stationary Factory object that converts specific petals into other petals from a fixed recipe list.",
+    "notes": "The Assembler is a Special Entity, not a fighting mob: it never moves, cannot be damaged or killed, and has no attack. Standing near it replaces the Crafting menu with the Assembling menu, which accepts only petals of the Assembler's own rarity and converts them according to its current recipe. Each Factory chamber holds at most one Assembler, which despawns and respawns with a different location and recipe, and all rarities share the same recipe pool.",
+    "rarityGates": [],
+    "unknowns": [
+      "despawn/respawn interval",
+      "how a recipe is chosen",
+      "whether output quantities are fixed per recipe (they are listed, but not the roll rules)"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Assembler.md"
+    ],
+    "aggro": "object",
+    "aggroMinRarity": null,
+    "idle": "stationary",
+    "pursuit": "none",
+    "speedClass": null,
+    "attackKinds": [],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "invulnerable": true,
+      "assemblersPerChamber": 1,
+      "recipeRarityMatchesAssembler": true,
+      "interactionMenu": "assembling"
+    },
+    "segments": null,
+    "family": "special_entity"
+  },
+  {
+    "sid": "barrel",
+    "page": "mobs/Barrel.md",
+    "status": "Passive.",
+    "move": "Stationary.",
+    "attack": "Body Damage, Poison",
+    "summary": "Stationary Factory barrel that opens on the first damage taken and then constantly emits poison in a circular aura.",
+    "notes": "The Barrel never moves and never pursues; its only aggression is reactive. After the first damage instance it opens and permanently emits Poison damage per second in a circular radius around itself, like a Uranium aura, and that radius increases with the Barrel's rarity. Its own body damage is very low, so the aura is nearly all of its threat.",
+    "rarityGates": [],
+    "unknowns": [
+      "aura radius per rarity",
+      "whether the aura can be re-closed or resets on death only",
+      "aura falloff with distance (page only says damage fades over distance)"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Barrel.md"
+    ],
+    "aggro": "passive",
+    "aggroMinRarity": null,
+    "idle": "stationary",
+    "pursuit": "none",
+    "speedClass": null,
+    "attackKinds": [
+      "contact",
+      "poison_aura",
+      "radiation_aura"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "auraTrigger": "first_damage",
+      "auraPersistent": true,
+      "auraRadiusScalesWithRarity": true,
+      "auraDamageType": "poison",
+      "spawnRatePercentFactory": 1.8
+    },
+    "segments": null,
+    "family": "factory_prop"
+  },
+  {
+    "sid": "beetle_mummy",
+    "page": "mobs/Beetle_-_Mummy.md",
+    "status": "Aggressive.",
+    "move": "Moderately Fast.",
+    "attack": "Body Damage",
+    "summary": "Aggressive Pyramid beetle that survives its first fatal hit as Undead, staying at 1 health for a rarity-scaled duration.",
+    "notes": "When it takes fatal damage for the first time the Mummy Beetle enters Undead, remaining on 1 health and unable to take fatal damage until the effect expires; the duration scales from 1 second at Common to 10 seconds at Unique. It becomes aggressive when a player or friendly unit enters its radius, or when damaged or provoked, then chases directly at moderate speed. Mummy Beetles summoned by a Super+ Pharaoh Beetle or by the Unique Pharaoh's Crown start at 1 health and turn Undead on any damage instead.",
+    "rarityGates": [
+      {
+        "minRarity": "super",
+        "effect": "Super+ Pharaoh Beetles summon Mythic Mummy Beetles of this kind (start at 1 health)"
+      }
+    ],
+    "unknowns": [
+      "aggression radius",
+      "whether Undead also refreshes the mob's movement or targeting"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Beetle_-_Mummy.md",
+      "reference/wiki/en/areas/Pyramid.md"
+    ],
+    "aggro": "aggressive",
+    "aggroMinRarity": null,
+    "idle": "wander",
+    "pursuit": "direct",
+    "speedClass": "moderately_fast",
+    "attackKinds": [
+      "contact",
+      "undead_revive"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "reviveSecondsByRarity": {
+        "common": 1,
+        "unusual": 2,
+        "rare": 3,
+        "epic": 4,
+        "legendary": 5,
+        "mythic": 6,
+        "ultra": 7,
+        "super": 8,
+        "eternal": 9,
+        "unique": 10
+      },
+      "reviveHealth": 1,
+      "reviveOncePerLife": true,
+      "summonedStartHealth": 1
+    },
+    "segments": null,
+    "family": "beetle"
+  },
+  {
+    "sid": "beetle_pharaoh",
+    "page": "mobs/Beetle_-_Pharaoh.md",
+    "status": "Aggressive.",
+    "move": "Moderately fast.",
+    "attack": "Body Damage",
+    "summary": "Super-and-above Pyramid boss beetle that periodically summons undead Mummy Beetles two rarities below itself.",
+    "notes": "The Pharaoh Beetle only exists at Super and above, where it replaces a Super Mummy Beetle spawn; it turns slowly, wanders passively, and becomes aggressive when a player or unit enters its radius or when provoked. It periodically summons Mummy Beetles from underground at random points near itself, and those summons are two rarities lower than the Pharaoh, so a Super Pharaoh produces Mythic Mummy Beetles that start at 1 health and turn Undead on any damage. The summon is the same ability granted by the Pharaoh's Crown.",
+    "rarityGates": [
+      {
+        "minRarity": "super",
+        "effect": "only spawns at Super+ rarity, replacing a Super Mummy Beetle"
+      }
+    ],
+    "unknowns": [
+      "summon interval and summon count per cycle",
+      "how many summons can be alive at once",
+      "aggression radius"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Beetle_-_Pharaoh.md",
+      "reference/wiki/en/areas/Pyramid.md"
+    ],
+    "aggro": "aggressive",
+    "aggroMinRarity": "super",
+    "idle": "wander",
+    "pursuit": "direct",
+    "speedClass": "moderately_fast",
+    "attackKinds": [
+      "contact",
+      "summon"
+    ],
+    "defenseKinds": [],
+    "spawns": [
+      {
+        "mob": "beetle_mummy",
+        "count": null,
+        "trigger": "periodic",
+        "intervalSeconds": null
+      }
+    ],
+    "mechanics": {
+      "summonRarityDelta": -2,
+      "summonedMummyStartHealth": 1,
+      "summonedMummyUndeadOnAnyDamage": true,
+      "turnsSlowly": true
+    },
+    "segments": null,
+    "family": "beetle"
+  },
+  {
+    "sid": "tomb",
+    "page": "mobs/棺材.md",
+    "status": "",
+    "move": "",
+    "attack": "",
+    "summary": "Stationary Pyramid obstacle-mob that leaves a collisionless shell on death and may release a Mummy Beetle or a Pharaoh Beetle.",
+    "notes": "The zh page calls the Tomb a 障碍型生物: it spawns inside the Pyramid, often in dead ends, never moves, and deals only ordinary body damage. When destroyed it leaves a collisionless shell that stays for a while, and has a chance to release one Mummy Beetle, or rarely a Pharaoh Beetle. Since 2026-01-24 the zh page states the released Mummy Beetle is two rarities below the Tomb, while the English Pyramid page says it equals the Tomb's rarity, so the rarity offset is left unresolved here.",
+    "rarityGates": [],
+    "unknowns": [
+      "rarity of the released Mummy Beetle (equal per en Pyramid page, 2 lower per zh changelog since 2026-01-24)",
+      "chance to release a Mummy Beetle and a Pharaoh Beetle",
+      "how long the shell lingers",
+      "whether the shell keeps a hitbox for projectiles"
+    ],
+    "evidence": [
+      "reference/wiki/zh/mobs/棺材.md",
+      "reference/wiki/en/areas/Pyramid.md",
+      "reference/wiki/en/mobs/Beetle_-_Mummy.md"
+    ],
+    "aggro": "passive",
+    "aggroMinRarity": null,
+    "idle": "stationary",
+    "pursuit": "none",
+    "speedClass": null,
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [
+      {
+        "mob": "beetle_mummy",
+        "count": 1,
+        "trigger": "on_death",
+        "intervalSeconds": null
+      },
+      {
+        "mob": "beetle_pharaoh",
+        "count": 1,
+        "trigger": "on_death",
+        "intervalSeconds": null
+      }
+    ],
+    "mechanics": {
+      "leavesShellOnDeath": true,
+      "shellHasNoCollision": true,
+      "shellLingerSeconds": null,
+      "mummyRarityDelta": null
+    },
+    "segments": null,
+    "family": "pyramid_prop"
+  },
+  {
+    "sid": "silverfish",
+    "page": "mobs/Silverfish~2.md",
+    "status": "Aggressive.",
+    "move": "Moderate.",
+    "attack": "Body Damage, Garbage's Body Damage.",
+    "summary": "Aggressive Sewers mob that spawns carrying a same-rarity Garbage and hits with it, fleeing when it is destroyed until it finds another.",
+    "notes": "A Silverfish always spawns holding a Garbage of its own rarity and turns slowly like a Beetle while carrying it, chasing targets at moderate speed. If the Garbage is destroyed or lost it runs away from its target for a short time, then seeks any nearby Garbage of the same rarity and picks it up before resuming the attack; with no such Garbage nearby it keeps fleeing and then returns to its normal aggressive state. Because the carried Garbage rotates with the Silverfish, its hitbox is the main source of damage, and a carried Garbage takes no knockback and ignores slowdown effects.",
+    "rarityGates": [],
+    "unknowns": [
+      "pickup radius for a Garbage",
+      "how long the fleeing state lasts",
+      "whether losing the Garbage changes its speed"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Silverfish~2.md",
+      "reference/wiki/en/mobs/Garbage.md"
+    ],
+    "aggro": "aggressive",
+    "aggroMinRarity": null,
+    "idle": "curve_wander",
+    "pursuit": "direct",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [
+      "pickup_garbage"
+    ],
+    "spawns": [],
+    "mechanics": {
+      "spawnsHoldingGarbage": true,
+      "garbageRarity": "same",
+      "fleesWithoutGarbage": true,
+      "garbagePickupRadius": null,
+      "turnsSlowly": true
+    },
+    "segments": null,
+    "family": "silverfish"
+  },
+  {
+    "sid": "garbage",
+    "page": "mobs/Garbage.md",
+    "status": "Passive.",
+    "move": "Stationary.",
+    "attack": "Body Damage",
+    "summary": "Stationary passive Sewers bag that periodically spawns Flies of its own rarity and can be carried around by a Silverfish.",
+    "notes": "Common to Ultra Garbage spawns one Fly of its own rarity roughly every 10 seconds, up to three alive at once and at most six in total per Garbage, and a destroyed Garbage may spawn one more Fly. Super Garbage breaks those limits: it keeps spawning Ultra Flies at a faster rate with no cap on how many are alive. A Garbage never moves on its own, but a Silverfish can pick it up, and while carried it takes no knockback and ignores status effects such as Pincer slowdown.",
+    "rarityGates": [
+      {
+        "minRarity": "super",
+        "effect": "spawns Ultra Flies faster with no concurrent cap instead of a set interval and six-fly limit"
+      }
+    ],
+    "unknowns": [
+      "Super Garbage and Super Fly spawn interval",
+      "chance to spawn a Fly on death",
+      "whether spawned Flies despawn"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Garbage.md",
+      "reference/wiki/en/mobs/Silverfish~2.md"
+    ],
+    "aggro": "passive",
+    "aggroMinRarity": null,
+    "idle": "stationary",
+    "pursuit": "none",
+    "speedClass": null,
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [
+      {
+        "mob": "fly",
+        "count": 1,
+        "trigger": "periodic",
+        "intervalSeconds": 10
+      },
+      {
+        "mob": "fly",
+        "count": null,
+        "trigger": "on_death",
+        "intervalSeconds": null
+      }
+    ],
+    "mechanics": {
+      "flySpawnIntervalSeconds": 10,
+      "maxConcurrentFlies": 3,
+      "maxTotalFlies": 6,
+      "flyRarity": "same",
+      "superSpawnsUltraFlies": true,
+      "superUnlimitedFlies": true,
+      "noKnockbackWhileCarried": true,
+      "immuneToStatusWhileCarried": true
+    },
+    "segments": null,
+    "family": "sewers_prop"
+  },
+  {
+    "sid": "ant_soldier_diver",
+    "page": "mobs/Soldier_Ant_-_Diver.md",
+    "status": "Aggressive.",
+    "move": "Moderate.",
+    "attack": "Body Damage",
+    "summary": "Rare Ocean Soldier Ant variant with identical stats that simply chases the player on contact-range aggro.",
+    "notes": "The Diver Soldier Ant behaves like a standard Soldier Ant: it wanders passively, becomes aggressive when a player or friendly unit enters its aggression range or when provoked with Light Bulb or Uranium, and then moves directly toward its target at moderate speed. Its health and body damage are exactly those of the standard Soldier Ant of the same rarity. It spawns very rarely in the Ocean and is the only source of the Dead Leaf petal.",
+    "rarityGates": [],
+    "unknowns": [
+      "aggression radius",
+      "whether it has any Ocean-specific movement (e.g. swimming) not described"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Soldier_Ant_-_Diver.md"
+    ],
+    "aggro": "aggressive",
+    "aggroMinRarity": null,
+    "idle": "wander",
+    "pursuit": "direct",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact"
+    ],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "statsEqualToSoldierAnt": true
+    },
+    "segments": null,
+    "family": "ant"
+  },
+  {
+    "sid": "ghost",
+    "page": "mobs/Ghost.md",
+    "status": "Neutral",
+    "move": "Yes",
+    "attack": "Body Damage, attack with [Basic](Basic) if provoked",
+    "summary": "Invisible neutral flower-like mob that wanders through walls' gaps and attacks with Basic petals only once provoked.",
+    "notes": "The Ghost cannot be seen or damaged, and petal shots and summons pass through it, unless the attacker has Paranormal Goggles of rarity equal or higher than the Ghost's. It wanders in random lines and turns when it hits a wall, normally holding the defensive petal position, and switches to the attacking position when provoked so its Basic petals start hitting. The number of Basics it carries rises with rarity, like the Gambler. It also phases through mobs and players, but not through walls.",
+    "rarityGates": [
+      {
+        "minRarity": "super",
+        "effect": "Super+ Ghosts need Super+ Paranormal Goggles to be seen or damaged"
+      }
+    ],
+    "unknowns": [
+      "Basic petal count per rarity",
+      "provocation threshold that flips it to the attacking position",
+      "speed in game units; the Move box reads only 'Yes'"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Ghost.md"
+    ],
+    "aggro": "neutral",
+    "aggroMinRarity": null,
+    "idle": "wander",
+    "pursuit": "direct",
+    "speedClass": "moderate",
+    "attackKinds": [
+      "contact",
+      "pea"
+    ],
+    "defenseKinds": [
+      "invisible",
+      "phase_through"
+    ],
+    "spawns": [],
+    "mechanics": {
+      "revealItem": "paranormal_goggles",
+      "revealMinRarity": "same",
+      "basicCountScalesWithRarity": true,
+      "attacksOnlyWhenProvoked": true,
+      "phasesThroughMobsAndPlayers": true,
+      "spawnChancePercent": 0.1
+    },
+    "segments": null,
+    "family": "ghost"
+  },
+  {
+    "sid": "crystal",
+    "page": "mobs/Crystal.md",
+    "status": "Passive",
+    "move": "Stationary.",
+    "attack": "",
+    "summary": "Invulnerable stationary Super-rarity object in the Crystal Room that converts petals into XP using a regenerating energy pool.",
+    "notes": "The Crystal is a Special Entity that never moves, cannot be damaged, and has no attack; standing near it replaces the Crafting menu with the Absorb menu. Absorbing destroys the inserted petals and grants XP by rarity (1 for Common up to 5,000,000,000 for Super), limited by the rarity threshold the player's cumulative XP allows and by the Crystal's energy. Energy regenerates over time, always trying to refill half of its missing energy every 12 hours, with a maximum rate of about 5.88% per hour when empty.",
+    "rarityGates": [
+      {
+        "minRarity": "super",
+        "effect": "always spawns at Super rarity in the player's private Crystal Room"
+      }
+    ],
+    "unknowns": [
+      "whether energy cost per absorbed petal equals its XP value",
+      "exact energy cap formula beyond 'proportional to cumulative XP'"
+    ],
+    "evidence": [
+      "reference/wiki/en/mobs/Crystal.md"
+    ],
+    "aggro": "object",
+    "aggroMinRarity": null,
+    "idle": "stationary",
+    "pursuit": "none",
+    "speedClass": null,
+    "attackKinds": [],
+    "defenseKinds": [],
+    "spawns": [],
+    "mechanics": {
+      "invulnerable": true,
+      "interactionMenu": "absorb",
+      "absorbXpByRarity": {
+        "common": 1,
+        "unusual": 5,
+        "rare": 50,
+        "epic": 500,
+        "legendary": 10000,
+        "mythic": 500000,
+        "ultra": 50000000,
+        "super": 5000000000
+      },
+      "energyRefillHalfMissingEveryHours": 12,
+      "energyMaxRegenPercentPerHour": 5.88,
+      "unabsorbableRarities": [
+        "unique",
+        "eternal"
+      ]
+    },
+    "segments": null,
+    "family": "special_entity"
+  }
+]

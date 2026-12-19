@@ -1,0 +1,11 @@
+{
+    "servers":  {
+                    "vultr-tokyo":  {
+                                        "region":  "vultr-tokyo",
+                                        "port":  443,
+                                        "id":  "world-latency",
+                                        "ipv4":  "127.0.0.1",
+                                        "ipv6":  "::1"
+                                    }
+                }
+}
